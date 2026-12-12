@@ -1,0 +1,7 @@
+start,end,maker,indicator,region,type,cause,source
+2020-02-01,2021-06-01,All,all,all,context,"COVID-19: plants and dealers closed, then a rebound compared with the same months of 2020",Indicative dates chosen for this project - to be documented in the exploratory analysis
+2021-07-01,2023-06-01,All,all,all,context,"Shortage of semiconductors and other parts, then catch-up",Indicative dates chosen for this project - to be documented in the exploratory analysis
+2022-01-01,2022-12-01,Honda,production,Europe,structure,No more production in Europe: the row disappears from the Honda file in 2022,honda/honda_202610.xlsx
+2022-01-01,2022-12-01,Nissan,production,Europe,structure,Production in Spain falls to zero,nissan/nissan_202212.pdf
+2022-10-01,2023-09-01,Nissan,production,China,method,DFAC (Dongfeng Automobile) is no longer consolidated from October 2022,nissan/nissan_202212.pdf
+2025-08-01,2026-07-01,Nissan,production,Rest of the world,method,Renault models built in the Indian plant are no longer counted from August 2025,https://www.nissan-global.com/JP/IR/PERFORMANCE/ASSETS/2026/PDF/Nissan_Sales_202608.pdf

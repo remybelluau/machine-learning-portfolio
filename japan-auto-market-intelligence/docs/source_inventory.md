@@ -43,7 +43,8 @@ Checked on 13 December 2026 by opening each page or file. "Not tested" means the
 6. **Figures are revised without notice.** Nissan "Others" sales for August 2026 moved from 32,274 to 32,273 between two releases. Every download must be kept with its date.
 7. **Nissan publishes no powertrain split** in these files. Only JADA covers it, for Japan.
 8. **Definitions differ.** In October 2026 Toyota reports a few more hybrids sold in Japan than JADA, while plug-in and hydrogen cars are identical. The gap probably comes from vehicles outside the JADA scope; to be confirmed.
-9. **Toyota file links change** and the older file uses the old .xls format. The regional classification of sales also changed in January 2022.
+9. **Nissan changes its scope in China in October 2022:** DFAC, which makes commercial vehicles, leaves the figures.
+10. **Toyota file links change** and the older file uses the old .xls format. The regional classification of sales also changed in January 2022.
 
 ## Terms of use
 
@@ -56,11 +57,11 @@ Checked on 13 December 2026 by opening each page or file. "Not tested" means the
 
 This is a careful reading, not legal advice.
 
-## Proposed scope of version 1
+## Scope of version 1
 
-Status: **proposed, to be validated.**
+Status: **validated on 13 December 2026.** See the [data dictionary](data_dictionary.md).
 
-| Choice | Proposal |
+| Choice | Decision |
 |---|---|
 | Carmakers | Toyota (Lexus included, without Daihatsu and Hino), Honda, Nissan |
 | Indicators | Production by region, sales in Japan, exports from Japan |

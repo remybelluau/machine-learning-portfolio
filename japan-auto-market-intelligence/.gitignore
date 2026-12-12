@@ -31,3 +31,6 @@ data/raw/*
 
 # Temporary files of Power BI
 *.pbix.tmp
+
+# JADA does not allow its data to be republished: it stays on this computer.
+data/processed/local/

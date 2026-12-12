@@ -2,7 +2,8 @@
 
 A business intelligence and forecasting tool for the sales team of an automotive supplier working with Japanese carmakers.
 
-**Status: work in progress.** The sources have been checked: see the [source inventory](docs/source_inventory.md). No result is published yet.
+**Status: work in progress.** The data of version 1 is collected and checked: Toyota, Honda and Nissan, monthly since
+January 2019. The database, the analysis and the forecasts come next.
 
 ## Business problem
 
@@ -25,8 +26,9 @@ uses no internal data from OP Mobility or any other company, and is not affiliat
 | Folder | Content |
 |---|---|
 | `data/raw/` | Original files, never edited and not republished here |
-| `data/processed/` | Clean data |
-| `docs/` | Source inventory and documentation |
+| `data/processed/` | Clean data, see the [data dictionary](docs/data_dictionary.md) |
+| `data/reference/` | Information written by hand, such as known breaks in the series |
+| `docs/` | [Source inventory](docs/source_inventory.md) and data dictionary |
 | `src/` | Reusable code |
 | `sql/` | Queries for the indicators |
 | `notebooks/` | Analysis and forecasts |
@@ -42,3 +44,15 @@ python -m venv .venv
 pip install -r requirements.txt
 pytest
 ```
+
+## Monthly update
+
+```bash
+python src/update.py
+```
+
+This one command downloads the new files, rebuilds the clean data, records revised figures and prints the result of the
+quality checks. Add `--offline` to work with the files already downloaded.
+
+Data by powertrain comes from the Japan Automobile Dealers Association (JADA), which does not allow its figures to be
+republished. It is not in this repository: the command above downloads it to your computer, for your own use.

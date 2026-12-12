@@ -1,0 +1,37 @@
+maker,month,indicator,region,vehicle_class,powertrain,old_units,new_units,difference,old_edition,new_edition,old_source_file,new_source_file
+Nissan,2020-04-01,production,North America,all,all,4,27,23,2020-04-01,2021-04-01,nissan/nissan_202004.pdf,nissan/nissan_202104.pdf
+Nissan,2020-04-01,production,Rest of the world,all,all,6135,6136,1,2020-04-01,2021-04-01,nissan/nissan_202004.pdf,nissan/nissan_202104.pdf
+Nissan,2021-10-01,production,China,all,all,106404,106604,200,2021-10-01,2022-10-01,nissan/nissan_202110.pdf,nissan/nissan_202210.pdf
+Nissan,2021-11-01,production,China,all,all,131323,131704,381,2021-11-01,2022-11-01,nissan/nissan_202111.pdf,nissan/nissan_202211.pdf
+Nissan,2021-12-01,production,China,all,all,150600,151819,1219,2021-12-01,2022-12-01,nissan/nissan_202112.pdf,nissan/nissan_202212.pdf
+Nissan,2022-01-01,production,China,all,all,132175,132570,395,2022-01-01,2023-01-01,nissan/nissan_202201.pdf,nissan/nissan_202301.pdf
+Nissan,2024-01-01,production,Japan,all,all,54546,54545,-1,2024-01-01,2025-01-01,nissan/nissan_202401.pdf,nissan/nissan_202501.pdf
+Nissan,2025-03-01,production,Rest of the world,all,all,26090,29634,3544,2025-03-01,2026-10-01,nissan/nissan_202503.pdf,nissan/nissan_202610.xlsx
+Toyota,2024-01-01,exports,Europe,all,all,20928,20921,-7,2025-01-01,2026-10-01,toyota/toyota_202501.xls,toyota/toyota_202610.xlsx
+Toyota,2024-01-01,exports,Rest of the world,all,all,66623,66630,7,2025-01-01,2026-10-01,toyota/toyota_202501.xls,toyota/toyota_202610.xlsx
+Toyota,2024-01-01,production,Europe,all,all,89006,69945,-19061,2025-01-01,2026-10-01,toyota/toyota_202501.xls,toyota/toyota_202610.xlsx
+Toyota,2024-02-01,production,Europe,all,all,91564,82192,-9372,2025-01-01,2026-10-01,toyota/toyota_202501.xls,toyota/toyota_202610.xlsx
+Toyota,2024-03-01,production,Europe,all,all,127039,71757,-55282,2025-01-01,2026-10-01,toyota/toyota_202501.xls,toyota/toyota_202610.xlsx
+Toyota,2024-04-01,production,Europe,all,all,90481,70667,-19814,2025-01-01,2026-10-01,toyota/toyota_202501.xls,toyota/toyota_202610.xlsx
+Toyota,2024-05-01,production,Europe,all,all,95727,73770,-21957,2025-01-01,2026-10-01,toyota/toyota_202501.xls,toyota/toyota_202610.xlsx
+Toyota,2024-06-01,exports,Europe,all,all,23263,23258,-5,2025-01-01,2026-10-01,toyota/toyota_202501.xls,toyota/toyota_202610.xlsx
+Toyota,2024-06-01,exports,Rest of the world,all,all,86649,86654,5,2025-01-01,2026-10-01,toyota/toyota_202501.xls,toyota/toyota_202610.xlsx
+Toyota,2024-06-01,production,Europe,all,all,105038,70508,-34530,2025-01-01,2026-10-01,toyota/toyota_202501.xls,toyota/toyota_202610.xlsx
+Toyota,2024-07-01,exports,Europe,all,all,26807,26805,-2,2025-01-01,2026-10-01,toyota/toyota_202501.xls,toyota/toyota_202610.xlsx
+Toyota,2024-07-01,exports,Rest of the world,all,all,95853,95855,2,2025-01-01,2026-10-01,toyota/toyota_202501.xls,toyota/toyota_202610.xlsx
+Toyota,2024-07-01,production,Europe,all,all,92157,72854,-19303,2025-01-01,2026-10-01,toyota/toyota_202501.xls,toyota/toyota_202610.xlsx
+Toyota,2024-08-01,exports,Europe,all,all,19591,19589,-2,2025-01-01,2026-10-01,toyota/toyota_202501.xls,toyota/toyota_202610.xlsx
+Toyota,2024-08-01,exports,Rest of the world,all,all,67794,67796,2,2025-01-01,2026-10-01,toyota/toyota_202501.xls,toyota/toyota_202610.xlsx
+Toyota,2024-08-01,production,Europe,all,all,72141,31233,-40908,2025-01-01,2026-10-01,toyota/toyota_202501.xls,toyota/toyota_202610.xlsx
+Toyota,2024-09-01,exports,Europe,all,all,22578,22574,-4,2025-01-01,2026-10-01,toyota/toyota_202501.xls,toyota/toyota_202610.xlsx
+Toyota,2024-09-01,exports,Rest of the world,all,all,83489,83493,4,2025-01-01,2026-10-01,toyota/toyota_202501.xls,toyota/toyota_202610.xlsx
+Toyota,2024-09-01,production,Europe,all,all,105650,77099,-28551,2025-01-01,2026-10-01,toyota/toyota_202501.xls,toyota/toyota_202610.xlsx
+Toyota,2024-10-01,exports,Europe,all,all,29772,29764,-8,2025-01-01,2026-10-01,toyota/toyota_202501.xls,toyota/toyota_202610.xlsx
+Toyota,2024-10-01,exports,Rest of the world,all,all,92758,92766,8,2025-01-01,2026-10-01,toyota/toyota_202501.xls,toyota/toyota_202610.xlsx
+Toyota,2024-11-01,exports,Europe,all,all,22381,22378,-3,2025-01-01,2026-10-01,toyota/toyota_202501.xls,toyota/toyota_202610.xlsx
+Toyota,2024-11-01,exports,Rest of the world,all,all,98233,98236,3,2025-01-01,2026-10-01,toyota/toyota_202501.xls,toyota/toyota_202610.xlsx
+Toyota,2024-12-01,exports,Europe,all,all,21426,21420,-6,2025-01-01,2026-10-01,toyota/toyota_202501.xls,toyota/toyota_202610.xlsx
+Toyota,2024-12-01,exports,Rest of the world,all,all,92723,92729,6,2025-01-01,2026-10-01,toyota/toyota_202501.xls,toyota/toyota_202610.xlsx
+Toyota,2025-01-01,exports,Europe,all,all,21233,21223,-10,2025-01-01,2026-10-01,toyota/toyota_202501.xls,toyota/toyota_202610.xlsx
+Toyota,2025-01-01,exports,Rest of the world,all,all,79793,79803,10,2025-01-01,2026-10-01,toyota/toyota_202501.xls,toyota/toyota_202610.xlsx
+Toyota,2025-01-01,production,Europe,all,all,72638,72639,1,2025-01-01,2026-10-01,toyota/toyota_202501.xls,toyota/toyota_202610.xlsx
