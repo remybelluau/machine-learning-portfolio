@@ -45,9 +45,19 @@ h3{font-weight:900!important;font-size:1.6rem!important}
 .sign .band{height:26px;background:var(--line);position:relative}
 .sign .band i{position:absolute;left:50%;width:26px;height:26px;background:#fff;transform:translateX(-50%);
  clip-path:polygon(0 0,100% 50%,0 100%)}
-.sign .answer{padding:20px 32px 26px;display:grid;grid-template-columns:1.1fr 1fr;gap:8px 48px;align-items:baseline}
-.sign .answer p{margin:0;font-size:22px;font-weight:700;line-height:1.35}
-.sign .answer p+p{font-size:16px;font-weight:500;color:#586673;line-height:1.5}
+.sign .answer{padding:24px 32px 26px;display:grid;grid-template-columns:1fr 1fr;gap:24px 48px}
+.sign .answer p{margin:0;font-size:16px;font-weight:500;color:#586673;line-height:1.5}
+.sign .answer .main{font-size:22px;font-weight:700;line-height:1.35;color:#17212b;margin-bottom:8px}
+.sign .who{display:flex;align-items:center;gap:12px;font-size:18px!important;font-weight:900!important;color:#17212b!important}
+.sign .who i{flex:none;width:44px;height:44px;border-radius:5px;background:#17212b;color:#fff;display:grid;place-content:center;
+ font:400 27px/1 "Material Symbols Rounded";font-feature-settings:"liga"}
+.sign .figure{font-size:40px!important;font-weight:900!important;line-height:1.2!important;color:#17212b!important;
+ font-variant-numeric:tabular-nums;margin-top:8px!important}
+.new{animation:arrive .55s cubic-bezier(.2,.8,.3,1) both;transform-origin:50% 0}
+@keyframes arrive{from{opacity:0;transform:perspective(500px) rotateX(-80deg)}}
+@media(prefers-reduced-motion:reduce){.new{animation:none}}
+.stApp [data-testid="stBaseButton-segmented_controlActive"]{background:#17212b!important;color:#fff!important;border-color:#17212b!important}
+.stApp [data-testid="stBaseButton-segmented_controlActive"] *{color:#fff!important}
 .lead{color:#586673;margin:0 0 14px;max-width:96ch}
 [data-testid="stCaptionContainer"]{color:#586673!important;opacity:1!important}
 .map{display:grid;grid-template-columns:repeat(14,1fr);gap:3px}
@@ -110,16 +120,25 @@ def tint(strength: float) -> str:
     return f"color-mix(in srgb,var(--line) {strength:.0f}%,#fff)"
 
 
-def draw_sign(letter: str, date: pd.Timestamp, first: str, second: str) -> str:
-    """Station sign: one month is one stop of the line."""
+def draw_sign(
+    letter: str, date: pd.Timestamp, first: str, second: str, icon: str, title: str, figure: str, text: str, changes: set[str]
+) -> str:
+    """Station sign: one month is one stop of the line. Left: the visitors. Right: the business.
+
+    `changes` names the choices just made ("group", "business"): their part is animated.
+    """
+    group, business = (" new" if name in changes else "" for name in ("group", "business"))
+    own = " new" if changes else ""  # the key figure depends on both choices
     before, after = date - pd.DateOffset(months=1), date + pd.DateOffset(months=1)
     return f"""<div class="sign"><div class="names">
     <div class="side"><small>Previous</small>{before:%B}</div>
-    <div class="here"><div class="code">{letter}<b>{date.month:02d}</b></div>
+    <div class="here"><div class="code{group}">{letter}<b>{date.month:02d}</b></div>
     <div class="month">{date:%B}<span>{date.year}年{date.month}月</span></div></div>
     <div class="side"><small>Next</small>{after:%B}</div></div>
     <div class="band"><i></i></div>
-    <div class="answer"><p>{escape(first)}</p><p>{escape(second)}</p></div></div>"""
+    <div class="answer"><div class="{group}"><p class="main">{escape(first)}</p><p>{escape(second)}</p></div>
+    <div class="own"><p class="who{business}"><i>{icon}</i>{escape(title)}</p>
+    <div class="{own}"><p class="figure">{figure}</p><p>{escape(text)}</p></div></div></div></div>"""
 
 
 def get_shade(share: float) -> str:

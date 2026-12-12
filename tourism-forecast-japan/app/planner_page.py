@@ -14,9 +14,13 @@ LINES = {
     "English-speaking": ("E", "English-speaking visitors"),
     "Canada (bilingual)": ("C", "Canadian visitors"),
 }
-# Business -> what it sells in the spending survey, advice, activities it could offer.
+# Business -> pictogram, what it sells in the spending survey, sections of the page
+# (the most useful first), advice, activities it could offer.
 BUSINESSES = {
     "Guided tours": {
+        "icon": "tour",
+        "title": "For your guided tours",
+        "sections": ["who", "wishes", "where", "spending"],
         "item": "Tours and guides",
         "busy": "Book your guides early",
         "quiet": "test small-group or themed tours",
@@ -26,18 +30,27 @@ BUSINESSES = {
         ],
     },
     "Hotel": {
+        "icon": "hotel",
+        "title": "For your hotel",
+        "sections": ["where", "spending", "wishes", "who"],
         "item": "Accommodation",
         "busy": "Open all your rooms and review your prices",
         "quiet": "offer longer stays at a lower price",
         "ideas": ["Stay in a ryokan", "Hot springs"],
     },
     "Restaurant": {
+        "icon": "restaurant",
+        "title": "For your restaurant",
+        "sections": ["spending", "who", "where", "wishes"],
         "item": "Food and drink",
         "busy": "Plan more staff and a menu in their language",
         "quiet": "count on residents instead",
         "ideas": ["Japanese food", "Sake and shochu"],
     },
     "Travel agency": {
+        "icon": "luggage",
+        "title": "For your travel agency",
+        "sections": ["where", "wishes", "spending", "who"],
         "item": "Whole trip",
         "busy": "Reserve rooms and trains early",
         "quiet": "sell off-season packages",
@@ -76,9 +89,14 @@ export default function({ data, parentElement, setTriggerValue }) {
 
 def choose() -> tuple[str, str, pd.Timestamp]:
     """Controls of the page: business, visitors, month."""
-    first, second, third = st.columns(3)
-    business = first.selectbox("My business", list(BUSINESSES), key="business", filter_mode=None)
-    group = second.selectbox("The visitors I want", list(LINES), key="group", filter_mode=None)
+    business = st.segmented_control(
+        "My business", list(BUSINESSES), key="business", default="Guided tours", required=True,
+        format_func=lambda name: f":material/{BUSINESSES[name]['icon']}: {name}",
+    )
+    second, third = st.columns([2, 1])
+    group = second.segmented_control(
+        "The visitors I want", list(LINES), key="group", default="French-speaking", required=True
+    )
     months = list(facts.load_forecast(group).index)
     # Opens on the busiest month of the first group; a click on the line changes it.
     st.session_state.setdefault("month", facts.load_forecast(group)["forecast"].idxmax())
@@ -88,7 +106,38 @@ def choose() -> tuple[str, str, pd.Timestamp]:
     return business, group, month
 
 
-def show_when(group: str, month: pd.Timestamp) -> None:
+def describe_business(business: str, group: str, month: pd.Timestamp) -> tuple[str, str]:
+    """Key figure of a business, and the sentence that explains it."""
+    item = BUSINESSES[business]["item"]
+    own, everyone = facts.load_spending(group).loc[item]
+    difference = 100 * (own / everyone - 1)
+    subject = "the whole trip" if item == "Whole trip" else item.lower()
+    text = (
+        f"spent on {subject} by one visitor per trip, {abs(difference):.0f}% {'more' if difference > 0 else 'less'} than the average "
+        "foreign visitor."
+    )
+    regions = facts.load_regions(group)
+    nights = regions[regions["date"] == month].set_index("prefecture")["nights"]
+    if business == "Hotel":
+        text += f" About {sg.round_nights(nights.sum())} hotel nights expected in {month:%B}."
+    elif business == "Travel agency":
+        best = nights.drop(CLASSIC_ROUTE).nlargest(2).index
+        text += f" Beyond Tokyo, Kyoto and Osaka, {sg.join_words(list(best))} lead in {month:%B}."
+    else:
+        areas = [SHORT_AREAS.get(name, name) for name in facts.load_tokyo(group, "area")[0].index[:2]]
+        text += f" Most visited areas in Tokyo: {sg.join_words(areas)}."
+    return f"¥{round(own, -2):,.0f}", text
+
+
+def find_changes(business: str, group: str) -> set[str]:
+    """What the user has just changed: these parts of the sign are animated."""
+    choice = {"business": business, "group": group}
+    before = st.session_state.get("last_choice", choice)
+    st.session_state["last_choice"] = choice
+    return {name for name in choice if choice[name] != before[name]}
+
+
+def show_when(business: str, group: str, month: pd.Timestamp) -> None:
     letter, people = LINES[group]
     forecast = facts.load_forecast(group)
     row, average = forecast.loc[month], forecast["forecast"].mean()
@@ -106,6 +155,8 @@ def show_when(group: str, month: pd.Timestamp) -> None:
             f"About {sg.round_nights(row['forecast'])} {people} expected in Japan, {change} compared with "
             f"{month - pd.DateOffset(years=1):%B %Y}.",
             f"Likely range: {sg.round_nights(row['low'])} to {sg.round_nights(row['high'])} (80% interval). {level}",
+            BUSINESSES[business]["icon"], BUSINESSES[business]["title"], *describe_business(business, group, month),
+            find_changes(business, group),
         )
     )
 
@@ -324,12 +375,16 @@ def show() -> None:
     )
     business, group, month = choose()
     st.html(f"<style>:root{{--line:{GROUP_COLORS[group]}}}</style>")
-    show_when(group, month)
+    show_when(business, group, month)
     with st.container(key="board_plan"):
         st.subheader(f"Your plan for the year: {business.lower()}, {LINES[group][1]}")
         st.html(sg.draw_advice(make_advice(business, group)))
-    show_where(group, month)
-    show_who(group)
-    show_spending(business, group)
-    show_wishes(group)
+    sections = {
+        "where": lambda: show_where(group, month),
+        "who": lambda: show_who(group),
+        "spending": lambda: show_spending(business, group),
+        "wishes": lambda: show_wishes(group),
+    }
+    for name in BUSINESSES[business]["sections"]:
+        sections[name]()
     show_check(group)
