@@ -77,7 +77,25 @@ COUNTRIES = {
 # Subtotals of countries already listed above: skipped to avoid double counting.
 SKIPPED_SUBTOTALS = {"中東地域", "北欧地域"}
 
-# --- Language groups ---------------------------------------------------------
+# --- External variables ------------------------------------------------------
+START_DATE = "2003-01-01"  # first month of the JNTO file
+
+# Open-Meteo historical weather (ERA5 reanalysis), around Asakusa, Tokyo.
+WEATHER_URL = "https://archive-api.open-meteo.com/v1/archive"
+WEATHER_LATITUDE = 35.7148
+WEATHER_LONGITUDE = 139.7967
+# One single model for all years: mixing models could create a false jump.
+WEATHER_MODEL = "era5"
+WEATHER_RAW_FILE = RAW_DIR / "open_meteo_tokyo_daily.csv"
+WEATHER_CLEAN_FILE = PROCESSED_DIR / "weather_tokyo.csv"
+RAINY_DAY_MM = 1.0  # usual threshold for a "rainy day"
+
+# European Central Bank reference rates, monthly averages.
+ECB_URL = "https://data-api.ecb.europa.eu/service/data/EXR/M.JPY+USD.EUR.SP00.A"
+FX_RAW_FILE = RAW_DIR / "ecb_exchange_rates.csv"
+FX_CLEAN_FILE = PROCESSED_DIR / "exchange_rates.csv"
+
+# --- Language groups---------------------------------------------------------
 # JNTO counts nationalities, not languages, so the forecast groups only hold
 # countries where the link is clear. Canada is bilingual and stays on its own.
 FORECAST_GROUPS = {
