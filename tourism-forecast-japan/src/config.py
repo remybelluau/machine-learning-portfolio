@@ -150,6 +150,7 @@ COVID_END = "2022-12-01"
 # --- Forecast files read by the app ------------------------------------------
 FORECAST_FILE = PROCESSED_DIR / "forecast.csv"
 SCORES_FILE = PROCESSED_DIR / "model_scores.csv"
+CHECK_FILE = PROCESSED_DIR / "forecast_check.csv"  # final test, month by month
 
 # One fixed colour per group, in every chart. The three are colour-blind safe.
 GROUP_COLORS = {

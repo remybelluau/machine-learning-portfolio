@@ -1,0 +1,175 @@
+"""Look of the app: station signs, map and tables drawn in HTML."""
+
+from html import escape
+
+import pandas as pd
+
+INK, SOFT, RULE = "#17212b", "#586673", "#d5dce1"
+
+# Position of each prefecture on the simplified map: column, row.
+TILES = {
+    "Hokkaido": (12, 0), "Aomori": (12, 2), "Akita": (11, 3), "Iwate": (12, 3), "Yamagata": (11, 4),
+    "Miyagi": (12, 4), "Niigata": (11, 5), "Fukushima": (12, 5), "Fukui": (7, 6), "Ishikawa": (8, 6),
+    "Toyama": (9, 6), "Nagano": (10, 6), "Gunma": (11, 6), "Tochigi": (12, 6), "Ibaraki": (13, 6),
+    "Shimane": (4, 7), "Tottori": (5, 7), "Hyogo": (6, 7), "Kyoto": (7, 7), "Shiga": (8, 7), "Gifu": (9, 7),
+    "Yamanashi": (10, 7), "Saitama": (11, 7), "Tokyo": (12, 7), "Chiba": (13, 7), "Yamaguchi": (3, 8),
+    "Hiroshima": (4, 8), "Okayama": (5, 8), "Osaka": (7, 8), "Nara": (8, 8), "Aichi": (9, 8), "Shizuoka": (10, 8),
+    "Kanagawa": (11, 8), "Wakayama": (7, 9), "Mie": (8, 9), "Nagasaki": (0, 9), "Saga": (1, 9), "Fukuoka": (2, 9),
+    "Oita": (3, 9), "Kumamoto": (2, 10), "Miyazaki": (3, 10), "Kagoshima": (2, 11), "Ehime": (5, 10),
+    "Kagawa": (6, 10), "Kochi": (5, 11), "Tokushima": (6, 11), "Okinawa": (0, 12),
+}
+# Classes of the map: lowest share (%), strength of the colour, label.
+CLASSES = [(10, 100, "10% or more"), (3, 62, "3 to 10%"), (1, 36, "1 to 3%"), (0, 14, "less than 1%")]
+
+CSS = """
+.block-container{max-width:1120px;padding-top:4.5rem}
+h1{font-weight:900!important;font-size:2rem!important;padding-bottom:.4rem!important}
+h3{font-weight:900!important;font-size:1.6rem!important}
+[class*="st-key-board"]{background:#fff;padding:28px 32px 30px}
+.sign{background:#fff;border-top:6px solid #17212b;font-variant-numeric:tabular-nums}
+.sign .names{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;padding:24px 32px 16px;gap:16px}
+.sign .side{font-weight:700;font-size:20px}.sign .side small{display:block;font-size:14px;font-weight:500;color:#586673}
+.sign .side:last-child{text-align:right}
+.sign .here{display:flex;align-items:center;gap:22px}
+.sign .month{font-size:clamp(40px,7.5vw,78px);font-weight:900;line-height:1;letter-spacing:-.02em}
+.sign .month span{display:block;font-size:18px;font-weight:700;letter-spacing:0;margin-top:8px;color:#586673}
+.sign .code{flex:none;width:84px;height:84px;border-radius:50%;border:11px solid var(--line);display:grid;
+ place-content:center;text-align:center;font-weight:900;line-height:1;font-size:17px}
+.sign .code b{font-size:25px;font-weight:900}
+.sign .band{height:26px;background:var(--line);position:relative}
+.sign .band i{position:absolute;left:50%;width:26px;height:26px;background:#fff;transform:translateX(-50%);
+ clip-path:polygon(0 0,100% 50%,0 100%)}
+.sign .answer{padding:20px 32px 26px;display:grid;grid-template-columns:1.1fr 1fr;gap:8px 48px;align-items:baseline}
+.sign .answer p{margin:0;font-size:22px;font-weight:700;line-height:1.35}
+.sign .answer p+p{font-size:16px;font-weight:500;color:#586673;line-height:1.5}
+.lead{color:#586673;margin:0 0 14px;max-width:96ch}
+[data-testid="stCaptionContainer"]{color:#586673!important;opacity:1!important}
+.map{display:grid;grid-template-columns:repeat(14,1fr);gap:3px}
+.map div{aspect-ratio:1;border-radius:3px;display:grid;place-content:center;font-weight:900;font-size:16px}
+.map div:hover{outline:3px solid #17212b}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:16px;font-size:14px;color:#586673}
+.key span{display:flex;gap:6px;align-items:center}.key i{width:16px;height:16px;border-radius:3px}
+.grid{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.grid th{font-size:14px;font-weight:500;color:#586673;text-align:right;padding:0 0 8px;border:0;
+ border-bottom:2px solid #17212b;vertical-align:bottom;line-height:1.3}
+.grid td{padding:9px 0;border:0;border-bottom:1px solid #d5dce1;text-align:right}
+.grid th:first-child,.grid td:first-child{text-align:left}.grid td:first-child{font-weight:700}
+.grid .n{display:inline-block;width:1.6em;font-weight:900}
+.grid.heat td{border:0;padding:3px 0 3px 4px}.grid.heat td:not(:first-child){width:19%}
+.grid.heat td div{padding:7px 12px;border-radius:3px;font-weight:700}
+.bars{display:grid;gap:16px}
+.bars .row{display:grid;grid-template-columns:minmax(150px,24%) 1fr 104px;gap:16px;align-items:center}
+.bars .v{text-align:right;font-weight:700}
+.bars .track{height:24px;position:relative;background:#eef1f3}
+.bars .f{position:absolute;inset:0 auto 0 0;background:color-mix(in srgb,var(--line) 32%,#fff)}
+.bars .mine .f{background:var(--line)}
+.bars .a{position:absolute;top:-4px;bottom:-4px;width:3px;background:#17212b}
+.big{font-size:46px;font-weight:900;line-height:1.05;margin:0 0 8px;letter-spacing:-.01em}
+.advice{margin:8px 0 0!important;padding:0!important;display:grid;grid-template-columns:190px 1fr}
+.advice dt,.advice dd{margin:0!important;padding:15px 0;border-top:1px solid #d5dce1;font-size:18px}
+.advice dt{font-weight:900}.advice dd{max-width:64ch}
+@media(max-width:760px){
+ [class*="st-key-board"]{padding:20px 16px 22px}
+ .sign .names{grid-template-columns:1fr 1fr;padding:18px 16px 12px}
+ .sign .here{grid-column:1/-1;grid-row:1}
+ .sign .code{width:70px;height:70px;border-width:9px;font-size:14px}.sign .code b{font-size:20px}
+ .sign .answer{grid-template-columns:1fr;padding:16px}
+ .map{gap:2px}.map div{font-size:13px}
+ .bars .row{grid-template-columns:1fr auto;gap:6px 12px}.bars .track{grid-column:1/-1;grid-row:2}
+ .advice{grid-template-columns:1fr}.advice dd{border:0;padding-top:0}.advice dt{padding-bottom:2px}
+ .grid.heat td div{padding:7px 4px;text-align:center}.grid.heat th:not(:first-child){text-align:center}
+ .big{font-size:36px}
+}
+"""
+
+
+def tint(strength: float) -> str:
+    """Colour of the current line, mixed with white (100 = full colour)."""
+    return f"color-mix(in srgb,var(--line) {strength:.0f}%,#fff)"
+
+
+def draw_sign(letter: str, date: pd.Timestamp, first: str, second: str) -> str:
+    """Station sign: one month is one stop of the line."""
+    before, after = date - pd.DateOffset(months=1), date + pd.DateOffset(months=1)
+    return f"""<div class="sign"><div class="names">
+    <div class="side"><small>Previous</small>{before:%B}</div>
+    <div class="here"><div class="code">{letter}<b>{date.month:02d}</b></div>
+    <div class="month">{date:%B}<span>{date.year}年{date.month}月</span></div></div>
+    <div class="side"><small>Next</small>{after:%B}</div></div>
+    <div class="band"><i></i></div>
+    <div class="answer"><p>{escape(first)}</p><p>{escape(second)}</p></div></div>"""
+
+
+def draw_map(month: pd.DataFrame) -> str:
+    """One square per prefecture. `month` is indexed by prefecture, largest first."""
+    squares = []
+    for rank, (name, row) in enumerate(month.iterrows(), start=1):
+        column, line = TILES[name]
+        span = " / span 2" if name == "Hokkaido" else ""
+        strength = next(strength for lowest, strength, _ in CLASSES if row["share"] >= lowest)
+        label = f"{name}: about {round_nights(row['nights'])} nights, {row['share']:.1f}%"
+        squares.append(
+            f'<div title="{label}" style="grid-column:{column + 1}{span};grid-row:{line + 1}{span};'
+            f'background:{tint(strength)}">{rank if rank <= 8 else ""}</div>'
+        )
+    key = "".join(f'<span><i style="background:{tint(strength)}"></i>{label}</span>' for _, strength, label in CLASSES)
+    return f'<div class="map">{"".join(squares)}</div><div class="key">Share of the nights: {key}</div>'
+
+
+def draw_ranking(month: pd.DataFrame, count: int = 8) -> str:
+    """Main prefectures of the month, next to the numbers of the map."""
+    rows = "".join(
+        f'<tr><td><span class="n">{rank}</span>{name}</td><td>{round_nights(row["nights"])}</td>'
+        f'<td>{format_change(row["change"])}</td></tr>'
+        for rank, (name, row) in enumerate(month.head(count).iterrows(), start=1)
+    )
+    return (
+        '<table class="grid"><thead><tr><th>Prefecture</th><th>Nights</th><th>Compared with its<br>average month</th>'
+        f"</tr></thead><tbody>{rows}</tbody></table>"
+    )
+
+
+def draw_heat_table(share: pd.DataFrame, ages: list[str], title: str) -> str:
+    """Share of visitors by age, the darker the more popular."""
+    head = "".join(f"<th>{age.replace('-', ' to ')}</th>" for age in ages)
+    rows = "".join(
+        f"<tr><td>{escape(str(name))}</td>"
+        + "".join(f'<td><div style="background:{tint(max(6, 0.62 * row[age]))}">{row[age]:.0f}%</div></td>' for age in ages)
+        + "</tr>"
+        for name, row in share.iterrows()
+    )
+    return f'<table class="grid heat"><thead><tr><th>{title}</th>{head}</tr></thead><tbody>{rows}</tbody></table>'
+
+
+def draw_bars(values: pd.Series, marks: pd.Series, highlight: list[str], unit: str) -> str:
+    """Horizontal bars with a black mark for comparison."""
+    top = 1.04 * max(values.max(), marks.max())
+    rows = []
+    for name, value in values.items():
+        label = f"¥{round(value, -2):,.0f}" if unit == "yen" else f"{value:.0f}% → {marks[name]:.0f}%"
+        rows.append(
+            f'<div class="row{" mine" if name in highlight else ""}"><b>{escape(name)}</b><div class="track">'
+            f'<div class="f" style="width:{100 * value / top:.1f}%"></div>'
+            f'<div class="a" style="left:{100 * marks[name] / top:.1f}%"></div></div><div class="v">{label}</div></div>'
+        )
+    return f'<div class="bars">{"".join(rows)}</div>'
+
+
+def draw_advice(advice: dict[str, str]) -> str:
+    items = "".join(f"<dt>{escape(title)}</dt><dd>{escape(text)}</dd>" for title, text in advice.items())
+    return f'<dl class="advice">{items}</dl>'
+
+
+def round_nights(value: float) -> str:
+    """Two or three significant digits: more would suggest a false precision."""
+    step = 1000 if value >= 100_000 else 100 if value >= 1000 else 10
+    return f"{step * round(value / step):,}"
+
+
+def format_change(value: float) -> str:
+    sign = "+" if value > 0.5 else "−" if value < -0.5 else ""
+    return f"{sign}{abs(value):.0f}%"
+
+
+def join_words(words: list[str]) -> str:
+    return words[0] if len(words) == 1 else f"{', '.join(words[:-1])} and {words[-1]}"

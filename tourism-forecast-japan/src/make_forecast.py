@@ -5,6 +5,7 @@ Usage: python src/make_forecast.py
 Outputs (data/processed):
     forecast.csv      series, date, origin, forecast, low, high (80% interval), naive
     model_scores.csv  average error of each model, in validation and on the final test
+    forecast_check.csv  final test month by month: what the model would have said a year ago
 
 The model is LightGBM with past arrivals and calendar variables. It was chosen
 after the final test, where the first choice (SARIMA) failed: see notebook 03.
@@ -15,7 +16,7 @@ import pandas as pd
 import data
 import evaluate as ev
 import models
-from config import FORECAST_FILE, FORECAST_GROUPS, SCORES_FILE
+from config import CHECK_FILE, FORECAST_FILE, FORECAST_GROUPS, SCORES_FILE
 from features import CALENDAR_FEATURES, PAST_FEATURES, build_features
 
 MODEL_NAME = "LightGBM"
@@ -25,6 +26,21 @@ COLUMNS = [*PAST_FEATURES, *CALENDAR_FEATURES]
 def add_groups(countries: pd.DataFrame) -> pd.DataFrame:
     """Put the groups next to the countries (Canada alone is both)."""
     return pd.concat([data.sum_groups(countries, FORECAST_GROUPS), countries], axis=1)
+
+
+def save_check(checks: pd.DataFrame) -> pd.DataFrame:
+    """Save the final test: forecast, interval, last year and reality."""
+    model = checks[checks["model"] == MODEL_NAME]
+    # The interval must not know the test: it is learnt from the validation only.
+    factor = ev.calibrate_interval(model[model["set"] == "validation"], level=0.8)
+    check = ev.add_interval(model[model["set"] == "final test"], factor)
+    naive = checks[(checks["model"] == "Same month last year") & (checks["set"] == "final test")]
+    naive = naive[["series", "date", "forecast"]].rename(columns={"forecast": "naive"})
+    check = check.merge(naive, on=["series", "date"], validate="one_to_one")
+    numbers = ["forecast", "low", "high", "naive", "actual"]
+    check[numbers] = check[numbers].round(0).astype(int)
+    check[["series", "date", *numbers]].to_csv(CHECK_FILE, index=False)
+    return check
 
 
 def make_forecast() -> tuple[pd.DataFrame, pd.DataFrame]:
@@ -46,6 +62,8 @@ def make_forecast() -> tuple[pd.DataFrame, pd.DataFrame]:
     scores = checks.groupby(["model", "set", "series"], sort=False, as_index=False).agg(
         mape=("percentage_error", "mean"), mae=("absolute_error", "mean")
     )
+
+    save_check(checks)
 
     # The interval is learnt from all the past errors of the model.
     factor = ev.calibrate_interval(checks[checks["model"] == MODEL_NAME], level=0.8)
