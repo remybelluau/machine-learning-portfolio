@@ -17,13 +17,13 @@ files. This project turns it into a forecast, then into a plan that can be read 
 
 | | |
 |---|---|
-| **French-speaking visitors, November 2026 to October 2027** | about 522,000 (+8% on the previous 12 months) |
-| **English-speaking visitors, same period** | about 5,032,000 (−1%) |
+| **French-speaking visitors, November 2026 to October 2027** | about 523,000 (+8% on the previous 12 months) |
+| **English-speaking visitors, same period** | about 5,077,000 (stable) |
 | **Typical error of one month, on 12 months the model had not seen** | 9% |
 | **By prefecture: error, compared with repeating the last known year** | 26% instead of 41% |
 
 **The model helps for some visitors and not for others.** On the final test it is better than "same month last year" for
-French-speaking visitors (8.8% against 11.1%), but worse for English-speaking visitors (10.1% against 7.1%). The app shows
+French-speaking visitors (8.5% against 11.1%), but worse for English-speaking visitors (8.9% against 7.1%). The app shows
 this comparison for every group.
 
 ![Forecast against reality on the final test](images/app_check.png)
@@ -54,8 +54,10 @@ The groups are **nationalities, not languages**, because arrivals are counted by
 3. **Use only what is known on the forecast date:** past arrivals, recent growth, month, Easter, public and school holidays.
 4. **Validate in time order.** Models are compared on 9 past dates, with 12 months forecast each time. The last 12 months
    are kept apart as a final test.
-5. **Give a range with each forecast.** The 80% interval comes from the errors made in validation.
-6. **Split by prefecture.** The national forecast is multiplied by the nights per visitor of each prefecture and month.
+5. **Learn from similar markets.** Five countries give few examples, so the model is trained on 15 distant countries. Only the
+   five shown in the app are forecast.
+6. **Give a range with each forecast.** The 80% interval comes from the errors made in validation.
+7. **Split by prefecture.** The national forecast is multiplied by the nights per visitor of each prefecture and month.
 
 ### Models compared
 
@@ -66,17 +68,24 @@ Average error of one month (MAPE) over the three groups. Lower is better.
 | Same month last year | 16.3% | 9.3% |
 | Linear regression | 14.3% | 10.6% |
 | SARIMA | **8.1%** | 14.1% |
-| **LightGBM (used in the app)** | 9.0% | **9.2%** |
+| LightGBM, trained on 5 countries | 9.0% | 9.2% |
+| **LightGBM, trained on 15 countries (used in the app)** | 8.5% | **8.6%** |
 
 **The first choice failed.** SARIMA won the validation, but growth slowed down sharply in 2026 and it kept extending the
-old trend. LightGBM replaced it *after* the final test, so its 9.2% is not neutral proof. The fair check will be the next
+old trend. LightGBM replaced it *after* the final test, and the 10 extra countries
+were added later still, so its 8.6% is not neutral proof. The fair check will be the next
 months published by JNTO.
 
 **No data leak was found.** Replacing every figure after the forecast date by absurd values changes nothing in the
 forecasts.
 
-**Ideas tested without a proven gain:** Tokyo weather, exchange rates, scheduled flights to Japan, training on 27
-countries, averaging several models. They were left out to keep the model simple.
+**Ideas tested without a proven gain:** Tokyo weather, scheduled flights to Japan, long weekends, Japanese holidays, averaging
+several models. They were left out to keep the model simple.
+
+**The exchange rate looked like the best idea, and was rejected.** It cut the error a little before 2019 and a lot in 2024,
+when the yen fell while travel was recovering, but not in the following months. It also made the model too sure of itself: on the final test, the range
+meant to contain 80% of the months contained only 58% of them for English-speaking visitors. The comparison can be run
+again with `python src/compare_inputs.py`.
 
 ## The app
 

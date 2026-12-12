@@ -20,6 +20,7 @@ def show() -> None:
 2. **The clues.** Past arrivals since 2003, recent growth, month, Easter, public and school holidays. The months of closed
    borders (2020 to 2022) are hidden.
 3. **The model.** LightGBM: 300 small decision trees, each one correcting the errors of the previous ones.
+   It learns from 15 distant countries, because the five shown here give few examples.
 4. **The regions.** The national forecast is split between the 47 prefectures with the nights per visitor of each month.
 5. **The plan.** Simple rules on these numbers. No machine learning there: you can check every sentence on the page.
 
@@ -50,7 +51,8 @@ it is only level with "same month last year". The next months published by JNTO 
         st.subheader("Tested, and limits")
         st.markdown(
             """
-**Tested without a proven gain:** weather in Tokyo, exchange rate, scheduled flights to Japan, training on 27 countries.
+**Tested without a proven gain:** weather in Tokyo (even when known in advance), scheduled flights to Japan, long weekends and
+Japanese holidays. The exchange rate helped in 2024 but not since, and it made the likely range too narrow: it was left out.
 
 **What it cannot foresee:** an earthquake, a pandemic, a new visa rule, a sudden change of trend.
 

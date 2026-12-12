@@ -148,11 +148,12 @@ def show_when(group: str, month: pd.Timestamp, is_new: bool) -> None:
         level = f"The quietest of the next 12 months: {100 - 100 * ratio:.0f}% below an average month."
     else:
         level = f"Number {rank} of the next 12 months, {sg.format_change(100 * ratio - 100)} against an average month."
-    change = sg.format_change(100 * (row["forecast"] / row["naive"] - 1))
+    growth = 100 * (row["forecast"] / row["naive"] - 1)
+    change = "About the same as" if abs(growth) < 0.5 else f"{sg.format_change(growth)} compared with"
     st.html(
         sg.draw_scene(
             f"{month:%B %Y} should bring about {sg.round_nights(row['forecast'])} {PEOPLE[group]} to Japan.",
-            f"{change} compared with {month - pd.DateOffset(years=1):%B %Y}. Likely range: "
+            f"{change} {month - pd.DateOffset(years=1):%B %Y}. Likely range: "
             f"{sg.round_nights(row['low'])} to {sg.round_nights(row['high'])} (80% interval). {level}",
             is_new,
         )
