@@ -19,5 +19,7 @@ venv/
 .DS_Store
 Thumbs.db
 
-# Note: data/ is NOT ignored, so the project can be re-run and the app deployed
-# without downloading again. Check each source's licence before committing a file.
+# Original files are downloaded by the scripts in src/, not republished here.
+# data/processed/ is kept in Git so that the app can be deployed.
+data/raw/*
+!data/raw/.gitkeep
