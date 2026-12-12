@@ -1,0 +1,23 @@
+# Tested with Python 3.14
+# Lower bound = version current when the project started (December 2026).
+# Upper bound = next major version, which may break the code.
+
+# Data collection and cleaning
+pandas>=3.1,<4
+numpy>=2.5,<3
+requests>=2.34,<3
+openpyxl>=3.1,<4        # read Excel files
+holidays>=0.110,<1      # public holidays by country
+
+# Modelling
+statsmodels>=0.15,<0.16 # SARIMA, ETS
+scikit-learn>=1.10,<2   # time series cross-validation, metrics
+lightgbm>=4.7,<5        # gradient boosting
+
+# Charts and app
+matplotlib>=3.11,<4
+plotly>=7.2,<8
+streamlit>=1.68,<2
+
+# Notebooks
+jupyterlab>=4.6,<5
