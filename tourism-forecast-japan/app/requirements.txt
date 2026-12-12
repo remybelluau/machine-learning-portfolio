@@ -1,0 +1,5 @@
+# Libraries of the app only, installed by Streamlit Community Cloud, which looks
+# for this file next to the app. The full list is in ../requirements.txt.
+pandas>=3.1,<4
+plotly>=7.2,<8
+streamlit>=1.68,<2
