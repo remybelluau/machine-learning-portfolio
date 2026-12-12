@@ -2,7 +2,7 @@
 
 A business intelligence and forecasting tool for the sales team of an automotive supplier working with Japanese carmakers.
 
-**Status: work in progress.** The project structure and the source inventory come first. No result is published yet.
+**Status: work in progress.** The sources have been checked: see the [source inventory](docs/source_inventory.md). No result is published yet.
 
 ## Business problem
 
