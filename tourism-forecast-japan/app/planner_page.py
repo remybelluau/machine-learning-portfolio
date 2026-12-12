@@ -8,11 +8,11 @@ import plots
 import signage as sg
 from config import GROUP_COLORS
 
-# Group -> letter of the line, name in a sentence.
-LINES = {
-    "French-speaking": ("F", "French-speaking visitors"),
-    "English-speaking": ("E", "English-speaking visitors"),
-    "Canada (bilingual)": ("C", "Canadian visitors"),
+# Group -> name in a sentence.
+PEOPLE = {
+    "French-speaking": "French-speaking visitors",
+    "English-speaking": "English-speaking visitors",
+    "Canada (bilingual)": "Canadian visitors",
 }
 # Business -> pictogram, what it sells in the spending survey, sections of the page
 # (the most useful first), advice, activities it could offer.
@@ -95,7 +95,7 @@ def choose() -> tuple[str, str, pd.Timestamp]:
     )
     second, third = st.columns([2, 1])
     group = second.segmented_control(
-        "The visitors I want", list(LINES), key="group", default="French-speaking", required=True, wrap=True
+        "The visitors I want", list(PEOPLE), key="group", default="French-speaking", required=True, wrap=True
     )
     months = list(facts.load_forecast(group).index)
     # Opens on the busiest month of the first group; a click on the line changes it.
@@ -113,7 +113,7 @@ def describe_business(business: str, group: str, month: pd.Timestamp) -> tuple[s
     difference = 100 * (own / everyone - 1)
     subject = "the whole trip" if item == "Whole trip" else item.lower()
     text = (
-        f"spent on {subject} by one visitor per trip, {abs(difference):.0f}% {'more' if difference > 0 else 'less'} than the average "
+        f"spent by one visitor on {subject}{'' if item == 'Whole trip' else ' per trip'}, {abs(difference):.0f}% {'more' if difference > 0 else 'less'} than the average "
         "foreign visitor."
     )
     regions = facts.load_regions(group)
@@ -130,15 +130,15 @@ def describe_business(business: str, group: str, month: pd.Timestamp) -> tuple[s
 
 
 def find_changes(business: str, group: str) -> set[str]:
-    """What the user has just changed: these parts of the sign are animated."""
+    """What the user has just changed: these parts of the page are animated."""
     choice = {"business": business, "group": group}
     before = st.session_state.get("last_choice", choice)
     st.session_state["last_choice"] = choice
     return {name for name in choice if choice[name] != before[name]}
 
 
-def show_when(business: str, group: str, month: pd.Timestamp) -> None:
-    letter, people = LINES[group]
+def show_when(group: str, month: pd.Timestamp, is_new: bool) -> None:
+    """Main sentence of the page: visitors expected in the month."""
     forecast = facts.load_forecast(group)
     row, average = forecast.loc[month], forecast["forecast"].mean()
     ratio, rank = row["forecast"] / average, int(forecast["forecast"].rank(ascending=False)[month])
@@ -150,15 +150,17 @@ def show_when(business: str, group: str, month: pd.Timestamp) -> None:
         level = f"Number {rank} of the next 12 months, {sg.format_change(100 * ratio - 100)} against an average month."
     change = sg.format_change(100 * (row["forecast"] / row["naive"] - 1))
     st.html(
-        sg.draw_sign(
-            letter, month,
-            f"About {sg.round_nights(row['forecast'])} {people} expected in Japan, {change} compared with "
-            f"{month - pd.DateOffset(years=1):%B %Y}.",
-            f"Likely range: {sg.round_nights(row['low'])} to {sg.round_nights(row['high'])} (80% interval). {level}",
-            BUSINESSES[business]["icon"], BUSINESSES[business]["title"], *describe_business(business, group, month),
-            find_changes(business, group),
+        sg.draw_scene(
+            f"{month:%B %Y} should bring about {sg.round_nights(row['forecast'])} {PEOPLE[group]} to Japan.",
+            f"{change} compared with {month - pd.DateOffset(years=1):%B %Y}. Likely range: "
+            f"{sg.round_nights(row['low'])} to {sg.round_nights(row['high'])} (80% interval). {level}",
+            is_new,
         )
     )
+
+
+def show_year(group: str, month: pd.Timestamp) -> None:
+    forecast = facts.load_forecast(group)
 
     def pick_month() -> None:
         points = st.session_state[chart_key]["selection"]["points"]
@@ -167,7 +169,8 @@ def show_when(business: str, group: str, month: pd.Timestamp) -> None:
 
     with st.container(key="board_year"):
         # A new key for each month: the same bar can then be clicked again later.
-        chart_key = f"line_{letter}_{month:%Y%m}"
+        st.subheader("The next 12 months")
+        chart_key = f"year_{group}_{month:%Y%m}"
         st.plotly_chart(
             plots.plot_year(forecast, month, GROUP_COLORS[group]),
             key=chart_key, on_select=pick_month, selection_mode="points", config=CHART,
@@ -231,7 +234,7 @@ def show_zoom(group: str, month: pd.Timestamp, rows: pd.DataFrame, name: str) ->
         )
     )
     st.caption(
-        f"{LINES[group][1]}. The expected figure is the exact output of the model, not an exact prediction: look at the "
+        f"{PEOPLE[group]}. The expected figure is the exact output of the model, not an exact prediction: look at the "
         f"range. {facts.LAST_FULL_YEAR} is the last year that can be compared, because the survey changed in 2026."
     )
 
@@ -293,7 +296,7 @@ def show_who(group: str) -> None:
 def show_spending(business: str, group: str) -> None:
     spending = facts.load_spending(group)
     item = BUSINESSES[business]["item"]
-    people = LINES[group][1]
+    people = PEOPLE[group]
     visitors = facts.load_forecast(group)["forecast"].sum()
     own, everyone = spending.loc[item]
     market = visitors * own
@@ -303,7 +306,7 @@ def show_spending(business: str, group: str) -> None:
     with st.container(key="board_spend"):
         st.subheader("What one visitor spends in Japan")
         st.html(
-            '<p class="lead">Average per trip, 2023 to 2025. The black mark shows the average of all foreign visitors. '
+            '<p class="lead">Average per trip, 2023 to 2025. The thin mark shows the average of all foreign visitors. '
             "Tours and guides are part of leisure.</p>"
         )
         left, right = st.columns([1.35, 1], gap="large")
@@ -368,15 +371,17 @@ def make_advice(business: str, group: str) -> dict[str, str]:
 
 
 def show() -> None:
-    st.title("Inbound Line")
-    st.html(
-        '<p class="lead">When foreign visitors come to Japan, where they go and what they spend: plan your year with it.</p>'
-    )
-    business, group, month = choose()
-    st.html(f"<style>:root{{--line:{GROUP_COLORS[group]}}}</style>")
-    show_when(business, group, month)
+    with st.container(key="hero"):
+        st.html('<h1 class="brand">Inbound Line</h1>')
+        business, group, month = choose()
+        changes = find_changes(business, group)
+        show_when(group, month, "group" in changes)
+    st.html(sg.set_colors(GROUP_COLORS[group]))
+    texts = BUSINESSES[business]
+    st.html(sg.draw_key_figure(texts["icon"], texts["title"], *describe_business(business, group, month), bool(changes)))
+    show_year(group, month)
     with st.container(key="board_plan"):
-        st.subheader(f"Your plan for the year: {business.lower()}, {LINES[group][1]}")
+        st.subheader("Your plan for the year")
         st.html(sg.draw_advice(make_advice(business, group)))
     sections = {
         "where": lambda: show_where(group, month),
@@ -384,6 +389,6 @@ def show() -> None:
         "spending": lambda: show_spending(business, group),
         "wishes": lambda: show_wishes(group),
     }
-    for name in BUSINESSES[business]["sections"]:
+    for name in texts["sections"]:
         sections[name]()
     show_check(group)

@@ -9,7 +9,8 @@ CODE_URL = "https://github.com/remybelluau/machine-learning-portfolio"
 
 
 def show() -> None:
-    st.title("How it works")
+    with st.container(key="hero"):
+        st.title("How it works")
     with st.container(key="board_method"):
         st.subheader("From past arrivals to a plan")
         st.markdown(

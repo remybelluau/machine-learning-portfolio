@@ -11,7 +11,8 @@ CHART = {"displayModeBar": False}
 
 
 def show() -> None:
-    st.title("Where visitors come from")
+    with st.container(key="hero"):
+        st.title("Where visitors come from")
     history = facts.load_arrivals()
     regions = facts.load_arrivals("region")
     total = data.sum_by_year(facts.load_arrivals("total"))["All countries"]

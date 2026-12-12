@@ -154,9 +154,9 @@ CHECK_FILE = PROCESSED_DIR / "forecast_check.csv"  # final test, month by month
 
 # One fixed colour per group, in every chart. The three are colour-blind safe.
 GROUP_COLORS = {
-    "French-speaking": "#257de0",
-    "English-speaking": "#f47230",
-    "Canada (bilingual)": "#00b894",
+    "French-speaking": "#1f4e9e",
+    "English-speaking": "#2a9d8f",
+    "Canada (bilingual)": "#8c2f55",
 }
 
 # --- Surveys: where visitors sleep, what they spend, what they do -------------

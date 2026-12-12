@@ -4,18 +4,18 @@ import pandas as pd
 import plotly.graph_objects as go
 
 MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
-BLUE = "#257de0"
+BLUE = "#1f4e9e"
 INK = "#17212b"
 GREY = "#8c8c8c"
 SOFT_GRID = "rgba(140,140,140,0.25)"
 # Fixed order and colour for each continent.
 REGION_COLORS = {
-    "Asia": "#257de0",
-    "North America": "#f47230",
-    "Europe": "#00b894",
-    "Oceania": "#f2a600",
-    "South America": "#ee7fac",
-    "Africa": "#008a17",
+    "Asia": "#1f4e9e",
+    "North America": "#8c2f55",
+    "Europe": "#2a9d8f",
+    "Oceania": "#c9a227",
+    "South America": "#7c6bb0",
+    "Africa": "#5f6b76",
 }
 
 
@@ -164,7 +164,7 @@ def plot_seasonality(index: pd.Series) -> go.Figure:
     figure = go.Figure(
         go.Heatmap(
             z=table, x=MONTH_NAMES, y=[str(year) for year in table.index], zmin=40, zmid=100, zmax=160,
-            colorscale=[[0, "#257de0"], [0.5, "#efefef"], [1, "#ec4647"]], xgap=2, ygap=2,
+            colorscale=[[0, "#1f4e9e"], [0.5, "#efefef"], [1, "#a8325c"]], xgap=2, ygap=2,
             colorbar={"title": "Index", "thickness": 12},
             hovertemplate="%{x} %{y}: %{z:.0f}<extra></extra>",
         )

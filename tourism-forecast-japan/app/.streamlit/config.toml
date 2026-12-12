@@ -1,4 +1,4 @@
-# Look of the app: Japanese station signs (white boards, black ink, one colour per line).
+# Look of the app. The other colours are in signage.py.
 [theme]
 base = "light"
 primaryColor = "#17212b"
@@ -7,7 +7,7 @@ secondaryBackgroundColor = "#eef1f3"
 textColor = "#17212b"
 borderColor = "#97a4ae"
 showWidgetBorder = true
-baseRadius = "small"
+baseRadius = "medium"
 font = "'Zen Kaku Gothic New':https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap, sans-serif"
 
 [browser]
