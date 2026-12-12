@@ -22,6 +22,12 @@ TILES = {
 CLASSES = [(10, 100, "10% or more"), (3, 62, "3 to 10%"), (1, 36, "1 to 3%"), (0, 14, "less than 1%")]
 
 CSS = """
+/* A page to read, not to write: no text cursor, except where text can be typed. */
+.stApp,.stApp input,[data-testid="stDialog"]{cursor:default;caret-color:transparent}
+.stApp a,.stApp button,.stApp [data-testid="stSelectbox"] input,[role="option"],.stApp summary *{cursor:pointer}
+.stApp .draglayer,.stApp .draglayer *{cursor:default!important}
+.st-key-board_year .draglayer .nsewdrag{cursor:pointer!important}
+.sign,.map,.stApp button,.stApp label,.stApp [data-testid="stSelectbox"]{user-select:none}
 .block-container{max-width:1120px;padding-top:4.5rem}
 h1{font-weight:900!important;font-size:2rem!important;padding-bottom:.4rem!important}
 h3{font-weight:900!important;font-size:1.6rem!important}
@@ -45,8 +51,24 @@ h3{font-weight:900!important;font-size:1.6rem!important}
 .lead{color:#586673;margin:0 0 14px;max-width:96ch}
 [data-testid="stCaptionContainer"]{color:#586673!important;opacity:1!important}
 .map{display:grid;grid-template-columns:repeat(14,1fr);gap:3px}
-.map div{aspect-ratio:1;border-radius:3px;display:grid;place-content:center;font-weight:900;font-size:16px}
-.map div:hover{outline:3px solid #17212b}
+.map button{aspect-ratio:1;border-radius:3px;display:grid;place-content:center;font-family:inherit;font-weight:900;font-size:16px;line-height:1;
+ color:#17212b;border:0;padding:0;margin:0;position:relative;transition:transform .12s ease-out}
+.map button:hover,.map button:focus-visible{transform:scale(1.28);z-index:5;outline:3px solid #17212b}
+.map button::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 7px);left:50%;translate:-50% 0;
+ background:#17212b;color:#fff;font-size:12px;font-weight:700;line-height:1.3;white-space:nowrap;padding:5px 9px;
+ border-radius:3px;opacity:0;pointer-events:none}
+.map button.left::after{left:0;translate:0 0}.map button.right::after{left:auto;right:0;translate:0 0}
+.map button:hover::after,.map button:focus-visible::after{opacity:1}
+.map:has(button:hover) button:focus-visible:not(:hover){transform:none;z-index:0}
+.map:has(button:hover) button:focus-visible:not(:hover)::after{opacity:0}
+@media(prefers-reduced-motion:reduce){.map button{transition:none}}
+.zoom{display:flex;align-items:center;gap:20px;margin-bottom:18px}
+.zoom i{flex:none;width:76px;height:76px;border-radius:5px;display:grid;place-content:center;font-style:normal;font-weight:900;font-size:30px;line-height:1}
+.zoom p{margin:0;font-size:16px;color:#586673;line-height:1.4}
+.zoom p b{display:block;font-size:40px;font-weight:900;line-height:1.1;color:#17212b;font-variant-numeric:tabular-nums}
+.facts{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.facts td{border:0;border-top:1px solid #d5dce1;padding:10px 0;color:#586673;line-height:1.35}
+.facts td+td{text-align:right;font-weight:700;color:#17212b;padding-left:16px}
 .key{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:16px;font-size:14px;color:#586673}
 .key span{display:flex;gap:6px;align-items:center}.key i{width:16px;height:16px;border-radius:3px}
 .grid{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
@@ -74,7 +96,7 @@ h3{font-weight:900!important;font-size:1.6rem!important}
  .sign .here{grid-column:1/-1;grid-row:1}
  .sign .code{width:70px;height:70px;border-width:9px;font-size:14px}.sign .code b{font-size:20px}
  .sign .answer{grid-template-columns:1fr;padding:16px}
- .map{gap:2px}.map div{font-size:13px}
+ .map{gap:2px}.map button{font-size:13px}
  .bars .row{grid-template-columns:1fr auto;gap:6px 12px}.bars .track{grid-column:1/-1;grid-row:2}
  .advice{grid-template-columns:1fr}.advice dd{border:0;padding-top:0}.advice dt{padding-bottom:2px}
  .grid.heat td div{padding:7px 4px;text-align:center}.grid.heat th:not(:first-child){text-align:center}
@@ -100,20 +122,36 @@ def draw_sign(letter: str, date: pd.Timestamp, first: str, second: str) -> str:
     <div class="answer"><p>{escape(first)}</p><p>{escape(second)}</p></div></div>"""
 
 
+def get_shade(share: float) -> str:
+    """Colour of a prefecture on the map, from its share (%) of the nights."""
+    return tint(next(strength for lowest, strength, _ in CLASSES if share >= lowest))
+
+
 def draw_map(month: pd.DataFrame) -> str:
-    """One square per prefecture. `month` is indexed by prefecture, largest first."""
+    """One square (a button) per prefecture. `month` is indexed by prefecture, largest first."""
     squares = []
     for rank, (name, row) in enumerate(month.iterrows(), start=1):
         column, line = TILES[name]
         span = " / span 2" if name == "Hokkaido" else ""
-        strength = next(strength for lowest, strength, _ in CLASSES if row["share"] >= lowest)
-        label = f"{name}: about {round_nights(row['nights'])} nights, {row['share']:.1f}%"
+        # Near the edges, the label opens towards the middle of the map.
+        side = "left" if column <= 3 else "right" if column >= 10 else ""
+        label = f"{name}: about {round_nights(row['nights'])} nights"
         squares.append(
-            f'<div title="{label}" style="grid-column:{column + 1}{span};grid-row:{line + 1}{span};'
-            f'background:{tint(strength)}">{rank if rank <= 8 else ""}</div>'
+            f'<button type="button" class="{side}" data-name="{name}" data-tip="{label}" aria-label="{label}" '
+            f'style="grid-column:{column + 1}{span};grid-row:{line + 1}{span};background:{get_shade(row["share"])}">'
+            f'{rank if rank <= 8 else ""}</button>'
         )
     key = "".join(f'<span><i style="background:{tint(strength)}"></i>{label}</span>' for _, strength, label in CLASSES)
     return f'<div class="map">{"".join(squares)}</div><div class="key">Share of the nights: {key}</div>'
+
+
+def draw_zoom(rank: int, row: pd.Series, facts: dict[str, str]) -> str:
+    """Card of one prefecture: large figure, then a small table."""
+    lines = "".join(f"<tr><td>{escape(title)}</td><td>{escape(value)}</td></tr>" for title, value in facts.items())
+    return (
+        f'<div class="zoom"><i style="background:{get_shade(row["share"])}">{rank}</i>'
+        f'<p><b>{row["nights"]:,.0f}</b>nights expected</p></div><table class="facts">{lines}</table>'
+    )
 
 
 def draw_ranking(month: pd.DataFrame, count: int = 8) -> str:

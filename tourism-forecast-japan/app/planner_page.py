@@ -56,16 +56,35 @@ SHORT_AREAS = {
     "Harajuku/Omotesando/Aoyama": "Harajuku/Omotesando",
 }
 
+# The map is drawn in Python; this script only reports which square was clicked.
+CLICKABLE_MAP = st.components.v2.component(
+    "prefecture_map",
+    html="<div></div>",
+    js="""
+export default function({ data, parentElement, setTriggerValue }) {
+    const root = parentElement.querySelector("div");
+    if (root.dataset.drawn !== data) { root.innerHTML = data; root.dataset.drawn = data; }
+    root.onclick = (event) => {
+        const square = event.target.closest("[data-name]");
+        if (square) setTriggerValue("clicked", square.dataset.name);
+    };
+}
+""",
+    isolate_styles=False,
+)
+
 
 def choose() -> tuple[str, str, pd.Timestamp]:
     """Controls of the page: business, visitors, month."""
     first, second, third = st.columns(3)
-    business = first.selectbox("My business", list(BUSINESSES), key="business")
-    group = second.selectbox("The visitors I want", list(LINES), key="group")
+    business = first.selectbox("My business", list(BUSINESSES), key="business", filter_mode=None)
+    group = second.selectbox("The visitors I want", list(LINES), key="group", filter_mode=None)
     months = list(facts.load_forecast(group).index)
     # Opens on the busiest month of the first group; a click on the line changes it.
     st.session_state.setdefault("month", facts.load_forecast(group)["forecast"].idxmax())
-    month = third.selectbox("Month", months, format_func=lambda date: f"{date:%B %Y}", key="month")
+    month = third.selectbox(
+        "Month", months, format_func=lambda date: f"{date:%B %Y}", key="month", filter_mode=None
+    )
     return business, group, month
 
 
@@ -140,6 +159,32 @@ def show_check(group: str) -> None:
             )
 
 
+def show_zoom(group: str, month: pd.Timestamp, rows: pd.DataFrame, name: str) -> None:
+    """Window opened by a click on the map: one prefecture, one month."""
+    row, rank = rows.loc[name], rows.index.get_loc(name) + 1
+    regions = facts.load_regions(group)
+    year = regions[regions["prefecture"] == name].set_index("date")["nights"]
+    real = facts.load_real_nights(group).loc[month.month, name]
+    st.html(
+        sg.draw_zoom(
+            rank, row,
+            {
+                "Likely range (80%)": f"{row['low']:,.0f} to {row['high']:,.0f}",
+                f"Real figure, {month:%B} {facts.LAST_FULL_YEAR}": "not published" if pd.isna(real) else f"{real:,.0f}",
+                "Share of the nights in Japan": f"{row['share']:.1f}%",
+                "Rank": f"{rank} of {len(rows)} prefectures",
+                "Compared with its average month": sg.format_change(row["change"]),
+                "Busiest month": f"{year.idxmax():%B %Y} ({year.max():,.0f})",
+                "Quietest month": f"{year.idxmin():%B %Y} ({year.min():,.0f})",
+            },
+        )
+    )
+    st.caption(
+        f"{LINES[group][1]}. The expected figure is the exact output of the model, not an exact prediction: look at the "
+        f"range. {facts.LAST_FULL_YEAR} is the last year that can be compared, because the survey changed in 2026."
+    )
+
+
 def show_where(group: str, month: pd.Timestamp) -> None:
     regions = facts.load_regions(group)
     average = regions.groupby("prefecture")["nights"].mean()
@@ -149,13 +194,21 @@ def show_where(group: str, month: pd.Timestamp) -> None:
         st.subheader(f"Where they will sleep in {month:%B}")
         st.html(
             '<p class="lead">Hotel nights by prefecture. The map is simplified: one square per prefecture, '
-            "numbered like the table. Point at a square to read it.</p>"
+            "numbered like the table. Click a square to see its figures.</p>"
         )
         left, right = st.columns([1.35, 1], gap="large")
-        left.html(sg.draw_map(rows))
+
+        def follow_square() -> None:
+            st.session_state["prefecture"] = st.session_state["japan_map"]["clicked"]
+
+        with left:
+            clicked = CLICKABLE_MAP(data=sg.draw_map(rows), key="japan_map", on_clicked_change=follow_square).clicked
+        if clicked:
+            st.dialog(f"{clicked}, {month:%B %Y}")(show_zoom)(group, month, rows, clicked)
         right.html(sg.draw_ranking(rows))
         names = list(average.sort_values(ascending=False).index)
-        choice = st.selectbox("Follow one prefecture over the year", names, index=names.index("Kyoto"), key="prefecture")
+        st.session_state.setdefault("prefecture", "Kyoto")  # a click on the map changes it
+        choice = st.selectbox("Follow one prefecture over the year", names, key="prefecture", filter_mode=None)
         st.plotly_chart(
             plots.plot_region_year(regions[regions["prefecture"] == choice].set_index("date"), GROUP_COLORS[group]),
             key="region_chart", config=CHART,

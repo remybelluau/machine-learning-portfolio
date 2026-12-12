@@ -13,11 +13,13 @@ from config import (
     REGIONAL_SCORES_FILE,
     SCORES_FILE,
     SPENDING_FILE,
+    STAYS_FILE,
     TOKYO_SURVEY_FILE,
 )
 
 ALL = "All countries"
 RECENT_YEARS = [2023, 2024, 2025]  # since the reopening
+LAST_FULL_YEAR = 2025  # the accommodation survey changed in January 2026
 AGES = ["15-29", "30-44", "45+"]
 
 
@@ -54,6 +56,14 @@ def load_regions(group: str) -> pd.DataFrame:
     """Forecast of the nights, one row per month and prefecture."""
     table = pd.read_csv(REGIONAL_FORECAST_FILE, parse_dates=["date"])
     return table[table["group"] == group]
+
+
+@st.cache_data
+def load_real_nights(group: str) -> pd.DataFrame:
+    """Published nights of the last comparable year: one row per month, one column per prefecture."""
+    table = pd.read_csv(STAYS_FILE, parse_dates=["date"])
+    table = table[(table["date"].dt.year == LAST_FULL_YEAR) & table["country"].isin(FORECAST_GROUPS[group])]
+    return table.groupby([table["date"].dt.month, "prefecture"])["nights"].sum(min_count=len(FORECAST_GROUPS[group])).unstack()
 
 
 @st.cache_data

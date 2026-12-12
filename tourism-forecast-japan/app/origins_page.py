@@ -23,9 +23,9 @@ def show() -> None:
         st.subheader("Which origins gain or lose weight?")
         left, middle, right = st.columns(3)
         years = list(share.index)
-        before = left.selectbox("Compare", years[:-1], index=years.index(2019))
+        before = left.selectbox("Compare", years[:-1], index=years.index(2019), filter_mode=None)
         later = [year for year in years if year > before]
-        after = middle.selectbox("With", later, index=len(later) - 1)
+        after = middle.selectbox("With", later, index=len(later) - 1, filter_mode=None)
         count = right.slider("Number of origins", 5, 20, 12)
         st.plotly_chart(plots.plot_origin_change(share, before, after, count), key="origin_chart", config=CHART)
         if {before, after} & {2020, 2021, 2022}:
@@ -38,7 +38,7 @@ def show() -> None:
 
     with st.container(key="board_season"):
         st.subheader("When do they come?")
-        choice = st.selectbox("Origin", [*FORECAST_GROUPS, *sorted(names)])
+        choice = st.selectbox("Origin", [*FORECAST_GROUPS, *sorted(names)], filter_mode=None)
         st.caption("100 = average month of the year. Red: busier. Blue: quieter. 2020 to 2022 is hidden.")
         index = data.compute_seasonal_index(history[[choice]])[choice]
         st.plotly_chart(plots.plot_seasonality(index), key="season_chart", config=CHART)
