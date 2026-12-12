@@ -225,3 +225,34 @@ def plot_recovery(recovery: pd.DataFrame) -> plt.Figure:
     ax.legend(frameon=False, loc="upper left", bbox_to_anchor=(0, 0.95))
     add_title(fig, "Arrivals compared with the same month of 2019")
     return fig
+
+
+def plot_model_scores(scores: pd.Series, chosen: str, title: str) -> plt.Figure:
+    """Average percentage error of each model, the chosen one highlighted."""
+    scores = scores[::-1]
+    fig, ax = plt.subplots(figsize=(9, 0.5 * len(scores) + 1.2))
+    ax.barh(scores.index, scores, height=0.6, color=[BLUE if name == chosen else AXIS for name in scores.index])
+    for row, value in enumerate(scores):
+        ax.text(value + 0.2, row, f"{value:.1f}%", va="center")
+    ax.grid(visible=False)
+    ax.xaxis.set_visible(False)
+    ax.spines["bottom"].set_visible(False)
+    add_title(fig, title)
+    return fig
+
+
+def plot_forecast_check(result: pd.DataFrame, history: pd.DataFrame, title: str) -> plt.Figure:
+    """Forecast and interval against reality, one panel per series."""
+    fig, axes = plt.subplots(history.shape[1], 1, figsize=(10, 8.5), sharex=True)
+    for ax, name in zip(axes, history):
+        rows = result[result["series"] == name].set_index("date")
+        color = GROUP_COLORS[name]
+        ax.fill_between(rows.index, rows["low"], rows["high"], color=color, alpha=0.2, linewidth=0, label="80% interval")
+        ax.plot(history[name], color=INK, linewidth=1.5, label="Actual")
+        ax.plot(rows["forecast"], color=color, linewidth=2, marker="o", markersize=4, label="Forecast")
+        ax.set_title(f"{name} (average error {rows['percentage_error'].mean():.1f}%)")
+        ax.set_ylim(bottom=0)
+        ax.yaxis.set_major_formatter(FuncFormatter(format_thousands))
+    axes[0].legend(frameon=False, loc="lower right", ncols=3)
+    add_title(fig, title)
+    return fig
