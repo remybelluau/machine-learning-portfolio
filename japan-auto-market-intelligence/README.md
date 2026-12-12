@@ -3,7 +3,7 @@
 A business intelligence and forecasting tool for the sales team of an automotive supplier working with Japanese carmakers.
 
 **Status: work in progress.** The data of version 1 is collected and checked: Toyota, Honda and Nissan, monthly since
-January 2019. The database, the analysis and the forecasts come next.
+January 2019. It is loaded in a database with five KPI queries. The analysis and the forecasts come next.
 
 ## Business problem
 
@@ -30,7 +30,7 @@ uses no internal data from OP Mobility or any other company, and is not affiliat
 | `data/reference/` | Information written by hand, such as known breaks in the series |
 | `docs/` | [Source inventory](docs/source_inventory.md) and data dictionary |
 | `src/` | Reusable code |
-| `sql/` | Queries for the indicators |
+| `sql/` | Star schema and KPI queries, see the [database guide](docs/database.md) |
 | `notebooks/` | Analysis and forecasts |
 | `dashboard/` | Files for Power BI |
 | `tests/` | Automatic checks |
@@ -51,8 +51,8 @@ pytest
 python src/update.py
 ```
 
-This one command downloads the new files, rebuilds the clean data, records revised figures and prints the result of the
-quality checks. Add `--offline` to work with the files already downloaded.
+This one command downloads the new files, rebuilds the clean data and the database, records revised figures and prints
+the result of the quality checks. Add `--offline` to work with the files already downloaded.
 
 Data by powertrain comes from the Japan Automobile Dealers Association (JADA), which does not allow its figures to be
 republished. It is not in this repository: the command above downloads it to your computer, for your own use.

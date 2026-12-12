@@ -7,6 +7,7 @@ RAW_DIR = PROJECT_DIR / "data" / "raw"
 PROCESSED_DIR = PROJECT_DIR / "data" / "processed"
 REFERENCE_DIR = PROJECT_DIR / "data" / "reference"
 SQL_DIR = PROJECT_DIR / "sql"
+KPI_DIR = SQL_DIR / "kpi"
 DASHBOARD_DIR = PROJECT_DIR / "dashboard"
 # JADA does not allow its data to be republished: this folder is not in Git.
 LOCAL_DIR = PROCESSED_DIR / "local"
@@ -35,6 +36,8 @@ BREAKS_FILE = REFERENCE_DIR / "series_breaks.csv"
 POWERTRAIN_FILE = LOCAL_DIR / "japan_powertrain.csv"
 POWERTRAIN_QUALITY_FILE = LOCAL_DIR / "quality_report.csv"
 POWERTRAIN_REVISIONS_FILE = LOCAL_DIR / "japan_powertrain_revisions.csv"
+
+DATABASE_FILE = PROCESSED_DIR / "auto_market.duckdb"  # rebuilt from the CSV files, not in Git
 
 # --- Toyota ------------------------------------------------------------------
 TOYOTA_PAGE = "https://global.toyota/en/company/profile/production-sales-figures/{month}.html"

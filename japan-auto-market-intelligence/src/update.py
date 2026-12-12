@@ -1,4 +1,4 @@
-"""Monthly update: download, clean, check. One command does everything.
+"""Monthly update: download, clean, check, load the database. One command does everything.
 
     python src/update.py             download the new files and rebuild the data
     python src/update.py --offline   use the files already in data/raw
@@ -15,10 +15,11 @@ import collect_honda
 import collect_jada
 import collect_nissan
 import collect_toyota
+import database
 import quality
 from build import combine, load, merge_revisions, save
-from config import BREAKS_FILE, POWERTRAIN_FILE, POWERTRAIN_QUALITY_FILE, POWERTRAIN_REVISIONS_FILE
-from config import QUALITY_FILE, RAW_DIR, REVISIONS_FILE, VOLUMES_FILE
+from config import BREAKS_FILE, DATABASE_FILE, POWERTRAIN_FILE, POWERTRAIN_QUALITY_FILE
+from config import POWERTRAIN_REVISIONS_FILE, QUALITY_FILE, RAW_DIR, REVISIONS_FILE, VOLUMES_FILE
 from download import DownloadError
 
 VOLUME_SOURCES = {"toyota": collect_toyota, "honda": collect_honda, "nissan": collect_nissan}
@@ -98,7 +99,9 @@ def main() -> None:
     for row in report[report["level"] != "info"].itertuples():
         print(f"  [{row.level}] {row.where}: {row.check}. {row.detail}")
     if counts.get("error", 0):
-        sys.exit("The data contains errors: see data/processed/quality_report.csv")
+        sys.exit("The data contains errors, the database was not rebuilt: see data/processed/quality_report.csv")
+    database.build().close()
+    print(f"Database rebuilt: {DATABASE_FILE.name}")
 
 
 if __name__ == "__main__":

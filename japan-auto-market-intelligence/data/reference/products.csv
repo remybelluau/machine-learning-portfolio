@@ -1,0 +1,6 @@
+product,product_line,powertrains
+Fuel tank,C-Power,"petrol, diesel, HEV"
+Pressurised fuel tank,C-Power,PHEV
+SCR system,C-Power,diesel
+High-pressure hydrogen tank,H2-Power,FCEV
+Fuel cell system,H2-Power,FCEV
