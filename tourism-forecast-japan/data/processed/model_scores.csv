@@ -1,0 +1,49 @@
+model,set,series,mape,mae
+Same month last year,validation,French-speaking,15.3,4482.89
+Same month last year,validation,English-speaking,16.84,49422.05
+Same month last year,validation,Canada (bilingual),16.71,6657.26
+Same month last year,validation,France,15.3,4482.89
+Same month last year,validation,United States,16.58,31943.71
+Same month last year,validation,United Kingdom,16.28,5909.71
+Same month last year,validation,Australia,17.87,11923.64
+Same month last year,validation,Canada,16.71,6657.26
+Same month last year,final test,French-speaking,11.14,4097.5
+Same month last year,final test,English-speaking,7.08,30947.17
+Same month last year,final test,Canada (bilingual),9.59,5640.75
+Same month last year,final test,France,11.14,4097.5
+Same month last year,final test,United States,7.2,20219.75
+Same month last year,final test,United Kingdom,10.2,4946.08
+Same month last year,final test,Australia,7.14,7050.0
+Same month last year,final test,Canada,9.59,5640.75
+SARIMA,validation,French-speaking,8.8,2640.25
+SARIMA,validation,English-speaking,6.38,18670.58
+SARIMA,validation,Canada (bilingual),9.01,3489.37
+SARIMA,validation,France,8.8,2640.25
+SARIMA,validation,United States,7.0,13028.65
+SARIMA,validation,United Kingdom,8.85,3339.99
+SARIMA,validation,Australia,8.29,5194.95
+SARIMA,validation,Canada,9.01,3489.37
+SARIMA,final test,French-speaking,14.34,6144.51
+SARIMA,final test,English-speaking,15.18,61997.63
+SARIMA,final test,Canada (bilingual),12.77,7173.32
+SARIMA,final test,France,14.34,6144.51
+SARIMA,final test,United States,16.71,47771.98
+SARIMA,final test,United Kingdom,9.13,4206.26
+SARIMA,final test,Australia,15.84,12030.89
+SARIMA,final test,Canada,12.77,7173.32
+LightGBM,validation,French-speaking,8.88,2619.23
+LightGBM,validation,English-speaking,8.39,25157.49
+LightGBM,validation,Canada (bilingual),9.84,3803.69
+LightGBM,validation,France,8.88,2619.23
+LightGBM,validation,United States,8.23,16084.51
+LightGBM,validation,United Kingdom,10.23,3681.29
+LightGBM,validation,Australia,10.91,7318.07
+LightGBM,validation,Canada,9.84,3803.69
+LightGBM,final test,French-speaking,8.81,3536.5
+LightGBM,final test,English-speaking,10.12,42952.16
+LightGBM,final test,Canada (bilingual),8.64,5121.24
+LightGBM,final test,France,8.81,3536.5
+LightGBM,final test,United States,10.41,30762.53
+LightGBM,final test,United Kingdom,9.59,4667.39
+LightGBM,final test,Australia,10.19,8505.99
+LightGBM,final test,Canada,8.64,5121.24

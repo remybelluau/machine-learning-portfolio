@@ -146,3 +146,14 @@ HORIZON = 12  # months to forecast
 # hidden (treated as missing). The months before and after are kept.
 COVID_START = "2020-01-01"
 COVID_END = "2022-12-01"
+
+# --- Forecast files read by the app ------------------------------------------
+FORECAST_FILE = PROCESSED_DIR / "forecast.csv"
+SCORES_FILE = PROCESSED_DIR / "model_scores.csv"
+
+# One fixed colour per group, in every chart. The three are colour-blind safe.
+GROUP_COLORS = {
+    "French-speaking": "#257de0",
+    "English-speaking": "#f47230",
+    "Canada (bilingual)": "#00b894",
+}

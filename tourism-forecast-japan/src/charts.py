@@ -6,12 +6,8 @@ import pandas as pd
 from matplotlib.colors import LinearSegmentedColormap, TwoSlopeNorm
 from matplotlib.ticker import FuncFormatter
 
-# One fixed colour per group, in every chart. The three are colour-blind safe.
-GROUP_COLORS = {
-    "French-speaking": "#257de0",
-    "English-speaking": "#f47230",
-    "Canada (bilingual)": "#00b894",
-}
+from config import GROUP_COLORS
+
 BLUE = "#257de0"
 INK, MUTED, GRID, AXIS = "#191919", "#666666", "#e7e7e7", "#c2c2c2"
 SHADE = "#f1f1f1"
