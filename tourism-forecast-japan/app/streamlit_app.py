@@ -11,7 +11,29 @@ from pathlib import Path
 
 import streamlit as st
 
-sys.path.append(str(Path(__file__).resolve().parents[1] / "src"))
+APP_DIR = Path(__file__).resolve().parent
+PROJECT_DIR = APP_DIR.parent
+if str(PROJECT_DIR / "src") not in sys.path:
+    sys.path.append(str(PROJECT_DIR / "src"))
+
+
+def forget_old_version() -> None:
+    """Drop the modules and data kept in memory when the files have changed.
+
+    Streamlit Community Cloud updates the files without restarting Python: the
+    new pages would run with the old modules, and the app would crash.
+    """
+    code = [*APP_DIR.glob("*.py"), *(PROJECT_DIR / "src").glob("*.py")]
+    files = [*code, *(PROJECT_DIR / "data" / "processed").glob("*.csv")]
+    version = max(file.stat().st_mtime_ns for file in files)
+    if getattr(sys, "inbound_line_version", None) != version:
+        for file in code:
+            sys.modules.pop(file.stem, None)
+        st.cache_data.clear()
+        sys.inbound_line_version = version
+
+
+forget_old_version()
 
 import method_page
 import origins_page
