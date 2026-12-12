@@ -1,0 +1,169 @@
+year,country,item,yen_per_visitor
+2019,All countries,Whole trip,158531.0
+2019,France,Whole trip,237420.0
+2019,United States,Whole trip,189411.0
+2019,United Kingdom,Whole trip,241264.0
+2019,Australia,Whole trip,247868.0
+2019,Canada,Whole trip,181795.0
+2019,All countries,Accommodation,47336.0
+2019,France,Accommodation,100136.0
+2019,United States,Accommodation,83125.0
+2019,United Kingdom,Accommodation,102944.0
+2019,Australia,Accommodation,99537.0
+2019,Canada,Accommodation,75569.0
+2019,All countries,Food and drink,34740.0
+2019,France,Food and drink,59608.0
+2019,United States,Food and drink,48279.0
+2019,United Kingdom,Food and drink,62101.0
+2019,Australia,Food and drink,62130.0
+2019,Canada,Food and drink,45664.0
+2019,All countries,Transport,16669.0
+2019,France,Transport,35846.0
+2019,United States,Transport,26014.0
+2019,United Kingdom,Transport,33557.0
+2019,Australia,Transport,35997.0
+2019,Canada,Transport,28809.0
+2019,All countries,Leisure,6383.0
+2019,France,Leisure,11029.0
+2019,United States,Leisure,8692.0
+2019,United Kingdom,Leisure,22091.0
+2019,Australia,Leisure,18540.0
+2019,Canada,Leisure,8744.0
+2019,All countries,Tours and guides,769.0
+2019,France,Tours and guides,1002.0
+2019,United States,Tours and guides,1809.0
+2019,United Kingdom,Tours and guides,1788.0
+2019,Australia,Tours and guides,2919.0
+2019,Canada,Tours and guides,900.0
+2019,All countries,Shopping,53331.0
+2019,France,Shopping,30801.0
+2019,United States,Shopping,23218.0
+2019,United Kingdom,Shopping,20506.0
+2019,Australia,Shopping,31663.0
+2019,Canada,Shopping,22970.0
+2023,All countries,Whole trip,212764.0
+2023,France,Whole trip,329332.0
+2023,United States,Whole trip,296813.0
+2023,United Kingdom,Whole trip,327505.0
+2023,Australia,Whole trip,340661.0
+2023,Canada,Whole trip,277433.0
+2023,All countries,Accommodation,73674.0
+2023,France,Accommodation,145019.0
+2023,United States,Accommodation,129695.0
+2023,United Kingdom,Accommodation,149769.0
+2023,Australia,Accommodation,139457.0
+2023,Canada,Accommodation,116544.0
+2023,All countries,Food and drink,47981.0
+2023,France,Food and drink,71400.0
+2023,United States,Food and drink,67071.0
+2023,United Kingdom,Food and drink,69699.0
+2023,Australia,Food and drink,76600.0
+2023,Canada,Food and drink,65213.0
+2023,All countries,Transport,24078.0
+2023,France,Transport,49453.0
+2023,United States,Transport,40468.0
+2023,United Kingdom,Transport,46803.0
+2023,Australia,Transport,49136.0
+2023,Canada,Transport,39810.0
+2023,All countries,Leisure,10838.0
+2023,France,Leisure,11764.0
+2023,United States,Leisure,13110.0
+2023,United Kingdom,Leisure,13857.0
+2023,Australia,Leisure,21730.0
+2023,Canada,Leisure,12022.0
+2023,All countries,Tours and guides,1154.0
+2023,France,Tours and guides,1388.0
+2023,United States,Tours and guides,2758.0
+2023,United Kingdom,Tours and guides,1694.0
+2023,Australia,Tours and guides,2511.0
+2023,Canada,Tours and guides,1319.0
+2023,All countries,Shopping,56098.0
+2023,France,Shopping,51681.0
+2023,United States,Shopping,46275.0
+2023,United Kingdom,Shopping,47225.0
+2023,Australia,Shopping,53707.0
+2023,Canada,Shopping,43845.0
+2024,All countries,Whole trip,226851.0
+2024,France,Whole trip,360952.0
+2024,United States,Whole trip,331976.0
+2024,United Kingdom,Whole trip,381318.0
+2024,Australia,Whole trip,380492.0
+2024,Canada,Whole trip,306272.0
+2024,All countries,Accommodation,76743.0
+2024,France,Accommodation,148420.0
+2024,United States,Accommodation,142256.0
+2024,United Kingdom,Accommodation,169708.0
+2024,Australia,Accommodation,162803.0
+2024,Canada,Accommodation,125112.0
+2024,All countries,Food and drink,48907.0
+2024,France,Food and drink,78897.0
+2024,United States,Food and drink,72435.0
+2024,United Kingdom,Food and drink,82359.0
+2024,Australia,Food and drink,81221.0
+2024,Canada,Food and drink,69351.0
+2024,All countries,Transport,24398.0
+2024,France,Transport,55957.0
+2024,United States,Transport,42384.0
+2024,United Kingdom,Transport,53886.0
+2024,Australia,Transport,49598.0
+2024,Canada,Transport,42764.0
+2024,All countries,Leisure,10706.0
+2024,France,Leisure,14529.0
+2024,United States,Leisure,16560.0
+2024,United Kingdom,Leisure,19284.0
+2024,Australia,Leisure,29704.0
+2024,Canada,Leisure,14504.0
+2024,All countries,Tours and guides,1317.0
+2024,France,Tours and guides,1096.0
+2024,United States,Tours and guides,3005.0
+2024,United Kingdom,Tours and guides,3173.0
+2024,Australia,Tours and guides,4584.0
+2024,Canada,Tours and guides,1823.0
+2024,All countries,Shopping,66046.0
+2024,France,Shopping,63123.0
+2024,United States,Shopping,58336.0
+2024,United Kingdom,Shopping,56046.0
+2024,Australia,Shopping,57127.0
+2024,Canada,Shopping,54539.0
+2025,All countries,Whole trip,228782.0
+2025,France,Whole trip,359869.0
+2025,United States,Whole trip,339708.0
+2025,United Kingdom,Whole trip,391320.0
+2025,Australia,Whole trip,386512.0
+2025,Canada,Whole trip,322489.0
+2025,All countries,Accommodation,84057.0
+2025,France,Accommodation,157231.0
+2025,United States,Accommodation,147479.0
+2025,United Kingdom,Accommodation,192926.0
+2025,Australia,Accommodation,158375.0
+2025,Canada,Accommodation,132956.0
+2025,All countries,Food and drink,50221.0
+2025,France,Food and drink,73941.0
+2025,United States,Food and drink,69616.0
+2025,United Kingdom,Food and drink,82108.0
+2025,Australia,Food and drink,84325.0
+2025,Canada,Food and drink,71924.0
+2025,All countries,Transport,22933.0
+2025,France,Transport,48291.0
+2025,United States,Transport,40216.0
+2025,United Kingdom,Transport,47723.0
+2025,Australia,Transport,41773.0
+2025,Canada,Transport,42286.0
+2025,All countries,Leisure,10295.0
+2025,France,Leisure,15629.0
+2025,United States,Leisure,15101.0
+2025,United Kingdom,Leisure,15441.0
+2025,Australia,Leisure,35165.0
+2025,Canada,Leisure,19436.0
+2025,All countries,Tours and guides,1397.0
+2025,France,Tours and guides,2037.0
+2025,United States,Tours and guides,2298.0
+2025,United Kingdom,Tours and guides,2159.0
+2025,Australia,Tours and guides,6859.0
+2025,Canada,Tours and guides,5072.0
+2025,All countries,Shopping,61136.0
+2025,France,Shopping,64777.0
+2025,United States,Shopping,67236.0
+2025,United Kingdom,Shopping,53121.0
+2025,Australia,Shopping,66788.0
+2025,Canada,Shopping,55848.0

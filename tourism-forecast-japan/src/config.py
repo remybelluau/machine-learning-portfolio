@@ -157,3 +157,64 @@ GROUP_COLORS = {
     "English-speaking": "#f47230",
     "Canada (bilingual)": "#00b894",
 }
+
+# --- Surveys: where visitors sleep, what they spend, what they do -------------
+# Countries of the forecast groups, as written in the Tourism Agency files.
+SURVEY_COUNTRIES = {
+    "フランス": "France",
+    "米国": "United States",
+    "英国": "United Kingdom",
+    "オーストラリア": "Australia",
+    "カナダ": "Canada",
+}
+# Other spellings found in the older files.
+SURVEY_SPELLINGS = {"アメリカ": "米国", "イギリス": "英国"}
+# The files are listed on www.mlit.go.jp/kankocho/tokei_hakusyo/ (pages
+# shukuhakutokei.html and gaikokujinshohidoko.html). Their names are plain
+# numbers, so each new release must be added here by hand.
+MLIT_FILE_URL = "https://www.mlit.go.jp/kankocho/content/{name}"
+
+# Accommodation survey: nights by prefecture, nationality and month.
+STAYS_YEAR_FILES = {
+    2015: "002026815.xlsx",
+    2016: "002026813.xlsx",
+    2017: "002026811.xlsx",
+    2018: "002026795.xlsx",
+    2019: "002026792.xlsx",
+    2020: "002026786.xlsx",
+    2021: "002026777.xlsx",
+    2022: "002026772.xlsx",
+    2023: "002026766.xlsx",
+    2024: "002026764.xlsx",
+    2025: "002026762.xlsx",
+}
+# The survey changed in January 2026 (hotels sorted by rooms, no longer by
+# employees): these months cannot be compared with the years before.
+STAYS_MONTH_FILES = {
+    "2026-01": "002026744.xlsx",
+    "2026-02": "002026742.xlsx",
+    "2026-03": "002026740.xlsx",
+    "2026-04": "002026733.xlsx",
+    "2026-05": "002026728.xlsx",
+    "2026-06": "002026747.xlsx",
+    "2026-07": "002028777.xlsx",
+    "2026-08": "002048007.xlsx",
+    "2026-09": "002048264.xlsx",
+}
+STAYS_FILE = PROCESSED_DIR / "nights_by_prefecture.csv"
+
+# Consumption survey, full years. 2020 to 2022 are skipped (closed borders).
+CONSUMPTION_FILES = {
+    2019: "002020401.xls",
+    2023: "002020300.xls",
+    2024: "002022649.xls",
+    2025: "002025515.xls",
+}
+SPENDING_FILE = PROCESSED_DIR / "spending_by_country.csv"
+ACTIVITIES_FILE = PROCESSED_DIR / "activities_by_country.csv"
+
+# Tokyo survey: individual answers, with age, areas visited and activities.
+TOKYO_SURVEY_URL = "https://data.tourism.metro.tokyo.lg.jp/en/data/kunibetsu/files/kunibetsu-en.zip"
+TOKYO_SURVEY_RAW_FILE = RAW_DIR / "tokyo_survey.zip"
+TOKYO_SURVEY_YEARS = [2016, 2017, 2018, 2019, 2023, 2024, 2025]
+TOKYO_SURVEY_FILE = PROCESSED_DIR / "tokyo_survey.csv"
