@@ -15,6 +15,8 @@ files. This project turns it into a forecast, then into a plan that can be read 
 
 ## Results
 
+Forecast made in December 2026, with arrivals known until October 2026.
+
 | | |
 |---|---|
 | **French-speaking visitors, November 2026 to October 2027** | about 523,000 (+8% on the previous 12 months) |
@@ -75,6 +77,9 @@ Average error of one month (MAPE) over the three groups. Lower is better.
 old trend. LightGBM replaced it *after* the final test, and the 10 extra countries
 were added later still, so its 8.6% is not neutral proof. The fair check will be the next
 months published by JNTO.
+
+**Every published forecast is kept.** From December 2026, each forecast is saved with its date in
+`data/processed/forecast_log.csv` and never changed. The app compares it with the real figures once JNTO publishes them.
 
 **No data leak was found.** Replacing every figure after the forecast date by absurd values changes nothing in the
 forecasts.

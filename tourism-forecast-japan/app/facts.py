@@ -4,11 +4,13 @@ import pandas as pd
 import streamlit as st
 
 import data
+import forecast_log
 from config import (
     ACTIVITIES_FILE,
     CHECK_FILE,
     FORECAST_FILE,
     FORECAST_GROUPS,
+    JNTO_CLEAN_FILE,
     REGIONAL_FORECAST_FILE,
     REGIONAL_SCORES_FILE,
     SCORES_FILE,
@@ -44,6 +46,21 @@ def load_check(series: str) -> pd.DataFrame:
     """Final test: forecast made a year ago, next to reality."""
     table = pd.read_csv(CHECK_FILE, parse_dates=["date"])
     return table[table["series"] == series].set_index("date")
+
+
+@st.cache_data
+def load_log(series: str) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Every published forecast, and those whose month is known today."""
+    log = forecast_log.load_log()
+    log = log[log["series"] == series]
+    return log, forecast_log.check_log(log, load_arrivals())
+
+
+@st.cache_data
+def load_estimates() -> list[pd.Timestamp]:
+    """Months that JNTO still marks as estimates."""
+    table = pd.read_csv(JNTO_CLEAN_FILE, parse_dates=["date"])
+    return sorted(table.loc[table["is_estimate"], "date"].unique())
 
 
 @st.cache_data

@@ -114,7 +114,6 @@ COUNTRY_CURRENCY = {
 }
 
 # Holidays. Calendars are known in advance, so they also cover the forecast.
-HOLIDAYS_END = "2027-12-31"
 HOLIDAYS_CLEAN_FILE = PROCESSED_DIR / "holidays.csv"
 # Country -> (country code, region used when public holidays vary by region).
 HOLIDAY_COUNTRIES = {
@@ -165,6 +164,7 @@ COVID_END = "2022-12-01"
 
 # --- Forecast files read by the app ------------------------------------------
 FORECAST_FILE = PROCESSED_DIR / "forecast.csv"
+FORECAST_LOG_FILE = PROCESSED_DIR / "forecast_log.csv"  # every published forecast, never changed
 SCORES_FILE = PROCESSED_DIR / "model_scores.csv"
 CHECK_FILE = PROCESSED_DIR / "forecast_check.csv"  # final test, month by month
 INPUT_TESTS_FILE = PROCESSED_DIR / "input_tests.csv"  # error with and without each new input

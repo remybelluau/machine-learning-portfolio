@@ -8,8 +8,8 @@ Outputs (data/processed):
 
 Nights are on the scale of the survey until 2025 (hotels with 10 employees or
 more). The survey changed in January 2026, so the last usable month is
-December 2025, 10 months before the forecast starts. The backtest reproduces
-this delay: without it, the error would look smaller than it is.
+December 2025, and the delay grows by one month with each new forecast. The
+backtest reproduces it: without it, the error would look smaller than it is.
 """
 
 import numpy as np
@@ -22,10 +22,15 @@ import regional as rg
 from config import FORECAST_FILE, FORECAST_GROUPS, REGIONAL_FORECAST_FILE, REGIONAL_SCORES_FILE
 from make_forecast import COLUMNS, MEMBERS, MODEL_NAME, build_training_table
 
-DELAY_MONTHS = 10  # between the last usable month of the survey and the origin
+DELAY_MONTHS = 10  # from the last usable month of the survey to the origin, in notebook 04
 YEARS = 1  # the last year alone splits better than 2 or 3 years: see notebook 04
-FIRST_ORIGIN = pd.Timestamp("2016-12-01")  # the survey by country starts in 2015
 METHODS = {"model": f"{MODEL_NAME} + split by prefecture", "reference": "Last known year"}
+
+
+def measure_delay(nights: pd.DataFrame, arrivals: pd.DataFrame) -> int:
+    """Months between the last usable month of the survey and the last month of arrivals."""
+    nights_end, arrivals_end = nights.index.max(), arrivals.index.max()
+    return 12 * (arrivals_end.year - nights_end.year) + arrivals_end.month - nights_end.month
 
 
 def backtest_regions(delay: int = DELAY_MONTHS, years: int = YEARS) -> pd.DataFrame:
@@ -35,9 +40,9 @@ def backtest_regions(delay: int = DELAY_MONTHS, years: int = YEARS) -> pd.DataFr
     table = build_training_table()
     results = []
     for origin in ev.get_validation_origins():
-        if origin < FIRST_ORIGIN:
-            continue
         last_month = origin - pd.DateOffset(months=delay)
+        if last_month < nights.index.min() + pd.DateOffset(months=11):
+            continue  # the survey by country starts in 2015: 12 months must be known
         visitors = models.forecast_lightgbm(table, origin, COLUMNS)[MEMBERS]
         actual = rg.sum_countries(nights.loc[visitors.index], FORECAST_GROUPS)
         forecasts = {
@@ -62,12 +67,14 @@ def learn_interval(checks: pd.DataFrame, level: float = 0.8) -> pd.Series:
 
 def make_regional_forecast() -> tuple[pd.DataFrame, pd.DataFrame]:
     """Compute and save the forecast by prefecture and its past errors."""
-    checks = backtest_regions()
+    nights = rg.load_nights()
+    arrivals = data.load_arrivals()[nights.columns.unique("country")]
+    delay = measure_delay(nights, arrivals)
+    print(f"Survey known until {nights.index.max():%Y-%m}, {delay} months before the last arrivals")
+    checks = backtest_regions(delay)
     scores = rg.weighted_error(checks, ["method", "group", "size"]).rename("wape").reset_index()
     factor = learn_interval(checks[checks["method"] == METHODS["model"]])
 
-    nights = rg.load_nights()
-    arrivals = data.load_arrivals()[nights.columns.unique("country")]
     visitors = pd.read_csv(FORECAST_FILE, parse_dates=["date"]).pivot(index="date", columns="series", values="forecast")
     ratios = rg.nights_per_visitor(nights, arrivals, nights.index.max(), YEARS)
     wide = rg.sum_countries(rg.split_by_prefecture(visitors[list(arrivals)], ratios), FORECAST_GROUPS)

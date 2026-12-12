@@ -21,6 +21,7 @@ import evaluate as ev
 import models
 from config import CHECK_FILE, EXTRA_TRAINING_COUNTRIES, FORECAST_FILE, FORECAST_GROUPS, SCORES_FILE
 from features import CALENDAR_FEATURES, PAST_FEATURES, build_features
+from forecast_log import add_to_log
 
 MODEL_NAME = "LightGBM"
 COLUMNS = [*PAST_FEATURES, *CALENDAR_FEATURES]
@@ -96,6 +97,7 @@ def make_forecast() -> tuple[pd.DataFrame, pd.DataFrame]:
     forecast = forecast[["series", "date", "origin", *numbers]]
     forecast.to_csv(FORECAST_FILE, index=False)
     scores.round(2).to_csv(SCORES_FILE, index=False)
+    add_to_log(forecast)
     print(f"Forecast from {forecast['date'].min():%Y-%m} to {forecast['date'].max():%Y-%m} -> {FORECAST_FILE}")
     return forecast, scores
 

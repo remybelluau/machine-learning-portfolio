@@ -35,6 +35,7 @@ def forget_old_version() -> None:
 
 forget_old_version()
 
+import facts
 import method_page
 import origins_page
 import planner_page
@@ -50,8 +51,10 @@ pages = [
 ]
 st.navigation(pages, position="top").run()
 
+months = [f"{month:%B %Y}" for month in facts.load_estimates()]
+estimates = f"; {signage.join_words(months)} {'are estimates' if len(months) > 1 else 'is an estimate'}" if months else ""
 st.caption(
-    "Sources: Japan National Tourism Organization (arrivals by nationality; September and October 2026 are estimates), "
+    f"Sources: Japan National Tourism Organization (arrivals by nationality{estimates}), "
     "Japan Tourism Agency (accommodation survey, inbound consumption survey), Tokyo Metropolitan Government "
     "(visitor survey). Figures were processed for this project. French-speaking = France. English-speaking = "
     "United States, United Kingdom, Australia. These are nationalities, not languages."

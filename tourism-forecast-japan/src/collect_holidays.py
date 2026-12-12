@@ -1,6 +1,6 @@
 """Build monthly holiday variables for the countries of the forecast groups.
 
-Usage: python src/collect_holidays.py
+Usage: python src/collect_holidays.py   (after clean_jnto.py)
 
 Output columns:
     date                 first day of the month
@@ -35,7 +35,8 @@ from config import (
     FRANCE_SCHOOL_URL,
     HOLIDAY_COUNTRIES,
     HOLIDAYS_CLEAN_FILE,
-    HOLIDAYS_END,
+    HORIZON,
+    JNTO_CLEAN_FILE,
     NSW_HISTORY_PAGE,
     NSW_SCHOOL_RAW_FILE,
     NSW_SCHOOL_START,
@@ -43,7 +44,16 @@ from config import (
     START_DATE,
 )
 
-MONTHS = pd.date_range(START_DATE, HOLIDAYS_END, freq="MS", name="date")
+
+
+def list_months() -> pd.DatetimeIndex:
+    """Months of the table: up to December of the last year to forecast."""
+    last_arrivals = pd.read_csv(JNTO_CLEAN_FILE, usecols=["date"], parse_dates=["date"])["date"].max()
+    last_year = (last_arrivals + pd.DateOffset(months=HORIZON)).year
+    return pd.date_range(START_DATE, f"{last_year}-12-01", freq="MS", name="date")
+
+
+MONTHS = list_months()
 YEARS = range(MONTHS[0].year, MONTHS[-1].year + 1)
 EASTER_WINDOW_DAYS = 14
 
@@ -102,7 +112,12 @@ def count_france_school_days() -> pd.Series:
     zones = pd.DataFrame(by_academy).T.groupby(level=0).median().T
     counts = zones.mean(axis=1)
 
-    covered = counts[FRANCE_SCHOOL_START:]
+    # The end of the latest summer is not published yet: only its first day is
+    # in the file ("Début des Vacances d'Été"). From there, the months are unknown.
+    has_summer = df.loc[df["description"] == "Vacances d'Été", "annee_scolaire"]
+    unknown = df[df["description"].str.startswith("Début") & ~df["annee_scolaire"].isin(has_summer)]
+    end = min([unknown["start_date"].min(), df["last_day"].max()] if len(unknown) else [df["last_day"].max()])
+    covered = counts[(counts.index >= FRANCE_SCHOOL_START) & (counts.index < end.to_period("M").to_timestamp())]
     summer = covered[covered.index.month.isin([7, 8])]
     if (summer < 15).any():
         raise ValueError(f"French summer holidays look incomplete:\n{summer}")

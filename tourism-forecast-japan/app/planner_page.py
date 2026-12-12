@@ -214,6 +214,36 @@ def show_check(group: str) -> None:
             )
 
 
+def show_log(group: str) -> None:
+    """Forecasts published since the app is online, next to the figures published afterwards."""
+    log, known = facts.load_log(group)
+    if log.empty:
+        return
+    with st.container(key="board_log"):
+        st.subheader("Forecasts kept since the start")
+        if known.empty:
+            st.html(
+                f'<p class="lead">Every published forecast is kept and never changed. The first one was made on '
+                f"{log['published_on'].min():%d %B %Y}. Its first month to check is {log['date'].min():%B %Y}: the real "
+                "figure will appear here once JNTO has published it.</p>"
+            )
+            return
+        # A month is forecast up to 12 times: the table shows the first one, made with the longest notice.
+        first = known.drop_duplicates("date", keep="first").set_index("date")
+        st.html(
+            f'<p class="lead">Every published forecast is kept and never changed. Average error so far: '
+            f"{first['forecast_error'].abs().mean():.0f}%, against {first['naive_error'].abs().mean():.0f}% when copying last "
+            f"year. Reality was inside the likely range {first['inside'].sum()} times out of {len(first)}.</p>"
+        )
+        table = first[["published_on", "forecast", "actual", "forecast_error"]].sort_index(ascending=False)
+        table.index = table.index.strftime("%B %Y")
+        table["published_on"] = table["published_on"].dt.strftime("%d %B %Y")
+        table.columns = ["Published on", "Forecast", "Reality", "Error"]
+        st.dataframe(
+            table.rename_axis("Month").style.format({"Forecast": "{:,.0f}", "Reality": "{:,.0f}", "Error": "{:+.0f}%"})
+        )
+
+
 def show_zoom(group: str, month: pd.Timestamp, rows: pd.DataFrame, name: str) -> None:
     """Window opened by a click on the map: one prefecture, one month."""
     row, rank = rows.loc[name], rows.index.get_loc(name) + 1
@@ -393,3 +423,4 @@ def show() -> None:
     for name in texts["sections"]:
         sections[name]()
     show_check(group)
+    show_log(group)
