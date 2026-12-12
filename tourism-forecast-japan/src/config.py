@@ -202,6 +202,8 @@ STAYS_MONTH_FILES = {
     "2026-09": "002048264.xlsx",
 }
 STAYS_FILE = PROCESSED_DIR / "nights_by_prefecture.csv"
+REGIONAL_FORECAST_FILE = PROCESSED_DIR / "regional_forecast.csv"
+REGIONAL_SCORES_FILE = PROCESSED_DIR / "regional_scores.csv"
 
 # Consumption survey, full years. 2020 to 2022 are skipped (closed borders).
 CONSUMPTION_FILES = {

@@ -252,3 +252,26 @@ def plot_forecast_check(result: pd.DataFrame, history: pd.DataFrame, title: str)
     axes[0].legend(frameon=False, loc="lower right", ncols=3)
     add_title(fig, title)
     return fig
+
+
+def plot_share_check(shares: dict[str, pd.DataFrame], count: int = 8) -> plt.Figure:
+    """Expected and real share of the nights in the main prefectures, one panel per group.
+
+    Each table has one row per prefecture and the columns expected and actual (%).
+    """
+    fig, axes = plt.subplots(1, len(shares), figsize=(11, 4.2), sharex=True)
+    for ax, (name, table) in zip(axes, shares.items()):
+        table = table.nlargest(count, "actual")[::-1]
+        rows = range(len(table))
+        ax.hlines(rows, table["expected"], table["actual"], color=AXIS, linewidth=2)
+        ax.scatter(table["expected"], rows, s=50, facecolor="white", edgecolor=MUTED, linewidth=1.5, zorder=3, label="Expected")
+        ax.scatter(table["actual"], rows, s=50, color=GROUP_COLORS[name], zorder=3, label="Actual")
+        ax.set_yticks(rows, table.index)
+        ax.grid(axis="y", visible=False)
+        ax.xaxis.set_major_formatter(FuncFormatter(format_percent))
+        ax.set_title(name)
+        ax.legend(frameon=False, loc="lower right")
+    # After the loop: the panels share this axis, so it must fit all of them.
+    axes[0].set_xlim(0, 1.1 * max(table.max().max() for table in shares.values()))
+    add_title(fig, "Share of the nights by prefecture, January to September 2026")
+    return fig

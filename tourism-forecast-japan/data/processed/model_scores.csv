@@ -31,6 +31,22 @@ SARIMA,final test,United States,16.71,47771.98
 SARIMA,final test,United Kingdom,9.13,4206.26
 SARIMA,final test,Australia,15.84,12030.89
 SARIMA,final test,Canada,12.77,7173.32
+Linear regression,validation,French-speaking,12.59,3463.05
+Linear regression,validation,English-speaking,16.39,47032.91
+Linear regression,validation,Canada (bilingual),13.88,5159.2
+Linear regression,validation,France,12.59,3463.05
+Linear regression,validation,United States,17.14,33699.67
+Linear regression,validation,United Kingdom,12.62,4660.56
+Linear regression,validation,Australia,18.01,11509.83
+Linear regression,validation,Canada,13.88,5159.2
+Linear regression,final test,French-speaking,10.71,3954.04
+Linear regression,final test,English-speaking,10.01,39728.99
+Linear regression,final test,Canada (bilingual),11.04,6315.97
+Linear regression,final test,France,10.71,3954.04
+Linear regression,final test,United States,10.18,26903.39
+Linear regression,final test,United Kingdom,9.01,4133.67
+Linear regression,final test,Australia,18.01,13626.05
+Linear regression,final test,Canada,11.04,6315.97
 LightGBM,validation,French-speaking,8.88,2619.23
 LightGBM,validation,English-speaking,8.39,25157.49
 LightGBM,validation,Canada (bilingual),9.84,3803.69

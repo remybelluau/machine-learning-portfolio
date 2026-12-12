@@ -36,6 +36,7 @@ def make_forecast() -> tuple[pd.DataFrame, pd.DataFrame]:
     candidates = {
         "Same month last year": lambda origin: add_groups(models.forecast_naive(arrivals, origin)),
         "SARIMA": lambda origin: add_groups(models.forecast_sarima(arrivals, origin, use_easter=True)),
+        "Linear regression": lambda origin: add_groups(models.forecast_linear(table, origin, COLUMNS)),
         MODEL_NAME: lambda origin: add_groups(models.forecast_lightgbm(table, origin, COLUMNS)),
     }
 

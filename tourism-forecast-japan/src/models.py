@@ -10,6 +10,11 @@ import warnings
 import lightgbm as lgb
 import numpy as np
 import pandas as pd
+from sklearn.compose import make_column_transformer
+from sklearn.impute import SimpleImputer
+from sklearn.linear_model import LinearRegression
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from statsmodels.tools.sm_exceptions import ConvergenceWarning
 from statsmodels.tsa.statespace.sarimax import SARIMAX
 
@@ -82,6 +87,46 @@ def forecast_sarima(
     )
 
 
+def split_features(features: pd.DataFrame, origin: pd.Timestamp, start: str | None = None):
+    """Rows used for training, and the 12 months to forecast.
+
+    A row can be used for training only if its result was known at the origin.
+    """
+    train = features[(features["date"] <= origin) & features["target"].notna()]
+    if start is not None:
+        train = train[train["date"] >= start]
+    return train, features[features["origin"] == origin]
+
+
+def apply_growth(future: pd.DataFrame, growth: np.ndarray) -> pd.DataFrame:
+    """The models predict a growth: apply it to the same month of last year."""
+    arrivals = np.exp(future["log_lag_12"] + growth)
+    wide = future.assign(forecast=arrivals).pivot(index="date", columns="country", values="forecast")
+    return wide.rename_axis(columns=None).rename(columns=str)
+
+
+def forecast_linear(
+    features: pd.DataFrame, origin: pd.Timestamp, columns: list[str], start: str | None = None
+) -> pd.DataFrame:
+    """Linear regression on the same table as LightGBM.
+
+    predicted growth = constant + coefficient 1 x feature 1 + coefficient 2 x feature 2...
+    It cannot read empty cells (months hidden by COVID): they take the median.
+    """
+    train, future = split_features(features, origin, start)
+    labels = ["country", "month"]  # month 12 is not "twelve times" month 1
+    numbers = ["horizon", *(name for name in columns if name not in labels)]
+    model = make_pipeline(
+        make_column_transformer(
+            (make_pipeline(SimpleImputer(strategy="median"), StandardScaler()), numbers),
+            (OneHotEncoder(drop="first"), labels),
+        ),
+        LinearRegression(),
+    )
+    model.fit(train, train["target"])
+    return apply_growth(future, model.predict(future))
+
+
 def forecast_lightgbm(
     features: pd.DataFrame,
     origin: pd.Timestamp,
@@ -92,16 +137,7 @@ def forecast_lightgbm(
     """One LightGBM model for all countries, trained on the table of features.py."""
     inputs = ["country", "horizon", *columns]
     table = features.assign(country=features["country"].astype("category"))
-    # A row can be used for training only if its result was known at the origin.
-    train = table[(table["date"] <= origin) & table["target"].notna()]
-    if start is not None:
-        train = train[train["date"] >= start]
-    future = table[table["origin"] == origin]
-
+    train, future = split_features(table, origin, start)
     model = lgb.LGBMRegressor(**LIGHTGBM_PARAMS, random_state=seed)
     model.fit(train[inputs], train["target"])
-    # The model predicts a growth: apply it to the same month of last year.
-    arrivals = np.exp(future["log_lag_12"] + model.predict(future[inputs]))
-    return future.assign(forecast=arrivals).pivot(index="date", columns="country", values="forecast").rename_axis(
-        columns=None
-    ).rename(columns=str)
+    return apply_growth(future, model.predict(future[inputs]))
