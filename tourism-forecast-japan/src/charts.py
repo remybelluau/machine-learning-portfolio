@@ -1,0 +1,186 @@
+"""Static charts of the notebooks (matplotlib: GitHub can display them)."""
+
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+from matplotlib.colors import LinearSegmentedColormap, TwoSlopeNorm
+from matplotlib.ticker import FuncFormatter
+
+# One fixed colour per group, in every chart. The three are colour-blind safe.
+GROUP_COLORS = {
+    "French-speaking": "#257de0",
+    "English-speaking": "#f47230",
+    "Canada (bilingual)": "#00b894",
+}
+BLUE = "#257de0"
+INK, MUTED, GRID, AXIS = "#191919", "#666666", "#e7e7e7", "#c2c2c2"
+SHADE = "#f1f1f1"
+# Low = blue, average = grey, high = red.
+DIVERGING = LinearSegmentedColormap.from_list("low_high", ["#257de0", "#efefef", "#ec4647"])
+MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+COVID = (pd.Timestamp("2020-02-01"), pd.Timestamp("2022-10-11"))
+EARTHQUAKE = pd.Timestamp("2011-03-11")
+
+
+def set_style() -> None:
+    """Apply the same sober style to every chart."""
+    plt.rcParams.update(
+        {
+            "figure.dpi": 110,
+            "font.size": 10,
+            "text.color": INK,
+            "axes.edgecolor": AXIS,
+            "axes.labelcolor": MUTED,
+            "axes.spines.top": False,
+            "axes.spines.right": False,
+            "axes.spines.left": False,
+            "axes.grid": True,
+            "axes.grid.axis": "y",
+            "axes.axisbelow": True,
+            "axes.titlesize": 11,
+            "axes.titlelocation": "left",
+            "grid.color": GRID,
+            "grid.linewidth": 0.8,
+            "xtick.color": MUTED,
+            "ytick.color": MUTED,
+            "ytick.left": False,
+            "figure.constrained_layout.use": True,
+        }
+    )
+
+
+def add_title(fig: plt.Figure, title: str) -> None:
+    """Left-aligned title of the whole figure."""
+    fig.suptitle(title, x=0.01, ha="left", fontsize=13, fontweight="bold")
+
+
+def format_thousands(value: float, _=None) -> str:
+    return f"{value / 1000:,.0f}k" if value else "0"
+
+
+def format_percent(value: float, _=None) -> str:
+    return f"{value:g}%"
+
+
+def plot_monthly_arrivals(countries: pd.DataFrame) -> plt.Figure:
+    """One panel per country, each with its own scale."""
+    fig, axes = plt.subplots(len(countries.columns), 1, figsize=(10, 10), sharex=True)
+    for ax, name in zip(axes, countries):
+        ax.axvspan(*COVID, color=SHADE, zorder=0)
+        ax.axvline(EARTHQUAKE, color=MUTED, linewidth=1)
+        ax.plot(countries[name], color=BLUE, linewidth=1.5)
+        ax.set_title(name)
+        ax.set_ylim(bottom=0)
+        ax.yaxis.set_major_formatter(FuncFormatter(format_thousands))
+    top = axes[0].get_ylim()[1]
+    axes[0].text(EARTHQUAKE, top, " March 2011 earthquake", color=MUTED, va="top", fontsize=9)
+    axes[0].text(COVID[0], top, " Borders closed (COVID)", color=MUTED, va="top", fontsize=9)
+    add_title(fig, "Monthly arrivals in Japan by nationality (scales differ)")
+    return fig
+
+
+def plot_group_share(share: pd.DataFrame) -> plt.Figure:
+    """Share of all visitors, one panel per group, each with its own scale."""
+    fig, axes = plt.subplots(1, len(share.columns), figsize=(11, 3.6))
+    for ax, name in zip(axes, share):
+        # 2020-2022: almost nobody entered, so the shares mean nothing.
+        values = share[name].copy()
+        values.loc[2020:2022] = np.nan
+        ax.axvspan(2019.5, 2022.5, color=SHADE, zorder=0)
+        ax.plot(values, color=GROUP_COLORS[name], linewidth=2)
+        for year in (2003, 2019, 2025):
+            ax.plot(year, values[year], "o", color=GROUP_COLORS[name], markersize=6, markeredgecolor="white")
+            ax.annotate(f"{values[year]:.1f}%", (year, values[year]), (0, 8), textcoords="offset points", ha="center")
+        ax.set_title(name)
+        ax.set_ylim(0, values.max() * 1.2)
+        ax.set_xlim(2001, 2027)
+        ax.yaxis.set_major_formatter(FuncFormatter(format_percent))
+    add_title(fig, "Share of all visitors to Japan (scales differ; 2020-2022 hidden)")
+    return fig
+
+
+def plot_origin_change(share: pd.DataFrame, before: int, after: int, count: int = 12) -> plt.Figure:
+    """Compare the share of the main origins between two years."""
+    top = share.loc[after].nlargest(count).index[::-1]
+    start, end = share.loc[before, top], share.loc[after, top]
+    rows = np.arange(len(top))
+    fig, ax = plt.subplots(figsize=(9, 5.2))
+    ax.hlines(rows, start, end, color=AXIS, linewidth=2, zorder=1)
+    ax.scatter(start, rows, s=60, color="#9c9c9c", label=str(before), zorder=2)
+    ax.scatter(end, rows, s=60, color=BLUE, label=str(after), zorder=3)
+    for row, (low, high) in enumerate(zip(start, end)):
+        ax.text(max(low, high) + 0.6, row, f"{low:.1f}% → {high:.1f}%", va="center", color=MUTED, fontsize=9)
+    ax.set_yticks(rows, top)
+    ax.set_xlim(0, max(start.max(), end.max()) + 6)
+    ax.grid(axis="y", visible=False)
+    ax.grid(axis="x", visible=True)
+    ax.xaxis.set_major_formatter(FuncFormatter(format_percent))
+    ax.legend(frameon=False, loc="lower right")
+    add_title(fig, f"Share of all visitors by origin, {before} and {after}")
+    return fig
+
+
+def plot_seasonality(index: pd.DataFrame) -> plt.Figure:
+    """Month x year heatmap, one panel per group (100 = average month)."""
+    fig, axes = plt.subplots(1, len(index.columns), figsize=(13, 6.5), sharey=True)
+    norm = TwoSlopeNorm(vmin=40, vcenter=100, vmax=160)
+    cmap = DIVERGING.with_extremes(bad="white")
+    for ax, name in zip(axes, index):
+        values = index[name].dropna()
+        table = values.groupby([values.index.year, values.index.month]).first().unstack()
+        table.loc[2020:2022] = np.nan  # closed borders: no seasonality to read
+        image = ax.pcolormesh(table, cmap=cmap, norm=norm, edgecolors="white", linewidth=1.5)
+        ax.set_xticks(np.arange(12) + 0.5, [month[0] for month in MONTH_NAMES])
+        ax.set_yticks(np.arange(len(table)) + 0.5, table.index)
+        ax.invert_yaxis()
+        ax.grid(visible=False)
+        ax.tick_params(length=0)
+        ax.spines["bottom"].set_visible(False)
+        ax.set_title(name)
+    bar = fig.colorbar(image, ax=axes, shrink=0.6, extend="both")
+    bar.set_label("100 = average month of the year")
+    bar.outline.set_visible(False)
+    add_title(fig, "Seasonality: each month compared with the average month of its year")
+    return fig
+
+
+def plot_yearly_growth(growth: pd.DataFrame) -> plt.Figure:
+    """Growth from one year to the next, one panel per group."""
+    fig, axes = plt.subplots(len(growth.columns), 1, figsize=(10, 7.5), sharex=True, sharey=True)
+    # 2020-2023: the fall and the reopening would crush the other years.
+    shown = growth.copy()
+    shown.loc[2020:2023] = np.nan
+    for ax, name in zip(axes, shown):
+        ax.axvspan(2019.5, 2023.5, color=SHADE, zorder=0)
+        ax.bar(shown.index, shown[name], width=0.7, color=GROUP_COLORS[name])
+        ax.axhline(0, color=AXIS, linewidth=1)
+        for year in (2011, 2012, 2019, 2024, 2025):
+            value = shown.loc[year, name]
+            ax.annotate(
+                f"{value:+.0f}%", (year, value), (0, 4 if value > 0 else -4),
+                textcoords="offset points", ha="center", va="bottom" if value > 0 else "top", fontsize=9,
+            )
+        ax.set_title(name)
+        ax.yaxis.set_major_formatter(FuncFormatter(format_percent))
+    axes[0].set_ylim(-50, 55)
+    axes[0].text(2021.5, 30, "closure and\nreopening", color=MUTED, ha="center", fontsize=9)
+    axes[-1].set_xticks(range(2004, 2026, 3))
+    add_title(fig, "Growth compared with the previous year (2020-2023 hidden)")
+    return fig
+
+
+def plot_recovery(recovery: pd.DataFrame) -> plt.Figure:
+    """Level of each month compared with the same month of 2019."""
+    fig, ax = plt.subplots(figsize=(10, 4.8))
+    ax.axhline(100, color=MUTED, linewidth=1)
+    ax.text(pd.Timestamp("2021-01-01"), 103, "2019 level", color=MUTED, fontsize=9)
+    for name in recovery:
+        ax.plot(recovery[name], color=GROUP_COLORS[name], linewidth=2, label=name)
+    reopening = pd.Timestamp("2022-10-11")
+    ax.axvline(reopening, color=MUTED, linewidth=1)
+    ax.text(reopening, recovery.max().max(), " Borders fully reopen\n (11 October 2022)", color=MUTED, va="top", fontsize=9)
+    ax.set_ylim(bottom=0)
+    ax.yaxis.set_major_formatter(FuncFormatter(format_percent))
+    ax.legend(frameon=False, loc="upper left", bbox_to_anchor=(0, 0.95))
+    add_title(fig, "Arrivals compared with the same month of 2019")
+    return fig
