@@ -1,11 +1,13 @@
-"""Download monthly EUR/JPY and USD/JPY rates from the European Central Bank.
+"""Download monthly yen rates from the European Central Bank.
 
 Usage: python src/collect_exchange_rates.py
 
 Output columns:
     date     first day of the month
     eur_jpy  yen for 1 euro (monthly average)
-    usd_jpy  yen for 1 US dollar (computed from the two euro rates)
+    usd_jpy, gbp_jpy, aud_jpy, cad_jpy
+             yen for 1 US dollar, pound, Australian and Canadian dollar
+             (computed from the euro rates)
 
 A higher value means a weaker yen: Japan is cheaper for visitors.
 """
@@ -29,15 +31,12 @@ def download_ecb_rates() -> pd.DataFrame:
 
 
 def compute_yen_rates(ecb: pd.DataFrame) -> pd.DataFrame:
-    """Return one row per month with the two yen rates."""
+    """Return one row per month with the yen rates."""
     per_euro = ecb.pivot(index="TIME_PERIOD", columns="CURRENCY", values="OBS_VALUE")
-    rates = pd.DataFrame(
-        {
-            "eur_jpy": per_euro["JPY"],
-            # (yen per euro) / (dollars per euro) = yen per dollar
-            "usd_jpy": per_euro["JPY"] / per_euro["USD"],
-        }
-    )
+    rates = pd.DataFrame({"eur_jpy": per_euro["JPY"]})
+    for currency in ("USD", "GBP", "AUD", "CAD"):
+        # (yen per euro) / (dollars per euro) = yen per dollar
+        rates[f"{currency.lower()}_jpy"] = per_euro["JPY"] / per_euro[currency]
     rates.index = pd.to_datetime(rates.index, format="%Y-%m").rename("date")
 
     expected = pd.date_range(rates.index.min(), rates.index.max(), freq="MS")

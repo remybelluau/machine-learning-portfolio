@@ -91,9 +91,17 @@ WEATHER_CLEAN_FILE = PROCESSED_DIR / "weather_tokyo.csv"
 RAINY_DAY_MM = 1.0  # usual threshold for a "rainy day"
 
 # European Central Bank reference rates, monthly averages.
-ECB_URL = "https://data-api.ecb.europa.eu/service/data/EXR/M.JPY+USD.EUR.SP00.A"
+ECB_URL = "https://data-api.ecb.europa.eu/service/data/EXR/M.JPY+USD+GBP+AUD+CAD.EUR.SP00.A"
 FX_RAW_FILE = RAW_DIR / "ecb_exchange_rates.csv"
 FX_CLEAN_FILE = PROCESSED_DIR / "exchange_rates.csv"
+# Visitors compare prices with their own currency.
+COUNTRY_CURRENCY = {
+    "France": "eur_jpy",
+    "United States": "usd_jpy",
+    "United Kingdom": "gbp_jpy",
+    "Australia": "aud_jpy",
+    "Canada": "cad_jpy",
+}
 
 # Holidays. Calendars are known in advance, so they also cover the forecast.
 HOLIDAYS_END = "2027-12-31"
@@ -131,3 +139,10 @@ ANALYSIS_ONLY_GROUPS = {
     "Partly French-speaking": ["Belgium", "Switzerland"],
     "Other English-speaking": ["Ireland", "New Zealand"],
 }
+
+# --- Features ----------------------------------------------------------------
+HORIZON = 12  # months to forecast
+# Closed borders: these months say nothing about normal travel, so they are
+# hidden (treated as missing). The months before and after are kept.
+COVID_START = "2020-01-01"
+COVID_END = "2022-12-01"

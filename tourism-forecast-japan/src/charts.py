@@ -169,6 +169,47 @@ def plot_yearly_growth(growth: pd.DataFrame) -> plt.Figure:
     return fig
 
 
+def plot_bars(values: pd.Series, title: str, xlabel: str, ylabel: str, highlight: list) -> plt.Figure:
+    """Simple bar chart; the highlighted bars are coloured and labelled."""
+    fig, ax = plt.subplots(figsize=(9, 3.6))
+    colors = [BLUE if position in highlight else AXIS for position in values.index]
+    ax.bar(values.index, values, width=0.7, color=colors)
+    ax.axhline(0, color=AXIS, linewidth=1)
+    for position in highlight:
+        value = values[position]
+        ax.annotate(
+            f"{value:.2f}", (position, value), (0, 4 if value > 0 else -4),
+            textcoords="offset points", ha="center", va="bottom" if value > 0 else "top",
+        )
+    ax.margins(y=0.15)
+    ax.set_xticks(values.index)
+    ax.set_xlabel(xlabel)
+    ax.set_ylabel(ylabel)
+    add_title(fig, title)
+    return fig
+
+
+def plot_easter_effect(points: pd.DataFrame, countries: list[str]) -> plt.Figure:
+    """March and April: does growth follow the moves of Easter?
+
+    `points` has the columns country, easter_days_change and relative_growth.
+    """
+    fig, axes = plt.subplots(1, len(countries), figsize=(10, 4.2), sharex=True, sharey=True)
+    for ax, country in zip(axes, countries):
+        subset = points[points["country"] == country]
+        x, y = subset["easter_days_change"], subset["relative_growth"]
+        ax.axhline(0, color=AXIS, linewidth=1)
+        ax.scatter(x, y, s=45, color=BLUE, edgecolor="white")
+        line = np.array([x.min(), x.max()])
+        ax.plot(line, np.polyval(np.polyfit(x, y, 1), line), color=MUTED, linewidth=1.5)
+        ax.set_title(f"{country} (correlation {x.corr(y):.2f})")
+        ax.set_xlabel("Easter days in the month, change from last year")
+        ax.yaxis.set_major_formatter(FuncFormatter(format_percent))
+    axes[0].set_ylabel("Growth, compared with\nthe average of the year")
+    add_title(fig, "Easter effect on March and April arrivals")
+    return fig
+
+
 def plot_recovery(recovery: pd.DataFrame) -> plt.Figure:
     """Level of each month compared with the same month of 2019."""
     fig, ax = plt.subplots(figsize=(10, 4.8))
