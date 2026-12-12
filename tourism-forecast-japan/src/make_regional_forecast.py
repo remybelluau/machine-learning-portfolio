@@ -20,8 +20,7 @@ import evaluate as ev
 import models
 import regional as rg
 from config import FORECAST_FILE, FORECAST_GROUPS, REGIONAL_FORECAST_FILE, REGIONAL_SCORES_FILE
-from features import build_features
-from make_forecast import COLUMNS, MODEL_NAME
+from make_forecast import COLUMNS, MEMBERS, MODEL_NAME, build_training_table
 
 DELAY_MONTHS = 10  # between the last usable month of the survey and the origin
 YEARS = 1  # the last year alone splits better than 2 or 3 years: see notebook 04
@@ -32,14 +31,14 @@ METHODS = {"model": f"{MODEL_NAME} + split by prefecture", "reference": "Last kn
 def backtest_regions(delay: int = DELAY_MONTHS, years: int = YEARS) -> pd.DataFrame:
     """Forecast 12 months by prefecture from past dates, next to reality."""
     nights = rg.load_nights()
-    arrivals = data.load_arrivals()[[country for names in FORECAST_GROUPS.values() for country in names]]
-    table = build_features(arrivals)
+    arrivals = data.load_arrivals()[MEMBERS]
+    table = build_training_table()
     results = []
     for origin in ev.get_validation_origins():
         if origin < FIRST_ORIGIN:
             continue
         last_month = origin - pd.DateOffset(months=delay)
-        visitors = models.forecast_lightgbm(table, origin, COLUMNS)
+        visitors = models.forecast_lightgbm(table, origin, COLUMNS)[MEMBERS]
         actual = rg.sum_countries(nights.loc[visitors.index], FORECAST_GROUPS)
         forecasts = {
             "model": rg.split_by_prefecture(visitors, rg.nights_per_visitor(nights, arrivals, last_month, years)),

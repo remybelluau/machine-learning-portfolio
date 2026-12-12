@@ -9,6 +9,9 @@ Outputs (data/processed):
 
 The model is LightGBM with past arrivals and calendar variables. It was chosen
 after the final test, where the first choice (SARIMA) failed: see notebook 03.
+It learns from 15 countries: 10 similar markets were added later, because they
+reduce the error a little on every period. The yen was left out: it helped in
+2024 only and made the intervals too narrow. See compare_inputs.py.
 """
 
 import pandas as pd
@@ -16,16 +19,22 @@ import pandas as pd
 import data
 import evaluate as ev
 import models
-from config import CHECK_FILE, FORECAST_FILE, FORECAST_GROUPS, SCORES_FILE
+from config import CHECK_FILE, EXTRA_TRAINING_COUNTRIES, FORECAST_FILE, FORECAST_GROUPS, SCORES_FILE
 from features import CALENDAR_FEATURES, PAST_FEATURES, build_features
 
 MODEL_NAME = "LightGBM"
 COLUMNS = [*PAST_FEATURES, *CALENDAR_FEATURES]
+MEMBERS = [country for names in FORECAST_GROUPS.values() for country in names]
 
 
 def add_groups(countries: pd.DataFrame) -> pd.DataFrame:
     """Put the groups next to the countries (Canada alone is both)."""
     return pd.concat([data.sum_groups(countries, FORECAST_GROUPS), countries], axis=1)
+
+
+def build_training_table() -> pd.DataFrame:
+    """Features of the five countries to forecast and of the similar markets."""
+    return build_features(data.load_arrivals()[[*MEMBERS, *EXTRA_TRAINING_COUNTRIES]])
 
 
 def save_check(checks: pd.DataFrame) -> pd.DataFrame:
@@ -45,15 +54,15 @@ def save_check(checks: pd.DataFrame) -> pd.DataFrame:
 
 def make_forecast() -> tuple[pd.DataFrame, pd.DataFrame]:
     """Compute and save the forecast and the scores."""
-    members = [country for names in FORECAST_GROUPS.values() for country in names]
-    arrivals = data.load_arrivals()[members]
+    arrivals = data.load_arrivals()[MEMBERS]
     actual = add_groups(arrivals)
-    table = build_features(arrivals)
+    table = build_training_table()
+    own_table = table[table["country"].isin(MEMBERS)]
     candidates = {
         "Same month last year": lambda origin: add_groups(models.forecast_naive(arrivals, origin)),
         "SARIMA": lambda origin: add_groups(models.forecast_sarima(arrivals, origin, use_easter=True)),
-        "Linear regression": lambda origin: add_groups(models.forecast_linear(table, origin, COLUMNS)),
-        MODEL_NAME: lambda origin: add_groups(models.forecast_lightgbm(table, origin, COLUMNS)),
+        "Linear regression": lambda origin: add_groups(models.forecast_linear(own_table, origin, COLUMNS)),
+        MODEL_NAME: lambda origin: add_groups(models.forecast_lightgbm(table, origin, COLUMNS)[MEMBERS]),
     }
 
     # Errors on the past: 9 validation dates and the final test.

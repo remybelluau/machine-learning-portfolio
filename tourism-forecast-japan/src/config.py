@@ -91,7 +91,7 @@ WEATHER_CLEAN_FILE = PROCESSED_DIR / "weather_tokyo.csv"
 RAINY_DAY_MM = 1.0  # usual threshold for a "rainy day"
 
 # European Central Bank reference rates, monthly averages.
-ECB_URL = "https://data-api.ecb.europa.eu/service/data/EXR/M.JPY+USD+GBP+AUD+CAD.EUR.SP00.A"
+ECB_URL = "https://data-api.ecb.europa.eu/service/data/EXR/M.JPY+USD+GBP+AUD+CAD+CHF+SEK+DKK+NZD.EUR.SP00.A"
 FX_RAW_FILE = RAW_DIR / "ecb_exchange_rates.csv"
 FX_CLEAN_FILE = PROCESSED_DIR / "exchange_rates.csv"
 # Visitors compare prices with their own currency.
@@ -101,6 +101,16 @@ COUNTRY_CURRENCY = {
     "United Kingdom": "gbp_jpy",
     "Australia": "aud_jpy",
     "Canada": "cad_jpy",
+    "Germany": "eur_jpy",
+    "Italy": "eur_jpy",
+    "Spain": "eur_jpy",
+    "Netherlands": "eur_jpy",
+    "Belgium": "eur_jpy",
+    "Finland": "eur_jpy",
+    "Switzerland": "chf_jpy",
+    "Sweden": "sek_jpy",
+    "Denmark": "dkk_jpy",
+    "New Zealand": "nzd_jpy",
 }
 
 # Holidays. Calendars are known in advance, so they also cover the forecast.
@@ -134,6 +144,12 @@ FORECAST_GROUPS = {
     "Canada (bilingual)": ["Canada"],
 }
 
+# Similar markets (far from Japan, high income). They are not forecast in the app:
+# the model only learns from them, because five countries give few examples.
+EXTRA_TRAINING_COUNTRIES = [
+    "Germany", "Italy", "Spain", "Netherlands", "Belgium", "Finland", "Switzerland", "Sweden", "Denmark", "New Zealand",
+]
+
 # Used in the exploratory analysis only, not in the forecast.
 ANALYSIS_ONLY_GROUPS = {
     "Partly French-speaking": ["Belgium", "Switzerland"],
@@ -151,6 +167,7 @@ COVID_END = "2022-12-01"
 FORECAST_FILE = PROCESSED_DIR / "forecast.csv"
 SCORES_FILE = PROCESSED_DIR / "model_scores.csv"
 CHECK_FILE = PROCESSED_DIR / "forecast_check.csv"  # final test, month by month
+INPUT_TESTS_FILE = PROCESSED_DIR / "input_tests.csv"  # error with and without each new input
 
 # One fixed colour per group, in every chart. The three are colour-blind safe.
 GROUP_COLORS = {

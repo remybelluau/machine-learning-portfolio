@@ -47,19 +47,19 @@ Linear regression,final test,United States,10.18,26903.39
 Linear regression,final test,United Kingdom,9.01,4133.67
 Linear regression,final test,Australia,18.01,13626.05
 Linear regression,final test,Canada,11.04,6315.97
-LightGBM,validation,French-speaking,8.88,2619.23
-LightGBM,validation,English-speaking,8.39,25157.49
-LightGBM,validation,Canada (bilingual),9.84,3803.69
-LightGBM,validation,France,8.88,2619.23
-LightGBM,validation,United States,8.23,16084.51
-LightGBM,validation,United Kingdom,10.23,3681.29
-LightGBM,validation,Australia,10.91,7318.07
-LightGBM,validation,Canada,9.84,3803.69
-LightGBM,final test,French-speaking,8.81,3536.5
-LightGBM,final test,English-speaking,10.12,42952.16
-LightGBM,final test,Canada (bilingual),8.64,5121.24
-LightGBM,final test,France,8.81,3536.5
-LightGBM,final test,United States,10.41,30762.53
-LightGBM,final test,United Kingdom,9.59,4667.39
-LightGBM,final test,Australia,10.19,8505.99
-LightGBM,final test,Canada,8.64,5121.24
+LightGBM,validation,French-speaking,8.16,2463.95
+LightGBM,validation,English-speaking,8.04,23868.29
+LightGBM,validation,Canada (bilingual),9.24,3486.95
+LightGBM,validation,France,8.16,2463.95
+LightGBM,validation,United States,7.95,15307.79
+LightGBM,validation,United Kingdom,10.05,3657.49
+LightGBM,validation,Australia,10.45,6936.11
+LightGBM,validation,Canada,9.24,3486.95
+LightGBM,final test,French-speaking,8.46,3271.66
+LightGBM,final test,English-speaking,8.88,37490.01
+LightGBM,final test,Canada (bilingual),8.34,4918.67
+LightGBM,final test,France,8.46,3271.66
+LightGBM,final test,United States,9.16,26986.88
+LightGBM,final test,United Kingdom,10.03,4879.87
+LightGBM,final test,Australia,8.04,6682.51
+LightGBM,final test,Canada,8.34,4918.67

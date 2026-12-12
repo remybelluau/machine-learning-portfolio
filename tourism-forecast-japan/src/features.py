@@ -19,6 +19,8 @@ Columns
 
   Exchange rate, known at the origin
     fx_change_12                     change over 12 months (> 0: cheaper Japan)
+    fx_level                         last 3 months against the last 3 years
+                                     (> 0: Japan is cheaper than usual)
 
   Weather
     temp_lag_12, rainy_days_lag_12   same month, one year before: known
@@ -44,6 +46,7 @@ PAST_FEATURES = ["log_lag_12", "log_lag_24", "log_mean_12", "growth_3", "growth_
 HOLIDAY_COLUMNS = ["public_holidays", "easter_days", "school_holiday_days"]
 CALENDAR_FEATURES = ["month", *HOLIDAY_COLUMNS, *(f"{name}_change" for name in HOLIDAY_COLUMNS)]
 FX_FEATURES = ["fx_change_12"]
+FX_LEVEL_FEATURES = ["fx_level"]
 WEATHER_FEATURES = ["temp_lag_12", "rainy_days_lag_12"]
 ACTUAL_WEATHER_FEATURES = ["actual_temp_change", "actual_rainy_days_change"]
 
@@ -66,6 +69,7 @@ def build_origin_features(arrivals: pd.Series, rate: pd.Series) -> pd.DataFrame:
             "growth_3": np.log(mean_3 / mean_3.shift(12)),
             "growth_12": np.log(mean_12 / mean_12.shift(12)),
             "fx_change_12": log_rate - log_rate.shift(12),
+            "fx_level": log_rate.rolling(3).mean() - log_rate.rolling(36).mean(),
         }
     )
 
@@ -124,7 +128,7 @@ def build_features(arrivals: pd.DataFrame) -> pd.DataFrame:
     features = features.dropna(subset=["log_lag_12", "log_mean_12"])
     columns = [
         *KEYS, "arrivals", "target", *PAST_FEATURES, *CALENDAR_FEATURES,
-        *FX_FEATURES, *WEATHER_FEATURES, *ACTUAL_WEATHER_FEATURES,
+        *FX_FEATURES, *FX_LEVEL_FEATURES, *WEATHER_FEATURES, *ACTUAL_WEATHER_FEATURES,
     ]
     return features[columns].sort_values(KEYS, ignore_index=True)
 

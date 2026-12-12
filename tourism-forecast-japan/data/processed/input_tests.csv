@@ -1,0 +1,37 @@
+version,period,group,mape,months
+5 countries,2013 to 2018,French-speaking,8.01,432
+5 countries,2013 to 2018,English-speaking,6.51,432
+5 countries,2013 to 2018,Canada (bilingual),8.6,432
+5 countries,2024,French-speaking,9.76,132
+5 countries,2024,English-speaking,12.73,132
+5 countries,2024,Canada (bilingual),12.45,132
+5 countries,recent,French-speaking,7.5,210
+5 countries,recent,English-speaking,8.77,210
+5 countries,recent,Canada (bilingual),8.74,210
+5 countries + yen,2013 to 2018,French-speaking,7.58,432
+5 countries + yen,2013 to 2018,English-speaking,5.45,432
+5 countries + yen,2013 to 2018,Canada (bilingual),8.67,432
+5 countries + yen,2024,French-speaking,10.04,132
+5 countries + yen,2024,English-speaking,7.23,132
+5 countries + yen,2024,Canada (bilingual),8.26,132
+5 countries + yen,recent,French-speaking,8.42,210
+5 countries + yen,recent,English-speaking,8.53,210
+5 countries + yen,recent,Canada (bilingual),8.88,210
+15 countries,2013 to 2018,French-speaking,7.67,432
+15 countries,2013 to 2018,English-speaking,6.46,432
+15 countries,2013 to 2018,Canada (bilingual),8.81,432
+15 countries,2024,French-speaking,9.15,132
+15 countries,2024,English-speaking,11.54,132
+15 countries,2024,Canada (bilingual),10.95,132
+15 countries,recent,French-speaking,7.49,210
+15 countries,recent,English-speaking,7.82,210
+15 countries,recent,Canada (bilingual),8.57,210
+15 countries + yen,2013 to 2018,French-speaking,6.77,432
+15 countries + yen,2013 to 2018,English-speaking,5.18,432
+15 countries + yen,2013 to 2018,Canada (bilingual),8.91,432
+15 countries + yen,2024,French-speaking,9.84,132
+15 countries + yen,2024,English-speaking,7.23,132
+15 countries + yen,2024,Canada (bilingual),8.37,132
+15 countries + yen,recent,French-speaking,8.21,210
+15 countries + yen,recent,English-speaking,8.01,210
+15 countries + yen,recent,Canada (bilingual),8.61,210

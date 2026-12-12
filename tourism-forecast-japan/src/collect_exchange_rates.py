@@ -5,9 +5,8 @@ Usage: python src/collect_exchange_rates.py
 Output columns:
     date     first day of the month
     eur_jpy  yen for 1 euro (monthly average)
-    usd_jpy, gbp_jpy, aud_jpy, cad_jpy
-             yen for 1 US dollar, pound, Australian and Canadian dollar
-             (computed from the euro rates)
+    usd_jpy, gbp_jpy, aud_jpy, cad_jpy, chf_jpy, sek_jpy, dkk_jpy, nzd_jpy
+             yen for 1 unit of the other currencies (computed from the euro rates)
 
 A higher value means a weaker yen: Japan is cheaper for visitors.
 """
@@ -34,7 +33,7 @@ def compute_yen_rates(ecb: pd.DataFrame) -> pd.DataFrame:
     """Return one row per month with the yen rates."""
     per_euro = ecb.pivot(index="TIME_PERIOD", columns="CURRENCY", values="OBS_VALUE")
     rates = pd.DataFrame({"eur_jpy": per_euro["JPY"]})
-    for currency in ("USD", "GBP", "AUD", "CAD"):
+    for currency in ("USD", "GBP", "AUD", "CAD", "CHF", "SEK", "DKK", "NZD"):
         # (yen per euro) / (dollars per euro) = yen per dollar
         rates[f"{currency.lower()}_jpy"] = per_euro["JPY"] / per_euro[currency]
     rates.index = pd.to_datetime(rates.index, format="%Y-%m").rename("date")
