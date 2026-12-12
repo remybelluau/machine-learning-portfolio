@@ -8,6 +8,7 @@ numpy>=2.5,<3
 requests>=2.34,<3
 openpyxl>=3.1,<4        # read Excel files
 holidays>=0.110,<1      # public holidays by country
+python-dateutil>=2.9,<3 # date of Easter
 
 # Modelling
 statsmodels>=0.15,<0.16 # SARIMA, ETS

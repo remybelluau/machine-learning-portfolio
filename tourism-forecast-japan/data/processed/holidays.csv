@@ -1,0 +1,1501 @@
+date,country,public_holidays,easter_days,school_holiday_days
+2003-01-01,France,1,0,
+2003-02-01,France,0,0,
+2003-03-01,France,0,0,
+2003-04-01,France,1,14,
+2003-05-01,France,3,0,
+2003-06-01,France,1,0,
+2003-07-01,France,1,0,
+2003-08-01,France,1,0,
+2003-09-01,France,0,0,
+2003-10-01,France,0,0,
+2003-11-01,France,1,0,
+2003-12-01,France,1,0,
+2004-01-01,France,1,0,
+2004-02-01,France,0,0,
+2004-03-01,France,0,2,
+2004-04-01,France,1,12,
+2004-05-01,France,2,0,
+2004-06-01,France,0,0,
+2004-07-01,France,1,0,
+2004-08-01,France,0,0,
+2004-09-01,France,0,0,
+2004-10-01,France,0,0,
+2004-11-01,France,2,0,
+2004-12-01,France,0,0,
+2005-01-01,France,0,0,
+2005-02-01,France,0,0,
+2005-03-01,France,1,14,
+2005-04-01,France,0,0,
+2005-05-01,France,1,0,
+2005-06-01,France,0,0,
+2005-07-01,France,1,0,
+2005-08-01,France,1,0,
+2005-09-01,France,0,0,
+2005-10-01,France,0,0,
+2005-11-01,France,2,0,
+2005-12-01,France,0,0,
+2006-01-01,France,0,0,
+2006-02-01,France,0,0,
+2006-03-01,France,0,0,
+2006-04-01,France,1,14,
+2006-05-01,France,3,0,
+2006-06-01,France,0,0,
+2006-07-01,France,1,0,
+2006-08-01,France,1,0,
+2006-09-01,France,0,0,
+2006-10-01,France,0,0,
+2006-11-01,France,1,0,
+2006-12-01,France,1,0,
+2007-01-01,France,1,0,
+2007-02-01,France,0,0,
+2007-03-01,France,0,5,
+2007-04-01,France,1,9,
+2007-05-01,France,3,0,
+2007-06-01,France,0,0,
+2007-07-01,France,0,0,
+2007-08-01,France,1,0,
+2007-09-01,France,0,0,
+2007-10-01,France,0,0,
+2007-11-01,France,1,0,
+2007-12-01,France,1,0,
+2008-01-01,France,1,0,
+2008-02-01,France,0,0,
+2008-03-01,France,1,14,
+2008-04-01,France,0,0,
+2008-05-01,France,3,0,
+2008-06-01,France,0,0,
+2008-07-01,France,1,0,
+2008-08-01,France,1,0,
+2008-09-01,France,0,0,
+2008-10-01,France,0,0,
+2008-11-01,France,1,0,
+2008-12-01,France,1,0,
+2009-01-01,France,1,0,
+2009-02-01,France,0,0,
+2009-03-01,France,0,1,
+2009-04-01,France,1,13,
+2009-05-01,France,3,0,
+2009-06-01,France,1,0,
+2009-07-01,France,1,0,
+2009-08-01,France,0,0,
+2009-09-01,France,0,0,
+2009-10-01,France,0,0,
+2009-11-01,France,1,0,
+2009-12-01,France,1,0,
+2010-01-01,France,1,0,
+2010-02-01,France,0,0,
+2010-03-01,France,0,9,
+2010-04-01,France,1,5,
+2010-05-01,France,2,0,
+2010-06-01,France,0,0,
+2010-07-01,France,1,0,
+2010-08-01,France,0,0,
+2010-09-01,France,0,0,
+2010-10-01,France,0,0,
+2010-11-01,France,2,0,
+2010-12-01,France,0,0,
+2011-01-01,France,0,0,
+2011-02-01,France,0,0,
+2011-03-01,France,0,0,
+2011-04-01,France,1,14,
+2011-05-01,France,0,0,
+2011-06-01,France,2,0,
+2011-07-01,France,1,0,
+2011-08-01,France,1,0,
+2011-09-01,France,0,0,
+2011-10-01,France,0,0,
+2011-11-01,France,2,0,
+2011-12-01,France,0,0,
+2012-01-01,France,0,0,
+2012-02-01,France,0,0,
+2012-03-01,France,0,5,
+2012-04-01,France,1,9,
+2012-05-01,France,4,0,
+2012-06-01,France,0,0,
+2012-07-01,France,0,0,
+2012-08-01,France,1,0,
+2012-09-01,France,0,0,
+2012-10-01,France,0,0,
+2012-11-01,France,1,0,
+2012-12-01,France,1,0,
+2013-01-01,France,1,0,
+2013-02-01,France,0,0,
+2013-03-01,France,0,13,
+2013-04-01,France,1,1,
+2013-05-01,France,4,0,
+2013-06-01,France,0,0,
+2013-07-01,France,0,0,
+2013-08-01,France,1,0,
+2013-09-01,France,0,0,
+2013-10-01,France,0,0,
+2013-11-01,France,2,0,
+2013-12-01,France,1,0,
+2014-01-01,France,1,0,
+2014-02-01,France,0,0,
+2014-03-01,France,0,0,
+2014-04-01,France,1,14,
+2014-05-01,France,3,0,
+2014-06-01,France,1,0,
+2014-07-01,France,1,0,
+2014-08-01,France,1,0,
+2014-09-01,France,0,0,
+2014-10-01,France,0,0,
+2014-11-01,France,1,0,
+2014-12-01,France,1,0,
+2015-01-01,France,1,0,
+2015-02-01,France,0,0,
+2015-03-01,France,0,8,
+2015-04-01,France,1,6,
+2015-05-01,France,4,0,
+2015-06-01,France,0,0,
+2015-07-01,France,1,0,
+2015-08-01,France,0,0,
+2015-09-01,France,0,0,
+2015-10-01,France,0,0,
+2015-11-01,France,1,0,
+2015-12-01,France,1,0,
+2016-01-01,France,1,0,
+2016-02-01,France,0,0,
+2016-03-01,France,1,14,
+2016-04-01,France,0,0,
+2016-05-01,France,2,0,
+2016-06-01,France,0,0,
+2016-07-01,France,1,0,
+2016-08-01,France,1,0,
+2016-09-01,France,0,0,
+2016-10-01,France,0,0,
+2016-11-01,France,2,0,
+2016-12-01,France,0,0,
+2017-01-01,France,0,0,
+2017-02-01,France,0,0,
+2017-03-01,France,0,0,
+2017-04-01,France,1,14,
+2017-05-01,France,3,0,
+2017-06-01,France,1,0,
+2017-07-01,France,1,0,
+2017-08-01,France,1,0,
+2017-09-01,France,0,0,
+2017-10-01,France,0,0,7.0
+2017-11-01,France,1,0,3.0
+2017-12-01,France,1,0,5.0
+2018-01-01,France,1,0,5.0
+2018-02-01,France,0,0,7.0
+2018-03-01,France,0,12,3.0
+2018-04-01,France,1,2,8.67
+2018-05-01,France,4,0,1.33
+2018-06-01,France,0,0,0.0
+2018-07-01,France,0,0,17.0
+2018-08-01,France,1,0,23.0
+2018-09-01,France,0,0,0.0
+2018-10-01,France,0,0,8.0
+2018-11-01,France,1,0,2.0
+2018-12-01,France,1,0,6.0
+2019-01-01,France,1,0,4.0
+2019-02-01,France,0,0,7.67
+2019-03-01,France,0,0,2.33
+2019-04-01,France,1,14,9.33
+2019-05-01,France,3,0,4.0
+2019-06-01,France,1,0,0.0
+2019-07-01,France,0,0,18.0
+2019-08-01,France,1,0,22.0
+2019-09-01,France,0,0,0.0
+2019-10-01,France,0,0,9.0
+2019-11-01,France,2,0,1.0
+2019-12-01,France,1,0,7.0
+2020-01-01,France,1,0,3.0
+2020-02-01,France,0,0,8.33
+2020-03-01,France,0,1,1.67
+2020-04-01,France,1,13,9.67
+2020-05-01,France,3,0,3.33
+2020-06-01,France,1,0,0.0
+2020-07-01,France,1,0,20.0
+2020-08-01,France,0,0,21.0
+2020-09-01,France,0,0,0.0
+2020-10-01,France,0,0,10.0
+2020-11-01,France,1,0,0.0
+2020-12-01,France,1,0,9.0
+2021-01-01,France,1,0,1.0
+2021-02-01,France,0,0,8.33
+2021-03-01,France,0,9,1.67
+2021-04-01,France,1,5,10.0
+2021-05-01,France,2,0,2.0
+2021-06-01,France,0,0,0.0
+2021-07-01,France,1,0,19.0
+2021-08-01,France,0,0,22.0
+2021-09-01,France,0,0,1.0
+2021-10-01,France,0,0,5.0
+2021-11-01,France,2,0,5.0
+2021-12-01,France,0,0,10.0
+2022-01-01,France,0,0,0.0
+2022-02-01,France,0,0,8.67
+2022-03-01,France,0,0,1.33
+2022-04-01,France,1,14,8.33
+2022-05-01,France,1,0,3.67
+2022-06-01,France,1,0,0.0
+2022-07-01,France,1,0,17.0
+2022-08-01,France,1,0,23.0
+2022-09-01,France,0,0,0.0
+2022-10-01,France,0,0,6.0
+2022-11-01,France,2,0,4.0
+2022-12-01,France,0,0,10.0
+2023-01-01,France,0,0,1.0
+2023-02-01,France,0,0,9.0
+2023-03-01,France,0,4,1.0
+2023-04-01,France,1,10,8.33
+2023-05-01,France,4,0,4.33
+2023-06-01,France,0,0,0.0
+2023-07-01,France,1,0,16.0
+2023-08-01,France,1,0,23.0
+2023-09-01,France,0,0,1.0
+2023-10-01,France,0,0,7.0
+2023-11-01,France,1,0,3.0
+2023-12-01,France,1,0,5.0
+2024-01-01,France,1,0,5.0
+2024-02-01,France,0,0,7.67
+2024-03-01,France,0,13,2.33
+2024-04-01,France,1,1,9.0
+2024-05-01,France,4,0,3.0
+2024-06-01,France,0,0,0.0
+2024-07-01,France,0,0,18.0
+2024-08-01,France,1,0,22.0
+2024-09-01,France,0,0,0.0
+2024-10-01,France,0,0,9.0
+2024-11-01,France,2,0,1.0
+2024-12-01,France,1,0,7.0
+2025-01-01,France,1,0,3.0
+2025-02-01,France,0,0,8.33
+2025-03-01,France,0,0,1.67
+2025-04-01,France,1,14,9.67
+2025-05-01,France,3,0,2.67
+2025-06-01,France,1,0,0.0
+2025-07-01,France,1,0,19.0
+2025-08-01,France,1,0,21.0
+2025-09-01,France,0,0,0.0
+2025-10-01,France,0,0,10.0
+2025-11-01,France,1,0,0.0
+2025-12-01,France,1,0,8.0
+2026-01-01,France,1,0,2.0
+2026-02-01,France,0,0,8.33
+2026-03-01,France,0,8,1.67
+2026-04-01,France,1,6,9.67
+2026-05-01,France,4,0,2.33
+2026-06-01,France,0,0,0.0
+2026-07-01,France,1,0,20.0
+2026-08-01,France,0,0,21.0
+2026-09-01,France,0,0,0.0
+2026-10-01,France,0,0,10.0
+2026-11-01,France,1,0,0.0
+2026-12-01,France,1,0,9.0
+2027-01-01,France,1,0,1.0
+2027-02-01,France,0,0,8.33
+2027-03-01,France,1,14,1.67
+2027-04-01,France,0,0,10.0
+2027-05-01,France,2,0,1.0
+2027-06-01,France,0,0,0.0
+2027-07-01,France,1,0,20.0
+2027-08-01,France,0,0,22.0
+2027-09-01,France,0,0,1.0
+2027-10-01,France,0,0,5.0
+2027-11-01,France,2,0,5.0
+2027-12-01,France,0,0,10.0
+2003-01-01,United States,2,0,
+2003-02-01,United States,1,0,
+2003-03-01,United States,0,0,
+2003-04-01,United States,0,14,
+2003-05-01,United States,1,0,
+2003-06-01,United States,0,0,
+2003-07-01,United States,1,0,
+2003-08-01,United States,0,0,
+2003-09-01,United States,1,0,
+2003-10-01,United States,1,0,
+2003-11-01,United States,2,0,
+2003-12-01,United States,1,0,
+2004-01-01,United States,2,0,
+2004-02-01,United States,1,0,
+2004-03-01,United States,0,2,
+2004-04-01,United States,0,12,
+2004-05-01,United States,1,0,
+2004-06-01,United States,0,0,
+2004-07-01,United States,1,0,
+2004-08-01,United States,0,0,
+2004-09-01,United States,1,0,
+2004-10-01,United States,1,0,
+2004-11-01,United States,2,0,
+2004-12-01,United States,2,0,
+2005-01-01,United States,1,0,
+2005-02-01,United States,1,0,
+2005-03-01,United States,0,14,
+2005-04-01,United States,0,0,
+2005-05-01,United States,1,0,
+2005-06-01,United States,0,0,
+2005-07-01,United States,1,0,
+2005-08-01,United States,0,0,
+2005-09-01,United States,1,0,
+2005-10-01,United States,1,0,
+2005-11-01,United States,2,0,
+2005-12-01,United States,1,0,
+2006-01-01,United States,2,0,
+2006-02-01,United States,1,0,
+2006-03-01,United States,0,0,
+2006-04-01,United States,0,14,
+2006-05-01,United States,1,0,
+2006-06-01,United States,0,0,
+2006-07-01,United States,1,0,
+2006-08-01,United States,0,0,
+2006-09-01,United States,1,0,
+2006-10-01,United States,1,0,
+2006-11-01,United States,2,0,
+2006-12-01,United States,1,0,
+2007-01-01,United States,2,0,
+2007-02-01,United States,1,0,
+2007-03-01,United States,0,5,
+2007-04-01,United States,0,9,
+2007-05-01,United States,1,0,
+2007-06-01,United States,0,0,
+2007-07-01,United States,1,0,
+2007-08-01,United States,0,0,
+2007-09-01,United States,1,0,
+2007-10-01,United States,1,0,
+2007-11-01,United States,2,0,
+2007-12-01,United States,1,0,
+2008-01-01,United States,2,0,
+2008-02-01,United States,1,0,
+2008-03-01,United States,0,14,
+2008-04-01,United States,0,0,
+2008-05-01,United States,1,0,
+2008-06-01,United States,0,0,
+2008-07-01,United States,1,0,
+2008-08-01,United States,0,0,
+2008-09-01,United States,1,0,
+2008-10-01,United States,1,0,
+2008-11-01,United States,2,0,
+2008-12-01,United States,1,0,
+2009-01-01,United States,2,0,
+2009-02-01,United States,1,0,
+2009-03-01,United States,0,1,
+2009-04-01,United States,0,13,
+2009-05-01,United States,1,0,
+2009-06-01,United States,0,0,
+2009-07-01,United States,1,0,
+2009-08-01,United States,0,0,
+2009-09-01,United States,1,0,
+2009-10-01,United States,1,0,
+2009-11-01,United States,2,0,
+2009-12-01,United States,1,0,
+2010-01-01,United States,2,0,
+2010-02-01,United States,1,0,
+2010-03-01,United States,0,9,
+2010-04-01,United States,0,5,
+2010-05-01,United States,1,0,
+2010-06-01,United States,0,0,
+2010-07-01,United States,1,0,
+2010-08-01,United States,0,0,
+2010-09-01,United States,1,0,
+2010-10-01,United States,1,0,
+2010-11-01,United States,2,0,
+2010-12-01,United States,2,0,
+2011-01-01,United States,1,0,
+2011-02-01,United States,1,0,
+2011-03-01,United States,0,0,
+2011-04-01,United States,0,14,
+2011-05-01,United States,1,0,
+2011-06-01,United States,0,0,
+2011-07-01,United States,1,0,
+2011-08-01,United States,0,0,
+2011-09-01,United States,1,0,
+2011-10-01,United States,1,0,
+2011-11-01,United States,2,0,
+2011-12-01,United States,1,0,
+2012-01-01,United States,2,0,
+2012-02-01,United States,1,0,
+2012-03-01,United States,0,5,
+2012-04-01,United States,0,9,
+2012-05-01,United States,1,0,
+2012-06-01,United States,0,0,
+2012-07-01,United States,1,0,
+2012-08-01,United States,0,0,
+2012-09-01,United States,1,0,
+2012-10-01,United States,1,0,
+2012-11-01,United States,2,0,
+2012-12-01,United States,1,0,
+2013-01-01,United States,2,0,
+2013-02-01,United States,1,0,
+2013-03-01,United States,0,13,
+2013-04-01,United States,0,1,
+2013-05-01,United States,1,0,
+2013-06-01,United States,0,0,
+2013-07-01,United States,1,0,
+2013-08-01,United States,0,0,
+2013-09-01,United States,1,0,
+2013-10-01,United States,1,0,
+2013-11-01,United States,2,0,
+2013-12-01,United States,1,0,
+2014-01-01,United States,2,0,
+2014-02-01,United States,1,0,
+2014-03-01,United States,0,0,
+2014-04-01,United States,0,14,
+2014-05-01,United States,1,0,
+2014-06-01,United States,0,0,
+2014-07-01,United States,1,0,
+2014-08-01,United States,0,0,
+2014-09-01,United States,1,0,
+2014-10-01,United States,1,0,
+2014-11-01,United States,2,0,
+2014-12-01,United States,1,0,
+2015-01-01,United States,2,0,
+2015-02-01,United States,1,0,
+2015-03-01,United States,0,8,
+2015-04-01,United States,0,6,
+2015-05-01,United States,1,0,
+2015-06-01,United States,0,0,
+2015-07-01,United States,1,0,
+2015-08-01,United States,0,0,
+2015-09-01,United States,1,0,
+2015-10-01,United States,1,0,
+2015-11-01,United States,2,0,
+2015-12-01,United States,1,0,
+2016-01-01,United States,2,0,
+2016-02-01,United States,1,0,
+2016-03-01,United States,0,14,
+2016-04-01,United States,0,0,
+2016-05-01,United States,1,0,
+2016-06-01,United States,0,0,
+2016-07-01,United States,1,0,
+2016-08-01,United States,0,0,
+2016-09-01,United States,1,0,
+2016-10-01,United States,1,0,
+2016-11-01,United States,2,0,
+2016-12-01,United States,1,0,
+2017-01-01,United States,2,0,
+2017-02-01,United States,1,0,
+2017-03-01,United States,0,0,
+2017-04-01,United States,0,14,
+2017-05-01,United States,1,0,
+2017-06-01,United States,0,0,
+2017-07-01,United States,1,0,
+2017-08-01,United States,0,0,
+2017-09-01,United States,1,0,
+2017-10-01,United States,1,0,
+2017-11-01,United States,2,0,
+2017-12-01,United States,1,0,
+2018-01-01,United States,2,0,
+2018-02-01,United States,1,0,
+2018-03-01,United States,0,12,
+2018-04-01,United States,0,2,
+2018-05-01,United States,1,0,
+2018-06-01,United States,0,0,
+2018-07-01,United States,1,0,
+2018-08-01,United States,0,0,
+2018-09-01,United States,1,0,
+2018-10-01,United States,1,0,
+2018-11-01,United States,2,0,
+2018-12-01,United States,1,0,
+2019-01-01,United States,2,0,
+2019-02-01,United States,1,0,
+2019-03-01,United States,0,0,
+2019-04-01,United States,0,14,
+2019-05-01,United States,1,0,
+2019-06-01,United States,0,0,
+2019-07-01,United States,1,0,
+2019-08-01,United States,0,0,
+2019-09-01,United States,1,0,
+2019-10-01,United States,1,0,
+2019-11-01,United States,2,0,
+2019-12-01,United States,1,0,
+2020-01-01,United States,2,0,
+2020-02-01,United States,1,0,
+2020-03-01,United States,0,1,
+2020-04-01,United States,0,13,
+2020-05-01,United States,1,0,
+2020-06-01,United States,0,0,
+2020-07-01,United States,1,0,
+2020-08-01,United States,0,0,
+2020-09-01,United States,1,0,
+2020-10-01,United States,1,0,
+2020-11-01,United States,2,0,
+2020-12-01,United States,1,0,
+2021-01-01,United States,2,0,
+2021-02-01,United States,1,0,
+2021-03-01,United States,0,9,
+2021-04-01,United States,0,5,
+2021-05-01,United States,1,0,
+2021-06-01,United States,1,0,
+2021-07-01,United States,1,0,
+2021-08-01,United States,0,0,
+2021-09-01,United States,1,0,
+2021-10-01,United States,1,0,
+2021-11-01,United States,2,0,
+2021-12-01,United States,2,0,
+2022-01-01,United States,1,0,
+2022-02-01,United States,1,0,
+2022-03-01,United States,0,0,
+2022-04-01,United States,0,14,
+2022-05-01,United States,1,0,
+2022-06-01,United States,1,0,
+2022-07-01,United States,1,0,
+2022-08-01,United States,0,0,
+2022-09-01,United States,1,0,
+2022-10-01,United States,1,0,
+2022-11-01,United States,2,0,
+2022-12-01,United States,1,0,
+2023-01-01,United States,2,0,
+2023-02-01,United States,1,0,
+2023-03-01,United States,0,4,
+2023-04-01,United States,0,10,
+2023-05-01,United States,1,0,
+2023-06-01,United States,1,0,
+2023-07-01,United States,1,0,
+2023-08-01,United States,0,0,
+2023-09-01,United States,1,0,
+2023-10-01,United States,1,0,
+2023-11-01,United States,2,0,
+2023-12-01,United States,1,0,
+2024-01-01,United States,2,0,
+2024-02-01,United States,1,0,
+2024-03-01,United States,0,13,
+2024-04-01,United States,0,1,
+2024-05-01,United States,1,0,
+2024-06-01,United States,1,0,
+2024-07-01,United States,1,0,
+2024-08-01,United States,0,0,
+2024-09-01,United States,1,0,
+2024-10-01,United States,1,0,
+2024-11-01,United States,2,0,
+2024-12-01,United States,1,0,
+2025-01-01,United States,2,0,
+2025-02-01,United States,1,0,
+2025-03-01,United States,0,0,
+2025-04-01,United States,0,14,
+2025-05-01,United States,1,0,
+2025-06-01,United States,1,0,
+2025-07-01,United States,1,0,
+2025-08-01,United States,0,0,
+2025-09-01,United States,1,0,
+2025-10-01,United States,1,0,
+2025-11-01,United States,2,0,
+2025-12-01,United States,1,0,
+2026-01-01,United States,2,0,
+2026-02-01,United States,1,0,
+2026-03-01,United States,0,8,
+2026-04-01,United States,0,6,
+2026-05-01,United States,1,0,
+2026-06-01,United States,1,0,
+2026-07-01,United States,1,0,
+2026-08-01,United States,0,0,
+2026-09-01,United States,1,0,
+2026-10-01,United States,1,0,
+2026-11-01,United States,2,0,
+2026-12-01,United States,1,0,
+2027-01-01,United States,2,0,
+2027-02-01,United States,1,0,
+2027-03-01,United States,0,14,
+2027-04-01,United States,0,0,
+2027-05-01,United States,1,0,
+2027-06-01,United States,1,0,
+2027-07-01,United States,1,0,
+2027-08-01,United States,0,0,
+2027-09-01,United States,1,0,
+2027-10-01,United States,1,0,
+2027-11-01,United States,2,0,
+2027-12-01,United States,2,0,
+2003-01-01,United Kingdom,1,0,
+2003-02-01,United Kingdom,0,0,
+2003-03-01,United Kingdom,0,0,
+2003-04-01,United Kingdom,2,14,
+2003-05-01,United Kingdom,2,0,
+2003-06-01,United Kingdom,0,0,
+2003-07-01,United Kingdom,0,0,
+2003-08-01,United Kingdom,1,0,
+2003-09-01,United Kingdom,0,0,
+2003-10-01,United Kingdom,0,0,
+2003-11-01,United Kingdom,0,0,
+2003-12-01,United Kingdom,2,0,
+2004-01-01,United Kingdom,1,0,
+2004-02-01,United Kingdom,0,0,
+2004-03-01,United Kingdom,0,2,
+2004-04-01,United Kingdom,2,12,
+2004-05-01,United Kingdom,2,0,
+2004-06-01,United Kingdom,0,0,
+2004-07-01,United Kingdom,0,0,
+2004-08-01,United Kingdom,1,0,
+2004-09-01,United Kingdom,0,0,
+2004-10-01,United Kingdom,0,0,
+2004-11-01,United Kingdom,0,0,
+2004-12-01,United Kingdom,2,0,
+2005-01-01,United Kingdom,1,0,
+2005-02-01,United Kingdom,0,0,
+2005-03-01,United Kingdom,2,14,
+2005-04-01,United Kingdom,0,0,
+2005-05-01,United Kingdom,2,0,
+2005-06-01,United Kingdom,0,0,
+2005-07-01,United Kingdom,0,0,
+2005-08-01,United Kingdom,1,0,
+2005-09-01,United Kingdom,0,0,
+2005-10-01,United Kingdom,0,0,
+2005-11-01,United Kingdom,0,0,
+2005-12-01,United Kingdom,2,0,
+2006-01-01,United Kingdom,1,0,
+2006-02-01,United Kingdom,0,0,
+2006-03-01,United Kingdom,0,0,
+2006-04-01,United Kingdom,2,14,
+2006-05-01,United Kingdom,2,0,
+2006-06-01,United Kingdom,0,0,
+2006-07-01,United Kingdom,0,0,
+2006-08-01,United Kingdom,1,0,
+2006-09-01,United Kingdom,0,0,
+2006-10-01,United Kingdom,0,0,
+2006-11-01,United Kingdom,0,0,
+2006-12-01,United Kingdom,2,0,
+2007-01-01,United Kingdom,1,0,
+2007-02-01,United Kingdom,0,0,
+2007-03-01,United Kingdom,0,5,
+2007-04-01,United Kingdom,2,9,
+2007-05-01,United Kingdom,2,0,
+2007-06-01,United Kingdom,0,0,
+2007-07-01,United Kingdom,0,0,
+2007-08-01,United Kingdom,1,0,
+2007-09-01,United Kingdom,0,0,
+2007-10-01,United Kingdom,0,0,
+2007-11-01,United Kingdom,0,0,
+2007-12-01,United Kingdom,2,0,
+2008-01-01,United Kingdom,1,0,
+2008-02-01,United Kingdom,0,0,
+2008-03-01,United Kingdom,2,14,
+2008-04-01,United Kingdom,0,0,
+2008-05-01,United Kingdom,2,0,
+2008-06-01,United Kingdom,0,0,
+2008-07-01,United Kingdom,0,0,
+2008-08-01,United Kingdom,1,0,
+2008-09-01,United Kingdom,0,0,
+2008-10-01,United Kingdom,0,0,
+2008-11-01,United Kingdom,0,0,
+2008-12-01,United Kingdom,2,0,
+2009-01-01,United Kingdom,1,0,
+2009-02-01,United Kingdom,0,0,
+2009-03-01,United Kingdom,0,1,
+2009-04-01,United Kingdom,2,13,
+2009-05-01,United Kingdom,2,0,
+2009-06-01,United Kingdom,0,0,
+2009-07-01,United Kingdom,0,0,
+2009-08-01,United Kingdom,1,0,
+2009-09-01,United Kingdom,0,0,
+2009-10-01,United Kingdom,0,0,
+2009-11-01,United Kingdom,0,0,
+2009-12-01,United Kingdom,2,0,
+2010-01-01,United Kingdom,1,0,
+2010-02-01,United Kingdom,0,0,
+2010-03-01,United Kingdom,0,9,
+2010-04-01,United Kingdom,2,5,
+2010-05-01,United Kingdom,2,0,
+2010-06-01,United Kingdom,0,0,
+2010-07-01,United Kingdom,0,0,
+2010-08-01,United Kingdom,1,0,
+2010-09-01,United Kingdom,0,0,
+2010-10-01,United Kingdom,0,0,
+2010-11-01,United Kingdom,0,0,
+2010-12-01,United Kingdom,2,0,
+2011-01-01,United Kingdom,1,0,
+2011-02-01,United Kingdom,0,0,
+2011-03-01,United Kingdom,0,0,
+2011-04-01,United Kingdom,3,14,
+2011-05-01,United Kingdom,2,0,
+2011-06-01,United Kingdom,0,0,
+2011-07-01,United Kingdom,0,0,
+2011-08-01,United Kingdom,1,0,
+2011-09-01,United Kingdom,0,0,
+2011-10-01,United Kingdom,0,0,
+2011-11-01,United Kingdom,0,0,
+2011-12-01,United Kingdom,2,0,
+2012-01-01,United Kingdom,1,0,
+2012-02-01,United Kingdom,0,0,
+2012-03-01,United Kingdom,0,5,
+2012-04-01,United Kingdom,2,9,
+2012-05-01,United Kingdom,1,0,
+2012-06-01,United Kingdom,2,0,
+2012-07-01,United Kingdom,0,0,
+2012-08-01,United Kingdom,1,0,
+2012-09-01,United Kingdom,0,0,
+2012-10-01,United Kingdom,0,0,
+2012-11-01,United Kingdom,0,0,
+2012-12-01,United Kingdom,2,0,
+2013-01-01,United Kingdom,1,0,
+2013-02-01,United Kingdom,0,0,
+2013-03-01,United Kingdom,1,13,
+2013-04-01,United Kingdom,1,1,
+2013-05-01,United Kingdom,2,0,
+2013-06-01,United Kingdom,0,0,
+2013-07-01,United Kingdom,0,0,
+2013-08-01,United Kingdom,1,0,
+2013-09-01,United Kingdom,0,0,
+2013-10-01,United Kingdom,0,0,
+2013-11-01,United Kingdom,0,0,
+2013-12-01,United Kingdom,2,0,
+2014-01-01,United Kingdom,1,0,
+2014-02-01,United Kingdom,0,0,
+2014-03-01,United Kingdom,0,0,
+2014-04-01,United Kingdom,2,14,
+2014-05-01,United Kingdom,2,0,
+2014-06-01,United Kingdom,0,0,
+2014-07-01,United Kingdom,0,0,
+2014-08-01,United Kingdom,1,0,
+2014-09-01,United Kingdom,0,0,
+2014-10-01,United Kingdom,0,0,
+2014-11-01,United Kingdom,0,0,
+2014-12-01,United Kingdom,2,0,
+2015-01-01,United Kingdom,1,0,
+2015-02-01,United Kingdom,0,0,
+2015-03-01,United Kingdom,0,8,
+2015-04-01,United Kingdom,2,6,
+2015-05-01,United Kingdom,2,0,
+2015-06-01,United Kingdom,0,0,
+2015-07-01,United Kingdom,0,0,
+2015-08-01,United Kingdom,1,0,
+2015-09-01,United Kingdom,0,0,
+2015-10-01,United Kingdom,0,0,
+2015-11-01,United Kingdom,0,0,
+2015-12-01,United Kingdom,2,0,
+2016-01-01,United Kingdom,1,0,
+2016-02-01,United Kingdom,0,0,
+2016-03-01,United Kingdom,2,14,
+2016-04-01,United Kingdom,0,0,
+2016-05-01,United Kingdom,2,0,
+2016-06-01,United Kingdom,0,0,
+2016-07-01,United Kingdom,0,0,
+2016-08-01,United Kingdom,1,0,
+2016-09-01,United Kingdom,0,0,
+2016-10-01,United Kingdom,0,0,
+2016-11-01,United Kingdom,0,0,
+2016-12-01,United Kingdom,2,0,
+2017-01-01,United Kingdom,1,0,
+2017-02-01,United Kingdom,0,0,
+2017-03-01,United Kingdom,0,0,
+2017-04-01,United Kingdom,2,14,
+2017-05-01,United Kingdom,2,0,
+2017-06-01,United Kingdom,0,0,
+2017-07-01,United Kingdom,0,0,
+2017-08-01,United Kingdom,1,0,
+2017-09-01,United Kingdom,0,0,
+2017-10-01,United Kingdom,0,0,
+2017-11-01,United Kingdom,0,0,
+2017-12-01,United Kingdom,2,0,
+2018-01-01,United Kingdom,1,0,
+2018-02-01,United Kingdom,0,0,
+2018-03-01,United Kingdom,1,12,
+2018-04-01,United Kingdom,1,2,
+2018-05-01,United Kingdom,2,0,
+2018-06-01,United Kingdom,0,0,
+2018-07-01,United Kingdom,0,0,
+2018-08-01,United Kingdom,1,0,
+2018-09-01,United Kingdom,0,0,
+2018-10-01,United Kingdom,0,0,
+2018-11-01,United Kingdom,0,0,
+2018-12-01,United Kingdom,2,0,
+2019-01-01,United Kingdom,1,0,
+2019-02-01,United Kingdom,0,0,
+2019-03-01,United Kingdom,0,0,
+2019-04-01,United Kingdom,2,14,
+2019-05-01,United Kingdom,2,0,
+2019-06-01,United Kingdom,0,0,
+2019-07-01,United Kingdom,0,0,
+2019-08-01,United Kingdom,1,0,
+2019-09-01,United Kingdom,0,0,
+2019-10-01,United Kingdom,0,0,
+2019-11-01,United Kingdom,0,0,
+2019-12-01,United Kingdom,2,0,
+2020-01-01,United Kingdom,1,0,
+2020-02-01,United Kingdom,0,0,
+2020-03-01,United Kingdom,0,1,
+2020-04-01,United Kingdom,2,13,
+2020-05-01,United Kingdom,2,0,
+2020-06-01,United Kingdom,0,0,
+2020-07-01,United Kingdom,0,0,
+2020-08-01,United Kingdom,1,0,
+2020-09-01,United Kingdom,0,0,
+2020-10-01,United Kingdom,0,0,
+2020-11-01,United Kingdom,0,0,
+2020-12-01,United Kingdom,2,0,
+2021-01-01,United Kingdom,1,0,
+2021-02-01,United Kingdom,0,0,
+2021-03-01,United Kingdom,0,9,
+2021-04-01,United Kingdom,2,5,
+2021-05-01,United Kingdom,2,0,
+2021-06-01,United Kingdom,0,0,
+2021-07-01,United Kingdom,0,0,
+2021-08-01,United Kingdom,1,0,
+2021-09-01,United Kingdom,0,0,
+2021-10-01,United Kingdom,0,0,
+2021-11-01,United Kingdom,0,0,
+2021-12-01,United Kingdom,2,0,
+2022-01-01,United Kingdom,1,0,
+2022-02-01,United Kingdom,0,0,
+2022-03-01,United Kingdom,0,0,
+2022-04-01,United Kingdom,2,14,
+2022-05-01,United Kingdom,1,0,
+2022-06-01,United Kingdom,2,0,
+2022-07-01,United Kingdom,0,0,
+2022-08-01,United Kingdom,1,0,
+2022-09-01,United Kingdom,1,0,
+2022-10-01,United Kingdom,0,0,
+2022-11-01,United Kingdom,0,0,
+2022-12-01,United Kingdom,2,0,
+2023-01-01,United Kingdom,1,0,
+2023-02-01,United Kingdom,0,0,
+2023-03-01,United Kingdom,0,4,
+2023-04-01,United Kingdom,2,10,
+2023-05-01,United Kingdom,3,0,
+2023-06-01,United Kingdom,0,0,
+2023-07-01,United Kingdom,0,0,
+2023-08-01,United Kingdom,1,0,
+2023-09-01,United Kingdom,0,0,
+2023-10-01,United Kingdom,0,0,
+2023-11-01,United Kingdom,0,0,
+2023-12-01,United Kingdom,2,0,
+2024-01-01,United Kingdom,1,0,
+2024-02-01,United Kingdom,0,0,
+2024-03-01,United Kingdom,1,13,
+2024-04-01,United Kingdom,1,1,
+2024-05-01,United Kingdom,2,0,
+2024-06-01,United Kingdom,0,0,
+2024-07-01,United Kingdom,0,0,
+2024-08-01,United Kingdom,1,0,
+2024-09-01,United Kingdom,0,0,
+2024-10-01,United Kingdom,0,0,
+2024-11-01,United Kingdom,0,0,
+2024-12-01,United Kingdom,2,0,
+2025-01-01,United Kingdom,1,0,
+2025-02-01,United Kingdom,0,0,
+2025-03-01,United Kingdom,0,0,
+2025-04-01,United Kingdom,2,14,
+2025-05-01,United Kingdom,2,0,
+2025-06-01,United Kingdom,0,0,
+2025-07-01,United Kingdom,0,0,
+2025-08-01,United Kingdom,1,0,
+2025-09-01,United Kingdom,0,0,
+2025-10-01,United Kingdom,0,0,
+2025-11-01,United Kingdom,0,0,
+2025-12-01,United Kingdom,2,0,
+2026-01-01,United Kingdom,1,0,
+2026-02-01,United Kingdom,0,0,
+2026-03-01,United Kingdom,0,8,
+2026-04-01,United Kingdom,2,6,
+2026-05-01,United Kingdom,2,0,
+2026-06-01,United Kingdom,0,0,
+2026-07-01,United Kingdom,0,0,
+2026-08-01,United Kingdom,1,0,
+2026-09-01,United Kingdom,0,0,
+2026-10-01,United Kingdom,0,0,
+2026-11-01,United Kingdom,0,0,
+2026-12-01,United Kingdom,2,0,
+2027-01-01,United Kingdom,1,0,
+2027-02-01,United Kingdom,0,0,
+2027-03-01,United Kingdom,2,14,
+2027-04-01,United Kingdom,0,0,
+2027-05-01,United Kingdom,2,0,
+2027-06-01,United Kingdom,0,0,
+2027-07-01,United Kingdom,0,0,
+2027-08-01,United Kingdom,1,0,
+2027-09-01,United Kingdom,0,0,
+2027-10-01,United Kingdom,0,0,
+2027-11-01,United Kingdom,0,0,
+2027-12-01,United Kingdom,2,0,
+2003-01-01,Australia,2,0,
+2003-02-01,Australia,0,0,
+2003-03-01,Australia,0,0,
+2003-04-01,Australia,3,14,
+2003-05-01,Australia,0,0,
+2003-06-01,Australia,1,0,
+2003-07-01,Australia,0,0,
+2003-08-01,Australia,1,0,
+2003-09-01,Australia,0,0,
+2003-10-01,Australia,1,0,
+2003-11-01,Australia,0,0,
+2003-12-01,Australia,2,0,
+2004-01-01,Australia,2,0,
+2004-02-01,Australia,0,0,
+2004-03-01,Australia,0,2,
+2004-04-01,Australia,3,12,
+2004-05-01,Australia,0,0,
+2004-06-01,Australia,1,0,
+2004-07-01,Australia,0,0,
+2004-08-01,Australia,1,0,
+2004-09-01,Australia,0,0,
+2004-10-01,Australia,1,0,
+2004-11-01,Australia,0,0,
+2004-12-01,Australia,1,0,
+2005-01-01,Australia,1,0,
+2005-02-01,Australia,0,0,
+2005-03-01,Australia,2,14,
+2005-04-01,Australia,1,0,
+2005-05-01,Australia,0,0,
+2005-06-01,Australia,1,0,
+2005-07-01,Australia,0,0,
+2005-08-01,Australia,1,0,
+2005-09-01,Australia,0,0,
+2005-10-01,Australia,1,0,
+2005-11-01,Australia,0,0,
+2005-12-01,Australia,2,0,
+2006-01-01,Australia,2,0,
+2006-02-01,Australia,0,0,
+2006-03-01,Australia,0,0,
+2006-04-01,Australia,3,14,
+2006-05-01,Australia,0,0,
+2006-06-01,Australia,1,0,
+2006-07-01,Australia,0,0,
+2006-08-01,Australia,1,0,
+2006-09-01,Australia,0,0,
+2006-10-01,Australia,1,0,
+2006-11-01,Australia,0,0,
+2006-12-01,Australia,2,0,
+2007-01-01,Australia,2,0,
+2007-02-01,Australia,0,0,
+2007-03-01,Australia,0,5,
+2007-04-01,Australia,3,9,
+2007-05-01,Australia,0,0,
+2007-06-01,Australia,1,0,
+2007-07-01,Australia,0,0,
+2007-08-01,Australia,1,0,
+2007-09-01,Australia,0,0,
+2007-10-01,Australia,1,0,
+2007-11-01,Australia,0,0,
+2007-12-01,Australia,2,0,
+2008-01-01,Australia,1,0,
+2008-02-01,Australia,0,0,
+2008-03-01,Australia,2,14,
+2008-04-01,Australia,1,0,
+2008-05-01,Australia,0,0,
+2008-06-01,Australia,1,0,
+2008-07-01,Australia,0,0,
+2008-08-01,Australia,1,0,
+2008-09-01,Australia,0,0,
+2008-10-01,Australia,1,0,
+2008-11-01,Australia,0,0,
+2008-12-01,Australia,2,0,
+2009-01-01,Australia,2,0,
+2009-02-01,Australia,0,0,
+2009-03-01,Australia,0,1,
+2009-04-01,Australia,2,13,
+2009-05-01,Australia,0,0,
+2009-06-01,Australia,1,0,
+2009-07-01,Australia,0,0,
+2009-08-01,Australia,1,0,
+2009-09-01,Australia,0,0,
+2009-10-01,Australia,1,0,
+2009-11-01,Australia,0,0,
+2009-12-01,Australia,1,0,
+2010-01-01,Australia,2,0,
+2010-02-01,Australia,0,0,
+2010-03-01,Australia,0,9,
+2010-04-01,Australia,3,5,
+2010-05-01,Australia,0,0,
+2010-06-01,Australia,1,0,
+2010-07-01,Australia,0,0,
+2010-08-01,Australia,1,0,
+2010-09-01,Australia,0,0,
+2010-10-01,Australia,1,0,
+2010-11-01,Australia,0,0,
+2010-12-01,Australia,1,0,
+2011-01-01,Australia,2,0,
+2011-02-01,Australia,0,0,
+2011-03-01,Australia,0,0,
+2011-04-01,Australia,2,14,
+2011-05-01,Australia,0,0,
+2011-06-01,Australia,1,0,
+2011-07-01,Australia,0,0,
+2011-08-01,Australia,0,0,
+2011-09-01,Australia,0,0,
+2011-10-01,Australia,1,0,
+2011-11-01,Australia,0,0,
+2011-12-01,Australia,2,0,
+2012-01-01,Australia,2,0,
+2012-02-01,Australia,0,0,
+2012-03-01,Australia,0,5,
+2012-04-01,Australia,3,9,
+2012-05-01,Australia,0,0,
+2012-06-01,Australia,1,0,
+2012-07-01,Australia,0,0,
+2012-08-01,Australia,0,0,
+2012-09-01,Australia,0,0,
+2012-10-01,Australia,1,0,
+2012-11-01,Australia,0,0,
+2012-12-01,Australia,2,0,
+2013-01-01,Australia,2,0,
+2013-02-01,Australia,0,0,
+2013-03-01,Australia,1,13,
+2013-04-01,Australia,2,1,
+2013-05-01,Australia,0,0,
+2013-06-01,Australia,1,0,
+2013-07-01,Australia,0,0,
+2013-08-01,Australia,0,0,
+2013-09-01,Australia,0,0,
+2013-10-01,Australia,1,0,
+2013-11-01,Australia,0,0,
+2013-12-01,Australia,2,0,
+2014-01-01,Australia,2,0,
+2014-02-01,Australia,0,0,
+2014-03-01,Australia,0,0,
+2014-04-01,Australia,3,14,
+2014-05-01,Australia,0,0,
+2014-06-01,Australia,1,0,
+2014-07-01,Australia,0,0,
+2014-08-01,Australia,0,0,
+2014-09-01,Australia,0,0,
+2014-10-01,Australia,1,0,
+2014-11-01,Australia,0,0,
+2014-12-01,Australia,2,0,
+2015-01-01,Australia,2,0,
+2015-02-01,Australia,0,0,
+2015-03-01,Australia,0,8,
+2015-04-01,Australia,2,6,
+2015-05-01,Australia,0,0,
+2015-06-01,Australia,1,0,
+2015-07-01,Australia,0,0,
+2015-08-01,Australia,0,0,
+2015-09-01,Australia,0,0,
+2015-10-01,Australia,1,0,
+2015-11-01,Australia,0,0,
+2015-12-01,Australia,2,0,
+2016-01-01,Australia,2,0,
+2016-02-01,Australia,0,0,0.0
+2016-03-01,Australia,2,14,0.0
+2016-04-01,Australia,1,0,10.0
+2016-05-01,Australia,0,0,0.0
+2016-06-01,Australia,1,0,0.0
+2016-07-01,Australia,0,0,10.0
+2016-08-01,Australia,0,0,0.0
+2016-09-01,Australia,0,0,5.0
+2016-10-01,Australia,1,0,5.0
+2016-11-01,Australia,0,0,0.0
+2016-12-01,Australia,2,0,8.0
+2017-01-01,Australia,2,0,19.0
+2017-02-01,Australia,0,0,0.0
+2017-03-01,Australia,0,0,0.0
+2017-04-01,Australia,3,14,10.0
+2017-05-01,Australia,0,0,0.0
+2017-06-01,Australia,1,0,0.0
+2017-07-01,Australia,0,0,10.0
+2017-08-01,Australia,0,0,0.0
+2017-09-01,Australia,0,0,5.0
+2017-10-01,Australia,1,0,5.0
+2017-11-01,Australia,0,0,0.0
+2017-12-01,Australia,2,0,8.0
+2018-01-01,Australia,2,0,20.0
+2018-02-01,Australia,0,0,0.0
+2018-03-01,Australia,1,12,0.0
+2018-04-01,Australia,2,2,10.0
+2018-05-01,Australia,0,0,0.0
+2018-06-01,Australia,1,0,0.0
+2018-07-01,Australia,0,0,10.0
+2018-08-01,Australia,0,0,0.0
+2018-09-01,Australia,0,0,0.0
+2018-10-01,Australia,1,0,10.0
+2018-11-01,Australia,0,0,0.0
+2018-12-01,Australia,2,0,6.0
+2019-01-01,Australia,2,0,20.0
+2019-02-01,Australia,0,0,0.0
+2019-03-01,Australia,0,0,0.0
+2019-04-01,Australia,3,14,10.0
+2019-05-01,Australia,0,0,0.0
+2019-06-01,Australia,1,0,0.0
+2019-07-01,Australia,0,0,10.0
+2019-08-01,Australia,0,0,0.0
+2019-09-01,Australia,0,0,1.0
+2019-10-01,Australia,1,0,9.0
+2019-11-01,Australia,0,0,0.0
+2019-12-01,Australia,2,0,7.0
+2020-01-01,Australia,2,0,19.0
+2020-02-01,Australia,0,0,0.0
+2020-03-01,Australia,0,1,0.0
+2020-04-01,Australia,2,13,10.0
+2020-05-01,Australia,0,0,0.0
+2020-06-01,Australia,1,0,0.0
+2020-07-01,Australia,0,0,10.0
+2020-08-01,Australia,0,0,0.0
+2020-09-01,Australia,0,0,3.0
+2020-10-01,Australia,1,0,7.0
+2020-11-01,Australia,0,0,0.0
+2020-12-01,Australia,2,0,9.0
+2021-01-01,Australia,2,0,18.0
+2021-02-01,Australia,0,0,0.0
+2021-03-01,Australia,0,9,0.0
+2021-04-01,Australia,2,5,10.0
+2021-05-01,Australia,0,0,0.0
+2021-06-01,Australia,1,0,3.0
+2021-07-01,Australia,0,0,7.0
+2021-08-01,Australia,0,0,0.0
+2021-09-01,Australia,0,0,9.0
+2021-10-01,Australia,1,0,1.0
+2021-11-01,Australia,0,0,0.0
+2021-12-01,Australia,2,0,10.0
+2022-01-01,Australia,2,0,19.0
+2022-02-01,Australia,0,0,0.0
+2022-03-01,Australia,0,0,0.0
+2022-04-01,Australia,3,14,10.0
+2022-05-01,Australia,0,0,0.0
+2022-06-01,Australia,1,0,0.0
+2022-07-01,Australia,0,0,10.0
+2022-08-01,Australia,0,0,0.0
+2022-09-01,Australia,1,0,5.0
+2022-10-01,Australia,1,0,5.0
+2022-11-01,Australia,0,0,0.0
+2022-12-01,Australia,2,0,8.0
+2023-01-01,Australia,2,0,19.0
+2023-02-01,Australia,0,0,0.0
+2023-03-01,Australia,0,4,0.0
+2023-04-01,Australia,3,10,9.0
+2023-05-01,Australia,0,0,0.0
+2023-06-01,Australia,1,0,0.0
+2023-07-01,Australia,0,0,10.0
+2023-08-01,Australia,0,0,0.0
+2023-09-01,Australia,0,0,5.0
+2023-10-01,Australia,1,0,5.0
+2023-11-01,Australia,0,0,0.0
+2023-12-01,Australia,2,0,8.0
+2024-01-01,Australia,2,0,21.0
+2024-02-01,Australia,0,0,0.0
+2024-03-01,Australia,1,13,0.0
+2024-04-01,Australia,2,1,10.0
+2024-05-01,Australia,0,0,0.0
+2024-06-01,Australia,1,0,0.0
+2024-07-01,Australia,0,0,10.0
+2024-08-01,Australia,0,0,0.0
+2024-09-01,Australia,0,0,1.0
+2024-10-01,Australia,1,0,9.0
+2024-11-01,Australia,0,0,0.0
+2024-12-01,Australia,2,0,7.0
+2025-01-01,Australia,2,0,22.0
+2025-02-01,Australia,0,0,0.0
+2025-03-01,Australia,0,0,0.0
+2025-04-01,Australia,3,14,9.0
+2025-05-01,Australia,0,0,0.0
+2025-06-01,Australia,1,0,0.0
+2025-07-01,Australia,0,0,10.0
+2025-08-01,Australia,0,0,0.0
+2025-09-01,Australia,0,0,2.0
+2025-10-01,Australia,1,0,8.0
+2025-11-01,Australia,0,0,0.0
+2025-12-01,Australia,2,0,8.0
+2026-01-01,Australia,2,0,18.0
+2026-02-01,Australia,0,0,0.0
+2026-03-01,Australia,0,8,0.0
+2026-04-01,Australia,3,6,9.0
+2026-05-01,Australia,0,0,0.0
+2026-06-01,Australia,1,0,0.0
+2026-07-01,Australia,0,0,10.0
+2026-08-01,Australia,0,0,0.0
+2026-09-01,Australia,0,0,3.0
+2026-10-01,Australia,1,0,7.0
+2026-11-01,Australia,0,0,0.0
+2026-12-01,Australia,2,0,10.0
+2027-01-01,Australia,2,0,19.0
+2027-02-01,Australia,0,0,0.0
+2027-03-01,Australia,2,14,0.0
+2027-04-01,Australia,1,0,10.0
+2027-05-01,Australia,0,0,0.0
+2027-06-01,Australia,1,0,0.0
+2027-07-01,Australia,0,0,10.0
+2027-08-01,Australia,0,0,0.0
+2027-09-01,Australia,0,0,4.0
+2027-10-01,Australia,1,0,6.0
+2027-11-01,Australia,0,0,0.0
+2027-12-01,Australia,2,0,9.0
+2003-01-01,Canada,1,0,3.0
+2003-02-01,Canada,0,0,0.0
+2003-03-01,Canada,0,0,5.0
+2003-04-01,Canada,1,14,0.0
+2003-05-01,Canada,1,0,0.0
+2003-06-01,Canada,0,0,0.0
+2003-07-01,Canada,1,0,23.0
+2003-08-01,Canada,0,0,21.0
+2003-09-01,Canada,1,0,0.0
+2003-10-01,Canada,1,0,0.0
+2003-11-01,Canada,0,0,0.0
+2003-12-01,Canada,2,0,8.0
+2004-01-01,Canada,1,0,2.0
+2004-02-01,Canada,0,0,0.0
+2004-03-01,Canada,0,2,5.0
+2004-04-01,Canada,1,12,0.0
+2004-05-01,Canada,1,0,0.0
+2004-06-01,Canada,0,0,0.0
+2004-07-01,Canada,1,0,22.0
+2004-08-01,Canada,0,0,22.0
+2004-09-01,Canada,1,0,0.0
+2004-10-01,Canada,1,0,0.0
+2004-11-01,Canada,0,0,0.0
+2004-12-01,Canada,2,0,10.0
+2005-01-01,Canada,1,0,0.0
+2005-02-01,Canada,0,0,0.0
+2005-03-01,Canada,1,14,5.0
+2005-04-01,Canada,0,0,0.0
+2005-05-01,Canada,1,0,0.0
+2005-06-01,Canada,0,0,0.0
+2005-07-01,Canada,1,0,21.0
+2005-08-01,Canada,0,0,23.0
+2005-09-01,Canada,1,0,0.0
+2005-10-01,Canada,1,0,0.0
+2005-11-01,Canada,0,0,0.0
+2005-12-01,Canada,1,0,10.0
+2006-01-01,Canada,1,0,0.0
+2006-02-01,Canada,0,0,0.0
+2006-03-01,Canada,0,0,5.0
+2006-04-01,Canada,1,14,0.0
+2006-05-01,Canada,1,0,0.0
+2006-06-01,Canada,0,0,0.0
+2006-07-01,Canada,0,0,21.0
+2006-08-01,Canada,0,0,23.0
+2006-09-01,Canada,1,0,0.0
+2006-10-01,Canada,1,0,0.0
+2006-11-01,Canada,0,0,0.0
+2006-12-01,Canada,2,0,5.0
+2007-01-01,Canada,1,0,5.0
+2007-02-01,Canada,0,0,0.0
+2007-03-01,Canada,0,5,5.0
+2007-04-01,Canada,1,9,0.0
+2007-05-01,Canada,1,0,0.0
+2007-06-01,Canada,0,0,0.0
+2007-07-01,Canada,0,0,22.0
+2007-08-01,Canada,0,0,23.0
+2007-09-01,Canada,1,0,0.0
+2007-10-01,Canada,1,0,0.0
+2007-11-01,Canada,0,0,0.0
+2007-12-01,Canada,2,0,6.0
+2008-01-01,Canada,1,0,4.0
+2008-02-01,Canada,1,0,0.0
+2008-03-01,Canada,1,14,5.0
+2008-04-01,Canada,0,0,0.0
+2008-05-01,Canada,1,0,0.0
+2008-06-01,Canada,0,0,0.0
+2008-07-01,Canada,1,0,23.0
+2008-08-01,Canada,0,0,21.0
+2008-09-01,Canada,1,0,0.0
+2008-10-01,Canada,1,0,0.0
+2008-11-01,Canada,0,0,0.0
+2008-12-01,Canada,2,0,8.0
+2009-01-01,Canada,1,0,2.0
+2009-02-01,Canada,1,0,0.0
+2009-03-01,Canada,0,1,5.0
+2009-04-01,Canada,1,13,0.0
+2009-05-01,Canada,1,0,0.0
+2009-06-01,Canada,0,0,0.0
+2009-07-01,Canada,1,0,23.0
+2009-08-01,Canada,0,0,21.0
+2009-09-01,Canada,1,0,0.0
+2009-10-01,Canada,1,0,0.0
+2009-11-01,Canada,0,0,0.0
+2009-12-01,Canada,2,0,9.0
+2010-01-01,Canada,1,0,1.0
+2010-02-01,Canada,1,0,0.0
+2010-03-01,Canada,0,9,5.0
+2010-04-01,Canada,1,5,0.0
+2010-05-01,Canada,1,0,0.0
+2010-06-01,Canada,0,0,0.0
+2010-07-01,Canada,1,0,22.0
+2010-08-01,Canada,0,0,22.0
+2010-09-01,Canada,1,0,0.0
+2010-10-01,Canada,1,0,0.0
+2010-11-01,Canada,0,0,0.0
+2010-12-01,Canada,2,0,10.0
+2011-01-01,Canada,1,0,0.0
+2011-02-01,Canada,1,0,0.0
+2011-03-01,Canada,0,0,5.0
+2011-04-01,Canada,1,14,0.0
+2011-05-01,Canada,1,0,0.0
+2011-06-01,Canada,0,0,0.0
+2011-07-01,Canada,1,0,21.0
+2011-08-01,Canada,0,0,23.0
+2011-09-01,Canada,1,0,0.0
+2011-10-01,Canada,1,0,0.0
+2011-11-01,Canada,0,0,0.0
+2011-12-01,Canada,1,0,10.0
+2012-01-01,Canada,1,0,0.0
+2012-02-01,Canada,1,0,0.0
+2012-03-01,Canada,0,5,5.0
+2012-04-01,Canada,1,9,0.0
+2012-05-01,Canada,1,0,0.0
+2012-06-01,Canada,0,0,0.0
+2012-07-01,Canada,0,0,22.0
+2012-08-01,Canada,0,0,23.0
+2012-09-01,Canada,1,0,0.0
+2012-10-01,Canada,1,0,0.0
+2012-11-01,Canada,0,0,0.0
+2012-12-01,Canada,2,0,6.0
+2013-01-01,Canada,1,0,4.0
+2013-02-01,Canada,1,0,0.0
+2013-03-01,Canada,1,13,5.0
+2013-04-01,Canada,0,1,0.0
+2013-05-01,Canada,1,0,0.0
+2013-06-01,Canada,0,0,0.0
+2013-07-01,Canada,1,0,23.0
+2013-08-01,Canada,0,0,22.0
+2013-09-01,Canada,1,0,0.0
+2013-10-01,Canada,1,0,0.0
+2013-11-01,Canada,0,0,0.0
+2013-12-01,Canada,2,0,7.0
+2014-01-01,Canada,1,0,3.0
+2014-02-01,Canada,1,0,0.0
+2014-03-01,Canada,0,0,5.0
+2014-04-01,Canada,1,14,0.0
+2014-05-01,Canada,1,0,0.0
+2014-06-01,Canada,0,0,0.0
+2014-07-01,Canada,1,0,23.0
+2014-08-01,Canada,0,0,21.0
+2014-09-01,Canada,1,0,0.0
+2014-10-01,Canada,1,0,0.0
+2014-11-01,Canada,0,0,0.0
+2014-12-01,Canada,2,0,8.0
+2015-01-01,Canada,1,0,2.0
+2015-02-01,Canada,1,0,0.0
+2015-03-01,Canada,0,8,5.0
+2015-04-01,Canada,1,6,0.0
+2015-05-01,Canada,1,0,0.0
+2015-06-01,Canada,0,0,0.0
+2015-07-01,Canada,1,0,23.0
+2015-08-01,Canada,0,0,21.0
+2015-09-01,Canada,1,0,0.0
+2015-10-01,Canada,1,0,0.0
+2015-11-01,Canada,0,0,0.0
+2015-12-01,Canada,2,0,9.0
+2016-01-01,Canada,1,0,1.0
+2016-02-01,Canada,1,0,0.0
+2016-03-01,Canada,1,14,5.0
+2016-04-01,Canada,0,0,0.0
+2016-05-01,Canada,1,0,0.0
+2016-06-01,Canada,0,0,0.0
+2016-07-01,Canada,1,0,21.0
+2016-08-01,Canada,0,0,23.0
+2016-09-01,Canada,1,0,0.0
+2016-10-01,Canada,1,0,0.0
+2016-11-01,Canada,0,0,0.0
+2016-12-01,Canada,1,0,10.0
+2017-01-01,Canada,1,0,0.0
+2017-02-01,Canada,1,0,0.0
+2017-03-01,Canada,0,0,5.0
+2017-04-01,Canada,1,14,0.0
+2017-05-01,Canada,1,0,0.0
+2017-06-01,Canada,0,0,0.0
+2017-07-01,Canada,0,0,21.0
+2017-08-01,Canada,0,0,23.0
+2017-09-01,Canada,1,0,0.0
+2017-10-01,Canada,1,0,0.0
+2017-11-01,Canada,0,0,0.0
+2017-12-01,Canada,2,0,5.0
+2018-01-01,Canada,1,0,5.0
+2018-02-01,Canada,1,0,0.0
+2018-03-01,Canada,1,12,5.0
+2018-04-01,Canada,0,2,0.0
+2018-05-01,Canada,1,0,0.0
+2018-06-01,Canada,0,0,0.0
+2018-07-01,Canada,0,0,22.0
+2018-08-01,Canada,0,0,23.0
+2018-09-01,Canada,1,0,0.0
+2018-10-01,Canada,1,0,0.0
+2018-11-01,Canada,0,0,0.0
+2018-12-01,Canada,2,0,6.0
+2019-01-01,Canada,1,0,4.0
+2019-02-01,Canada,1,0,0.0
+2019-03-01,Canada,0,0,5.0
+2019-04-01,Canada,1,14,0.0
+2019-05-01,Canada,1,0,0.0
+2019-06-01,Canada,0,0,0.0
+2019-07-01,Canada,1,0,23.0
+2019-08-01,Canada,0,0,22.0
+2019-09-01,Canada,1,0,0.0
+2019-10-01,Canada,1,0,0.0
+2019-11-01,Canada,0,0,0.0
+2019-12-01,Canada,2,0,7.0
+2020-01-01,Canada,1,0,3.0
+2020-02-01,Canada,1,0,0.0
+2020-03-01,Canada,0,1,5.0
+2020-04-01,Canada,1,13,0.0
+2020-05-01,Canada,1,0,0.0
+2020-06-01,Canada,0,0,0.0
+2020-07-01,Canada,1,0,23.0
+2020-08-01,Canada,0,0,21.0
+2020-09-01,Canada,1,0,0.0
+2020-10-01,Canada,1,0,0.0
+2020-11-01,Canada,0,0,0.0
+2020-12-01,Canada,2,0,9.0
+2021-01-01,Canada,1,0,1.0
+2021-02-01,Canada,1,0,0.0
+2021-03-01,Canada,0,9,0.0
+2021-04-01,Canada,1,5,5.0
+2021-05-01,Canada,1,0,0.0
+2021-06-01,Canada,0,0,0.0
+2021-07-01,Canada,1,0,22.0
+2021-08-01,Canada,0,0,22.0
+2021-09-01,Canada,1,0,0.0
+2021-10-01,Canada,1,0,0.0
+2021-11-01,Canada,0,0,0.0
+2021-12-01,Canada,2,0,10.0
+2022-01-01,Canada,1,0,0.0
+2022-02-01,Canada,1,0,0.0
+2022-03-01,Canada,0,0,5.0
+2022-04-01,Canada,1,14,0.0
+2022-05-01,Canada,1,0,0.0
+2022-06-01,Canada,0,0,0.0
+2022-07-01,Canada,1,0,21.0
+2022-08-01,Canada,0,0,23.0
+2022-09-01,Canada,1,0,0.0
+2022-10-01,Canada,1,0,0.0
+2022-11-01,Canada,0,0,0.0
+2022-12-01,Canada,1,0,10.0
+2023-01-01,Canada,1,0,0.0
+2023-02-01,Canada,1,0,0.0
+2023-03-01,Canada,0,4,5.0
+2023-04-01,Canada,1,10,0.0
+2023-05-01,Canada,1,0,0.0
+2023-06-01,Canada,0,0,0.0
+2023-07-01,Canada,0,0,21.0
+2023-08-01,Canada,0,0,23.0
+2023-09-01,Canada,1,0,0.0
+2023-10-01,Canada,1,0,0.0
+2023-11-01,Canada,0,0,0.0
+2023-12-01,Canada,2,0,5.0
+2024-01-01,Canada,1,0,5.0
+2024-02-01,Canada,1,0,0.0
+2024-03-01,Canada,1,13,5.0
+2024-04-01,Canada,0,1,0.0
+2024-05-01,Canada,1,0,0.0
+2024-06-01,Canada,0,0,0.0
+2024-07-01,Canada,1,0,23.0
+2024-08-01,Canada,0,0,22.0
+2024-09-01,Canada,1,0,0.0
+2024-10-01,Canada,1,0,0.0
+2024-11-01,Canada,0,0,0.0
+2024-12-01,Canada,2,0,7.0
+2025-01-01,Canada,1,0,3.0
+2025-02-01,Canada,1,0,0.0
+2025-03-01,Canada,0,0,5.0
+2025-04-01,Canada,1,14,0.0
+2025-05-01,Canada,1,0,0.0
+2025-06-01,Canada,0,0,0.0
+2025-07-01,Canada,1,0,23.0
+2025-08-01,Canada,0,0,21.0
+2025-09-01,Canada,1,0,0.0
+2025-10-01,Canada,1,0,0.0
+2025-11-01,Canada,0,0,0.0
+2025-12-01,Canada,2,0,8.0
+2026-01-01,Canada,1,0,2.0
+2026-02-01,Canada,1,0,0.0
+2026-03-01,Canada,0,8,5.0
+2026-04-01,Canada,1,6,0.0
+2026-05-01,Canada,1,0,0.0
+2026-06-01,Canada,0,0,0.0
+2026-07-01,Canada,1,0,23.0
+2026-08-01,Canada,0,0,21.0
+2026-09-01,Canada,1,0,0.0
+2026-10-01,Canada,1,0,0.0
+2026-11-01,Canada,0,0,0.0
+2026-12-01,Canada,2,0,9.0
+2027-01-01,Canada,1,0,1.0
+2027-02-01,Canada,1,0,0.0
+2027-03-01,Canada,1,14,5.0
+2027-04-01,Canada,0,0,0.0
+2027-05-01,Canada,1,0,0.0
+2027-06-01,Canada,0,0,0.0
+2027-07-01,Canada,1,0,22.0
+2027-08-01,Canada,0,0,22.0
+2027-09-01,Canada,1,0,0.0
+2027-10-01,Canada,1,0,0.0
+2027-11-01,Canada,0,0,0.0
+2027-12-01,Canada,2,0,10.0

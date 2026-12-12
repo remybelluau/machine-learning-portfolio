@@ -95,7 +95,29 @@ ECB_URL = "https://data-api.ecb.europa.eu/service/data/EXR/M.JPY+USD.EUR.SP00.A"
 FX_RAW_FILE = RAW_DIR / "ecb_exchange_rates.csv"
 FX_CLEAN_FILE = PROCESSED_DIR / "exchange_rates.csv"
 
-# --- Language groups---------------------------------------------------------
+# Holidays. Calendars are known in advance, so they also cover the forecast.
+HOLIDAYS_END = "2027-12-31"
+HOLIDAYS_CLEAN_FILE = PROCESSED_DIR / "holidays.csv"
+# Country -> (country code, region used when public holidays vary by region).
+HOLIDAY_COUNTRIES = {
+    "France": ("FR", None),
+    "United States": ("US", None),
+    "United Kingdom": ("GB", "ENG"),
+    "Australia": ("AU", "NSW"),
+    "Canada": ("CA", "ON"),
+}
+FRANCE_SCHOOL_URL = (
+    "https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/"
+    "fr-en-calendrier-scolaire/exports/json"
+)
+FRANCE_SCHOOL_RAW_FILE = RAW_DIR / "france_school_calendar.json"
+FRANCE_SCHOOL_START = "2017-10-01"  # the file only covers Corsica before
+NSW_SCHOOL_URL = "https://education.nsw.gov.au/schooling/calendars"
+NSW_HISTORY_PAGE = "future-and-past-nsw-term-and-vacation-dates"
+NSW_SCHOOL_RAW_FILE = RAW_DIR / "nsw_school_calendar.html"
+NSW_SCHOOL_START = "2016-02-01"  # first full month on the page
+
+# --- Language groups ---------------------------------------------------------
 # JNTO counts nationalities, not languages, so the forecast groups only hold
 # countries where the link is clear. Canada is bilingual and stays on its own.
 FORECAST_GROUPS = {
