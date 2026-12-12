@@ -31,9 +31,18 @@ CSS = """
 .block-container{max-width:1120px;padding-top:4.5rem}
 h1{font-weight:900!important;font-size:2rem!important;padding-bottom:.4rem!important}
 h3{font-weight:900!important;font-size:1.6rem!important}
-[class*="st-key-board"]{background:#fff;padding:28px 32px 30px}
-.sign{background:#fff;border-top:6px solid #17212b;font-variant-numeric:tabular-nums}
-.sign .names{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;padding:24px 32px 16px;gap:16px}
+/* The page is a metro line: the band of the sign turns and runs down, one stop per section. */
+:root{--line:#257de0;--x:9px;--thick:16px;--indent:64px}
+.stApp,[data-testid="stHeader"]{background:#fff}
+[class*="st-key-board"]{position:relative;padding:8px 0 56px var(--indent)}
+[class*="st-key-board"]::before{content:"";position:absolute;left:var(--x);top:0;bottom:calc(-1rem - 2px);width:var(--thick);
+ background:var(--line)}
+[class*="st-key-board"]:has(h3)::after{content:"";position:absolute;left:calc(var(--x) + var(--thick)/2 - 16px);top:16px;
+ width:32px;height:32px;box-sizing:border-box;border-radius:50%;background:#fff;border:6px solid #17212b}
+.st-key-board_change::before,.st-key-board_method::before{top:32px}
+.st-key-board_check::before,.st-key-board_season::before,.st-key-board_limits::before{bottom:auto;height:32px}
+.sign{margin-top:12px;font-variant-numeric:tabular-nums}
+.sign .names{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;padding:20px 0 18px;gap:16px}
 .sign .side{font-weight:700;font-size:20px}.sign .side small{display:block;font-size:14px;font-weight:500;color:#586673}
 .sign .side:last-child{text-align:right}
 .sign .here{display:flex;align-items:center;gap:22px}
@@ -42,12 +51,13 @@ h3{font-weight:900!important;font-size:1.6rem!important}
 .sign .code{flex:none;width:84px;height:84px;border-radius:50%;border:11px solid var(--line);display:grid;
  place-content:center;text-align:center;font-weight:900;line-height:1;font-size:17px}
 .sign .code b{font-size:25px;font-weight:900}
-.sign .band{height:26px;background:var(--line);position:relative}
+.sign .band{height:26px;background:var(--line);position:relative;margin-left:var(--x);border-top-left-radius:26px}
 .sign .band i{position:absolute;left:50%;width:26px;height:26px;background:#fff;transform:translateX(-50%);
  clip-path:polygon(0 0,100% 50%,0 100%)}
-.sign .answer{padding:24px 32px 26px;display:grid;grid-template-columns:1fr 1fr;gap:24px 48px}
+.sign .answer{position:relative;padding:26px 0 12px var(--indent);display:grid;grid-template-columns:1fr 1fr;gap:24px 48px}
 .sign .answer p{margin:0;font-size:16px;font-weight:500;color:#586673;line-height:1.5}
 .sign .answer .main{font-size:22px;font-weight:700;line-height:1.35;color:#17212b;margin-bottom:8px}
+.sign .answer::before{content:"";position:absolute;left:var(--x);top:0;bottom:calc(-1rem - 2px);width:var(--thick);background:var(--line)}
 .sign .who{display:flex;align-items:center;gap:12px;font-size:18px!important;font-weight:900!important;color:#17212b!important}
 .sign .who i{flex:none;width:44px;height:44px;border-radius:5px;background:#17212b;color:#fff;display:grid;place-content:center;
  font:400 27px/1 "Material Symbols Rounded";font-feature-settings:"liga"}
@@ -56,8 +66,8 @@ h3{font-weight:900!important;font-size:1.6rem!important}
 .new{animation:arrive .55s cubic-bezier(.2,.8,.3,1) both;transform-origin:50% 0}
 @keyframes arrive{from{opacity:0;transform:perspective(500px) rotateX(-80deg)}}
 @media(prefers-reduced-motion:reduce){.new{animation:none}}
-.stApp [data-testid="stBaseButton-segmented_controlActive"]{background:#17212b!important;color:#fff!important;border-color:#17212b!important}
-.stApp [data-testid="stBaseButton-segmented_controlActive"] *{color:#fff!important}
+.stApp [data-testid="stButtonGroup"] button[aria-checked="true"]{background:#17212b!important;color:#fff!important;border-color:#17212b!important}
+.stApp [data-testid="stButtonGroup"] button[aria-checked="true"] *{color:#fff!important}
 .lead{color:#586673;margin:0 0 14px;max-width:96ch}
 [data-testid="stCaptionContainer"]{color:#586673!important;opacity:1!important}
 .map{display:grid;grid-template-columns:repeat(14,1fr);gap:3px}
@@ -101,11 +111,13 @@ h3{font-weight:900!important;font-size:1.6rem!important}
 .advice dt,.advice dd{margin:0!important;padding:15px 0;border-top:1px solid #d5dce1;font-size:18px}
 .advice dt{font-weight:900}.advice dd{max-width:64ch}
 @media(max-width:760px){
- [class*="st-key-board"]{padding:20px 16px 22px}
- .sign .names{grid-template-columns:1fr 1fr;padding:18px 16px 12px}
+ :root{--x:0px;--thick:8px;--indent:30px}
+ [class*="st-key-board"]{padding-bottom:40px}
+ [class*="st-key-board"]:has(h3)::after{width:22px;height:22px;border-width:5px;left:-7px}
+ .sign .names{grid-template-columns:1fr 1fr;padding:14px 0 14px}
  .sign .here{grid-column:1/-1;grid-row:1}
  .sign .code{width:70px;height:70px;border-width:9px;font-size:14px}.sign .code b{font-size:20px}
- .sign .answer{grid-template-columns:1fr;padding:16px}
+ .sign .answer{grid-template-columns:1fr;padding:20px 0 28px var(--indent)}
  .map{gap:2px}.map button{font-size:13px}
  .bars .row{grid-template-columns:1fr auto;gap:6px 12px}.bars .track{grid-column:1/-1;grid-row:2}
  .advice{grid-template-columns:1fr}.advice dd{border:0;padding-top:0}.advice dt{padding-bottom:2px}

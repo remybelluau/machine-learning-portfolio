@@ -90,12 +90,12 @@ export default function({ data, parentElement, setTriggerValue }) {
 def choose() -> tuple[str, str, pd.Timestamp]:
     """Controls of the page: business, visitors, month."""
     business = st.segmented_control(
-        "My business", list(BUSINESSES), key="business", default="Guided tours", required=True,
+        "My business", list(BUSINESSES), key="business", default="Guided tours", required=True, wrap=True,
         format_func=lambda name: f":material/{BUSINESSES[name]['icon']}: {name}",
     )
     second, third = st.columns([2, 1])
     group = second.segmented_control(
-        "The visitors I want", list(LINES), key="group", default="French-speaking", required=True
+        "The visitors I want", list(LINES), key="group", default="French-speaking", required=True, wrap=True
     )
     months = list(facts.load_forecast(group).index)
     # Opens on the busiest month of the first group; a click on the line changes it.
@@ -370,8 +370,7 @@ def make_advice(business: str, group: str) -> dict[str, str]:
 def show() -> None:
     st.title("Inbound Line")
     st.html(
-        '<p class="lead">When foreign visitors will come to Japan, where they will go and what they spend, '
-        "for the people who welcome them.</p>"
+        '<p class="lead">When foreign visitors come to Japan, where they go and what they spend: plan your year with it.</p>'
     )
     business, group, month = choose()
     st.html(f"<style>:root{{--line:{GROUP_COLORS[group]}}}</style>")

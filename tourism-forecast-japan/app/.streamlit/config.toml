@@ -2,8 +2,8 @@
 [theme]
 base = "light"
 primaryColor = "#17212b"
-backgroundColor = "#eef1f3"
-secondaryBackgroundColor = "#ffffff"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#eef1f3"
 textColor = "#17212b"
 borderColor = "#97a4ae"
 showWidgetBorder = true
