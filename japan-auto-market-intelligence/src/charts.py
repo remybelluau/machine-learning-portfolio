@@ -244,3 +244,27 @@ def plot_changes(change: pd.Series, title: str, subtitle: str) -> plt.Figure:
     ax.tick_params(axis="y", labelcolor=INK)
     _title(fig, title, subtitle)
     return fig
+
+
+def plot_curves(table: pd.DataFrame, colors: list[str], title: str, subtitle: str, log: bool = False,
+                xlabel: str = "", band: tuple[str, str] | None = None) -> plt.Figure:
+    """One line per column, with its name and last value at the end."""
+    fig, ax = plt.subplots(figsize=(10, 4.4))
+    if band:
+        ax.fill_between(table.index, table[band[0]], table[band[1]], color=MUTED, alpha=0.12, linewidth=0)
+    for color, (name, line) in zip(colors, table.items()):
+        line = line.dropna()
+        ax.plot(line.index, line, color=color, linewidth=2)
+        ax.plot(line.index[-1], line.iloc[-1], "o", color=color, markersize=7)
+        ax.annotate(f"{name}\n{line.iloc[-1]:,.0f}", (line.index[-1], line.iloc[-1]), xytext=(9, 0),
+                    textcoords="offset points", va="center")
+    if log:
+        ax.set_yscale("log")
+    else:
+        ax.set_ylim(bottom=0)
+    ax.yaxis.set_major_formatter(FuncFormatter(lambda value, _: f"{value:,.0f}"))
+    ax.set_xlabel(xlabel)
+    ax.xaxis.get_major_locator().set_params(integer=True)
+    ax.set_xlim(table.index.min(), table.index.max() + 0.14 * (table.index.max() - table.index.min()))
+    _title(fig, title, subtitle)
+    return fig

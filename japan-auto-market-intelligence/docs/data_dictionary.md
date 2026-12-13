@@ -83,6 +83,11 @@ Parts needed by the carmakers (not the sales of one supplier), by month, maker a
 
 SCR systems are only estimated for diesel passenger cars sold in Japan, in `data/processed/local/` (JADA data, not in Git).
 
+## `data/processed/h2power_demand.csv`
+
+Scenarios for Japan, by year (2026 to 2035) and `vehicle_type` (`light truck`, `heavy truck`, `Toyota car`). `vehicles` are new
+vehicles of the year and `hydrogen_tanks` the tanks they need. **Choose one `scenario` before adding up.**
+
 ## Other files
 
 | File | Content |
@@ -93,6 +98,9 @@ SCR systems are only estimated for diesel passenger cars sold in Japan, in `data
 | `data/processed/anomalies.csv` | Unusual months: real and expected figures, and the known event if there is one |
 | `data/processed/quality_report.csv` | Result of the checks at the last update |
 | `data/reference/cpower_assumptions.csv` | Parts per car and pace of electrification: editable, each line is a fact or an assumption |
+| `data/reference/h2power_assumptions.csv` | Tanks per vehicle, targets and scenarios for hydrogen, with sources |
+| `data/reference/toyota_hybrid_1997_2008.csv` | Toyota hybrids sold in Japan, copied from a Toyota press release (rounded to 100) |
+| `data/processed/toyota_electrified_history.csv` | Toyota hybrid and hydrogen cars by year, Japan and abroad |
 | `data/reference/nissan_models.csv` | Nissan models that are electric or plug-in, with the source |
 | `data/reference/series_breaks.csv` | Known breaks, written by hand. With their sources. The start of the COVID-19 and semiconductor periods is indicative |
 

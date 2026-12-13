@@ -3,8 +3,8 @@
 A business intelligence and forecasting tool for the sales team of an automotive supplier working with Japanese carmakers.
 
 **Status: work in progress.** The data of version 1 is collected and checked: Toyota, Honda and Nissan, monthly since
-January 2019. It is loaded in a database with five KPI queries, an analysis, tested forecasts and
-the demand for fuel tanks. The hydrogen module (H2-Power) and the dashboard come next.
+January 2019. It is loaded in a database with five KPI queries, an analysis, tested forecasts,
+the demand for fuel tanks and scenarios for hydrogen. The account sheets and the dashboard come next.
 
 ## Business problem
 
@@ -87,12 +87,26 @@ plug-in cars published by each carmaker.
 Over one year, the volume of cars matters far more than the pace of electric cars. Every assumption is in
 [one editable table](data/reference/cpower_assumptions.csv), marked as a fact or an assumption.
 
+## H2-Power: scenarios for hydrogen
+
+The [H2-Power notebook](notebooks/05_h2power_hydrogen.ipynb) uses the Bass diffusion model, with the speed of the Toyota
+hybrids. Hydrogen sells too little for machine learning.
+
+| Japan, 2030 | Low | Central | High |
+|---|---|---|---|
+| Hydrogen trucks on the road | 700 | 3,200 | 17,000 (official target) |
+| Hydrogen tanks needed in the year, cars included | 1,000 | 4,600 | 22,800 |
+
+These are orders of magnitude, not forecasts: tested on the past of the hybrids, the model was wrong by a factor of up to 4.
+The sources and assumptions are in [one editable table](data/reference/h2power_assumptions.csv).
+
 ## Monthly update
 
 ```bash
 python src/update.py     # data, quality checks, database
 python src/forecast.py   # forecasts, scenarios, unusual months
 python src/cpower.py     # demand for fuel tanks
+python src/h2power.py    # scenarios for hydrogen tanks
 ```
 
 The first command downloads the new files, rebuilds the clean data and the database, records revised figures and prints

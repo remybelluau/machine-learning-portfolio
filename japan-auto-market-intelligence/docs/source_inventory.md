@@ -14,7 +14,7 @@ Checked on 13 December 2026 by opening each page or file. "Not tested" means the
 | [Nissan](https://www.nissan-global.com/EN/IR/PERFORMANCE/RESULT/) | Sales, production, exports | Monthly: Excel from January 2025, PDF from April 2017 (each PDF also gives the year before) | Month × region | Excel, PDF | EN | A for recent months, B for history |
 | [JADA, by fuel](https://www.jada.or.jp/pages/342/) (燃料別登録台数) | New passenger car registrations in Japan: petrol, HV, PHV, diesel, EV, FCV | Monthly from January 2022 to November 2026; annual from 2021 | Month × maker × fuel | Excel | JA | A |
 
-## Sources for later versions
+## Hydrogen sources (H2-Power) and sources for later versions
 
 | Source | Content | Checked | Format | Language | Ease |
 |---|---|---|---|---|---|
@@ -24,6 +24,10 @@ Checked on 13 December 2026 by opening each page or file. "Not tested" means the
 | [Japan customs](https://www.customs.go.jp/toukei/info/tsdl_e.htm) and [e-Stat](https://www.e-stat.go.jp/api/) | Exports by product code and country | Portal opens; HS 8703 codes not tested | CSV, API | EN, JA | B |
 | [NeV, sales](https://www.cev-pc.or.jp/tokei/hanbaidaisu.html) and [vehicles in use](https://www.cev-pc.or.jp/tokei/hoyuudaisu.html) | EV, PHEV and FCV in Japan, kei EV included | Fiscal years 2020 to 2025 | Web page | JA | B |
 | [NeV, hydrogen stations](https://www.cev-pc.or.jp/suiso_station/) | Stations in operation: 139 on 11 November 2026 | Current figure only | Web page | JA | B |
+| [Toyota press release, 2011](https://global.toyota/en/detail/176665) | Hybrid sales in Japan and abroad, 1997 to 2010 | Year | Web page | EN | A |
+| [Hino Profia Z FCV](https://www.hino.co.jp/corp/news/2025/20250917-003984.html) | Heavy hydrogen truck: 6 tanks, 50 kg | - | Web page | JA | A |
+| [Tokyo, hydrogen vehicles](https://tokyo-resilience.metro.tokyo.lg.jp/en/news/2244/) | Targets: 5,000 in 2030, 10,000 in 2035 | Year | Web page | EN, JA | B |
+| [Driving Hydrogen](https://drivinghydrogen.com/2025/05/30/japan-to-introduce-%C2%A5700-kg-hydrogen-fuel-subsidy-to-kickstart-commercial-uptake/) | About 160 commercial vehicles in 2025, over 17,000 needed in 2030. Press, from Nikkei Asia | - | Web page | EN | C |
 | [Ministry of the Environment](https://www.env.go.jp/seisaku/list/ondanka_saisei/lowcarbon-h2-sc/PDF/hydrogen_policies_of_each_country.pdf) | Summary of the 2030 hydrogen targets. To be confirmed in the original METI strategy | Extract read | PDF | JA | B |
 | [Mazda](https://www.mazda.com/en/investors/financial/production-sales/) | Production and sales | January 2025 to October 2026 | Excel | EN | A |
 | Suzuki, Subaru, Mitsubishi Motors, Isuzu | Production and sales | Websites open; files not tested | | | |

@@ -45,6 +45,10 @@ MIX_FILE = PROCESSED_DIR / "powertrain_mix.csv"
 CPOWER_FILE = PROCESSED_DIR / "cpower_demand.csv"
 CPOWER_ASSUMPTIONS_FILE = REFERENCE_DIR / "cpower_assumptions.csv"
 SCR_FILE = LOCAL_DIR / "scr_demand_japan.csv"  # uses JADA data, not in Git
+H2POWER_FILE = PROCESSED_DIR / "h2power_demand.csv"
+ELECTRIFIED_HISTORY_FILE = PROCESSED_DIR / "toyota_electrified_history.csv"
+H2POWER_ASSUMPTIONS_FILE = REFERENCE_DIR / "h2power_assumptions.csv"
+HYBRID_HISTORY_FILE = REFERENCE_DIR / "toyota_hybrid_1997_2008.csv"
 DATABASE_FILE = PROCESSED_DIR / "auto_market.duckdb"  # rebuilt from the CSV files, not in Git
 
 # --- Toyota ------------------------------------------------------------------
