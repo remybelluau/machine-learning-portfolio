@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Secrets (never publish)
+.env
+.streamlit/secrets.toml
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Original files are downloaded by the scripts in src/, not republished here.
+# data/processed/ is kept in Git so that the app can be deployed.
+data/raw/*
+!data/raw/.gitkeep
