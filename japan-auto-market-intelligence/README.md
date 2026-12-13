@@ -3,7 +3,8 @@
 A business intelligence and forecasting tool for the sales team of an automotive supplier working with Japanese carmakers.
 
 **Status: work in progress.** The data of version 1 is collected and checked: Toyota, Honda and Nissan, monthly since
-January 2019. It is loaded in a database with five KPI queries. The analysis and the forecasts come next.
+January 2019. It is loaded in a database with five KPI queries, and the first analysis is done. The
+forecasts come next.
 
 ## Business problem
 
@@ -31,7 +32,7 @@ uses no internal data from OP Mobility or any other company, and is not affiliat
 | `docs/` | [Source inventory](docs/source_inventory.md) and data dictionary |
 | `src/` | Reusable code |
 | `sql/` | Star schema and KPI queries, see the [database guide](docs/database.md) |
-| `notebooks/` | Analysis and forecasts |
+| `notebooks/` | Analysis and forecasts. The [powertrain notebook](notebooks/02_powertrain_mix.ipynb) has no results, because of the JADA terms |
 | `dashboard/` | Files for Power BI |
 | `tests/` | Automatic checks |
 
@@ -44,6 +45,17 @@ python -m venv .venv
 pip install -r requirements.txt
 pytest
 ```
+
+## First findings
+
+Last 12 months (November 2025 to October 2026), compared with 2019:
+
+- **Toyota recovered, Honda and Nissan did not:** worldwide production +7%, -37% and -47%.
+- **China explains 63% of the volume lost.** Honda and Nissan build more than 70% fewer vehicles there. Part of the fall
+  of Nissan comes from a change of method in 2022.
+- **Production in Japan is more stable** (-9%), but about 60% of what Toyota and Nissan build there is exported.
+
+The [market analysis](notebooks/01_market_analysis.ipynb) has the charts, the seasons and the alerts still unexplained.
 
 ## Monthly update
 

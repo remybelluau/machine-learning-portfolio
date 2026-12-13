@@ -57,7 +57,7 @@ Kei cars are excluded. Cars built abroad, including by Japanese makers, are unde
 | `data/processed/source_log.csv` | Every downloaded file: publisher, address, date, size and fingerprint (SHA-256) |
 | `data/processed/revisions.csv` | Every figure changed between two releases: old and new value, with both files |
 | `data/processed/quality_report.csv` | Result of the checks at the last update |
-| `data/reference/series_breaks.csv` | Known breaks, written by hand. The COVID-19 and semiconductor dates are indicative |
+| `data/reference/series_breaks.csv` | Known breaks, written by hand. With their sources. The start of the COVID-19 and semiconductor periods is indicative |
 
 ## Checks made at every update
 
@@ -66,7 +66,7 @@ Kei cars are excluded. Cars built abroad, including by Japanese makers, are unde
 | No duplicate, no negative figure | error |
 | No missing month, maker or region | error |
 | Regions add up to the published total | error above 1%, warning below |
-| Change of more than 50% on one year, outside known periods | warning: to be explained, not corrected |
+| Change of more than 50% on one year, outside known periods and the rebounds that follow | warning: to be explained, not corrected |
 
 ## Known issues
 

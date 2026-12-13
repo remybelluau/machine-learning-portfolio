@@ -34,3 +34,6 @@ data/raw/*
 
 # JADA does not allow its data to be republished: it stays on this computer.
 data/processed/local/
+
+# Notebooks run with JADA data: their results stay on this computer too.
+notebooks/local/

@@ -102,9 +102,15 @@ def check_jumps(table: pd.DataFrame, keys: list[str], breaks: pd.DataFrame) -> l
             breaks["maker"].isin([maker, "All"]) & breaks["indicator"].isin([indicator, "all"])
             & breaks["region"].isin([region, "all"])
         ]
+
+        def in_known_period(month: pd.Timestamp) -> bool:
+            return ((known["start"] <= month) & (month <= known["end"])).any()
+
+        # A rise is also explained when the month of the year before was itself
+        # disturbed: this is a rebound.
         explained = [
             month for month in jump.index
-            if ((known["start"] <= month) & (month <= known["end"])).any()
+            if in_known_period(month) or (jump[month] > 0 and in_known_period(month - pd.DateOffset(years=1)))
         ]
         to_explain = [month for month in jump.index if month not in explained]
         for level, months in (("warning", to_explain), ("info", explained)):

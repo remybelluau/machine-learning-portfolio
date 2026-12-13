@@ -5,7 +5,7 @@ import pytest
 
 from build import combine
 from collect_nissan import parse_pdf_text
-from quality import check_months, check_totals
+from quality import check_jumps, check_months, check_totals
 from tidy import observation, parse_month, published_total, to_units
 
 # Same layout as a Nissan PDF, with invented figures.
@@ -98,3 +98,15 @@ def test_checks_find_problems():
     totals = pd.DataFrame([published_total("Toyota", month("2024-01"), "production", 150, "file_2024-01")])
     assert [finding["level"] for finding in check_totals(rows, totals)] == ["error"]
     assert "2024-02" in check_months(rows, ["maker", "region"])[0]["detail"]
+
+
+def test_jump_after_a_known_shock_is_a_rebound():
+    months = pd.date_range("2021-01-01", periods=36, freq="MS")
+    table = pd.DataFrame({"maker": "Toyota", "indicator": "production", "region": "Japan", "month": months})
+    table["units"] = 10_000
+    table.loc[table["month"] == "2022-03-01", "units"] = 4_000  # shock
+    breaks = pd.DataFrame([{"start": month("2022-03"), "end": month("2022-03"), "maker": "All",
+                            "indicator": "all", "region": "all"}])
+    keys = ["maker", "indicator", "region"]
+    assert [finding["level"] for finding in check_jumps(table, keys, breaks)] == ["info"]
+    assert [finding["level"] for finding in check_jumps(table, keys, breaks.iloc[0:0])] == ["warning"]
