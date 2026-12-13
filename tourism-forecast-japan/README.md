@@ -137,6 +137,12 @@ python src/make_forecast.py
 python src/make_regional_forecast.py
 ```
 
+### Monthly update
+
+`python src/update_month.py` looks for new JNTO figures, checks them, compares the previous forecast with reality and
+computes the next 12 months. The GitHub Actions workflow `.github/workflows/monthly-update.yml` runs it and proposes the
+result in a pull request: nothing is published before a person has read the summary and accepted it.
+
 ## Project structure
 
 ```

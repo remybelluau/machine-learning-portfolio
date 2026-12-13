@@ -1,0 +1,59 @@
+# Looks for new JNTO figures, computes a new forecast and proposes it in a pull request.
+# Nothing is published until the pull request is merged by hand.
+name: Monthly forecast update
+
+on:
+  schedule:
+    - cron: "17 9 15-28 * *" # JNTO publishes around the middle of the month: look once a day
+  workflow_dispatch: # button "Run workflow" on GitHub
+
+permissions:
+  contents: write # push the branch of the update
+  pull-requests: write # open the pull request
+
+concurrency: monthly-update
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: tourism-forecast-japan
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUNBUFFERED: "1" # messages in the right order in the log
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: tourism-forecast-japan/requirements.txt
+
+      - run: pip install -r requirements.txt
+
+      - name: Download, check and forecast
+        id: update
+        run: python src/update_month.py "$RUNNER_TEMP/summary.md"
+
+      - name: Propose the update
+        if: steps.update.outputs.new_month != ''
+        env:
+          MONTH: ${{ steps.update.outputs.new_month }}
+        run: |
+          branch="update-$MONTH"
+          if [ "$(gh pr list --head "$branch" --state all --json number --jq length)" != "0" ]; then
+            echo "The update of $MONTH was already proposed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add data/processed
+          git commit -m "Update the forecast with the arrivals of $MONTH"
+          git push --force origin "$branch"
+          gh pr create --base main --head "$branch" --title "Forecast update: arrivals of $MONTH" --body-file "$RUNNER_TEMP/summary.md"
