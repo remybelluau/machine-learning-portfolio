@@ -1,0 +1,409 @@
+last_known_month,maker,indicator,region,month,method,central,interval_low,interval_high,low_scenario,high_scenario
+2026-10-01,Toyota,production,China,2026-11-01,LightGBM,132757,102178,172489,108511,157003
+2026-10-01,Toyota,production,China,2026-12-01,LightGBM,133956,103100,174047,109491,158421
+2026-10-01,Toyota,production,China,2027-01-01,LightGBM,110689,85193,143816,90474,130905
+2026-10-01,Toyota,production,China,2027-02-01,LightGBM,87025,66979,113070,71131,102919
+2026-10-01,Toyota,production,China,2027-03-01,LightGBM,138355,106486,179762,113087,163623
+2026-10-01,Toyota,production,China,2027-04-01,LightGBM,114352,88012,148575,93467,135237
+2026-10-01,Toyota,production,China,2027-05-01,LightGBM,104006,80049,135132,85011,123000
+2026-10-01,Toyota,production,China,2027-06-01,LightGBM,121085,93194,157324,98971,143200
+2026-10-01,Toyota,production,China,2027-07-01,LightGBM,102887,79187,133679,84096,121677
+2026-10-01,Toyota,production,China,2027-08-01,LightGBM,111265,85636,144565,90944,131586
+2026-10-01,Toyota,production,China,2027-09-01,LightGBM,123993,95432,161102,101348,146639
+2026-10-01,Toyota,production,China,2027-10-01,LightGBM,114790,88349,149144,93825,135755
+2026-10-01,Toyota,production,Europe,2026-11-01,LightGBM,67636,56018,81662,62749,72522
+2026-10-01,Toyota,production,Europe,2026-12-01,LightGBM,64928,53776,78393,60237,69619
+2026-10-01,Toyota,production,Europe,2027-01-01,LightGBM,68352,56612,82527,63414,73290
+2026-10-01,Toyota,production,Europe,2027-02-01,LightGBM,68161,56454,82297,63237,73086
+2026-10-01,Toyota,production,Europe,2027-03-01,LightGBM,70768,58613,85444,65655,75881
+2026-10-01,Toyota,production,Europe,2027-04-01,LightGBM,66041,54698,79738,61270,70813
+2026-10-01,Toyota,production,Europe,2027-05-01,LightGBM,56926,47148,68731,52813,61038
+2026-10-01,Toyota,production,Europe,2027-06-01,LightGBM,69187,57303,83535,64188,74185
+2026-10-01,Toyota,production,Europe,2027-07-01,LightGBM,68969,57123,83273,63987,73952
+2026-10-01,Toyota,production,Europe,2027-08-01,LightGBM,29699,24598,35858,27553,31845
+2026-10-01,Toyota,production,Europe,2027-09-01,LightGBM,70409,58315,85010,65322,75495
+2026-10-01,Toyota,production,Europe,2027-10-01,LightGBM,70314,58236,84896,65234,75394
+2026-10-01,Toyota,production,Japan,2026-11-01,LightGBM,274316,220390,341438,220428,328205
+2026-10-01,Toyota,production,Japan,2026-12-01,LightGBM,258037,207311,321176,207347,308728
+2026-10-01,Toyota,production,Japan,2027-01-01,LightGBM,263827,211962,328382,211999,315655
+2026-10-01,Toyota,production,Japan,2027-02-01,LightGBM,284598,228650,354235,228689,340506
+2026-10-01,Toyota,production,Japan,2027-03-01,LightGBM,301294,242064,375017,242106,360482
+2026-10-01,Toyota,production,Japan,2027-04-01,LightGBM,267045,214547,332388,214585,319505
+2026-10-01,Toyota,production,Japan,2027-05-01,LightGBM,263035,211326,327397,211363,314707
+2026-10-01,Toyota,production,Japan,2027-06-01,LightGBM,307342,246923,382545,246966,367718
+2026-10-01,Toyota,production,Japan,2027-07-01,LightGBM,312401,250987,388842,251031,373771
+2026-10-01,Toyota,production,Japan,2027-08-01,LightGBM,222688,178911,277177,178942,266434
+2026-10-01,Toyota,production,Japan,2027-09-01,LightGBM,310360,249347,386301,249391,371329
+2026-10-01,Toyota,production,Japan,2027-10-01,LightGBM,310051,249099,385917,249143,370960
+2026-10-01,Toyota,production,North America,2026-11-01,LightGBM,186473,159343,218221,172359,200586
+2026-10-01,Toyota,production,North America,2026-12-01,LightGBM,157417,134515,184219,145503,169332
+2026-10-01,Toyota,production,North America,2027-01-01,LightGBM,158578,135507,185577,146576,170581
+2026-10-01,Toyota,production,North America,2027-02-01,LightGBM,173469,148231,203003,160339,186598
+2026-10-01,Toyota,production,North America,2027-03-01,LightGBM,210550,179918,246398,194614,226486
+2026-10-01,Toyota,production,North America,2027-04-01,LightGBM,204638,174866,239479,189149,220126
+2026-10-01,Toyota,production,North America,2027-05-01,LightGBM,198570,169681,232378,183541,213599
+2026-10-01,Toyota,production,North America,2027-06-01,LightGBM,204649,174875,239491,189159,220138
+2026-10-01,Toyota,production,North America,2027-07-01,LightGBM,173126,147938,202602,160023,186230
+2026-10-01,Toyota,production,North America,2027-08-01,LightGBM,196232,167683,229642,181380,211084
+2026-10-01,Toyota,production,North America,2027-09-01,LightGBM,201661,172322,235996,186398,216924
+2026-10-01,Toyota,production,North America,2027-10-01,LightGBM,204821,175023,239694,189319,220324
+2026-10-01,Toyota,production,Rest of the world,2026-11-01,LightGBM,165779,140380,195772,138228,193329
+2026-10-01,Toyota,production,Rest of the world,2026-12-01,LightGBM,155876,131995,184077,129971,181780
+2026-10-01,Toyota,production,Rest of the world,2027-01-01,LightGBM,161626,136864,190869,134766,188487
+2026-10-01,Toyota,production,Rest of the world,2027-02-01,LightGBM,161721,136944,190980,134845,188597
+2026-10-01,Toyota,production,Rest of the world,2027-03-01,LightGBM,190828,161592,225353,159115,222541
+2026-10-01,Toyota,production,Rest of the world,2027-04-01,LightGBM,179349,151872,211798,149544,209155
+2026-10-01,Toyota,production,Rest of the world,2027-05-01,LightGBM,178693,151316,211023,148997,208390
+2026-10-01,Toyota,production,Rest of the world,2027-06-01,LightGBM,176834,149742,208828,147447,206222
+2026-10-01,Toyota,production,Rest of the world,2027-07-01,LightGBM,182133,154229,215086,151865,212402
+2026-10-01,Toyota,production,Rest of the world,2027-08-01,LightGBM,177785,150547,209950,148239,207330
+2026-10-01,Toyota,production,Rest of the world,2027-09-01,LightGBM,179839,152287,212377,149952,209726
+2026-10-01,Toyota,production,Rest of the world,2027-10-01,LightGBM,166231,140763,196306,138606,193856
+2026-10-01,Honda,production,China,2026-11-01,LightGBM,31415,20393,48394,24192,38638
+2026-10-01,Honda,production,China,2026-12-01,LightGBM,31530,20468,48571,24281,38780
+2026-10-01,Honda,production,China,2027-01-01,LightGBM,22030,14301,33937,16965,27096
+2026-10-01,Honda,production,China,2027-02-01,LightGBM,21064,13674,32448,16221,25907
+2026-10-01,Honda,production,China,2027-03-01,LightGBM,26818,17409,41312,20652,32984
+2026-10-01,Honda,production,China,2027-04-01,LightGBM,21377,13877,32930,16462,26292
+2026-10-01,Honda,production,China,2027-05-01,LightGBM,21392,13887,32954,16474,26311
+2026-10-01,Honda,production,China,2027-06-01,LightGBM,22052,14316,33971,16982,27123
+2026-10-01,Honda,production,China,2027-07-01,LightGBM,18336,11903,28245,14120,22551
+2026-10-01,Honda,production,China,2027-08-01,LightGBM,17689,11483,27249,13622,21756
+2026-10-01,Honda,production,China,2027-09-01,LightGBM,26829,17416,41328,20660,32997
+2026-10-01,Honda,production,China,2027-10-01,LightGBM,26120,16956,40236,20114,32125
+2026-10-01,Honda,production,Japan,2026-11-01,LightGBM,61114,52222,71520,55358,66870
+2026-10-01,Honda,production,Japan,2026-12-01,LightGBM,60434,51641,70724,54743,66126
+2026-10-01,Honda,production,Japan,2027-01-01,LightGBM,57464,49103,67248,52052,62876
+2026-10-01,Honda,production,Japan,2027-02-01,LightGBM,64263,54913,75205,58211,70315
+2026-10-01,Honda,production,Japan,2027-03-01,LightGBM,66171,56544,77438,59939,72403
+2026-10-01,Honda,production,Japan,2027-04-01,LightGBM,58726,50181,68725,53195,64256
+2026-10-01,Honda,production,Japan,2027-05-01,LightGBM,54927,46936,64280,49754,60100
+2026-10-01,Honda,production,Japan,2027-06-01,LightGBM,64047,54728,74952,58015,70079
+2026-10-01,Honda,production,Japan,2027-07-01,LightGBM,65414,55896,76551,59253,71574
+2026-10-01,Honda,production,Japan,2027-08-01,LightGBM,51716,44192,60522,46846,56587
+2026-10-01,Honda,production,Japan,2027-09-01,LightGBM,63239,54038,74007,57283,69195
+2026-10-01,Honda,production,Japan,2027-10-01,LightGBM,61311,52391,71751,55537,67085
+2026-10-01,Honda,production,North America,2026-11-01,LightGBM,141761,103972,193283,108106,175416
+2026-10-01,Honda,production,North America,2026-12-01,LightGBM,116241,85255,158488,88644,143838
+2026-10-01,Honda,production,North America,2027-01-01,LightGBM,139145,102054,189717,106111,172180
+2026-10-01,Honda,production,North America,2027-02-01,LightGBM,140543,103079,191623,107177,173909
+2026-10-01,Honda,production,North America,2027-03-01,LightGBM,154641,113419,210844,117928,191354
+2026-10-01,Honda,production,North America,2027-04-01,LightGBM,150393,110304,205053,114689,186098
+2026-10-01,Honda,production,North America,2027-05-01,LightGBM,144111,105696,196488,109898,178325
+2026-10-01,Honda,production,North America,2027-06-01,LightGBM,142221,104310,193911,108456,175985
+2026-10-01,Honda,production,North America,2027-07-01,LightGBM,142732,104685,194608,108847,176618
+2026-10-01,Honda,production,North America,2027-08-01,LightGBM,147536,108208,201158,112510,182563
+2026-10-01,Honda,production,North America,2027-09-01,LightGBM,150287,110226,204908,114608,185966
+2026-10-01,Honda,production,North America,2027-10-01,LightGBM,153089,112281,208729,116744,189434
+2026-10-01,Honda,production,Rest of the world,2026-11-01,LightGBM,36807,30331,44667,31953,41662
+2026-10-01,Honda,production,Rest of the world,2026-12-01,LightGBM,35509,29261,43091,30825,40192
+2026-10-01,Honda,production,Rest of the world,2027-01-01,LightGBM,39985,32949,48523,34711,45258
+2026-10-01,Honda,production,Rest of the world,2027-02-01,LightGBM,34483,28415,41846,29935,39030
+2026-10-01,Honda,production,Rest of the world,2027-03-01,LightGBM,37350,30778,45326,32424,42277
+2026-10-01,Honda,production,Rest of the world,2027-04-01,LightGBM,35354,29133,42904,30691,40017
+2026-10-01,Honda,production,Rest of the world,2027-05-01,LightGBM,38414,31655,46617,33348,43481
+2026-10-01,Honda,production,Rest of the world,2027-06-01,LightGBM,38567,31781,46802,33480,43653
+2026-10-01,Honda,production,Rest of the world,2027-07-01,LightGBM,38794,31968,47078,33677,43910
+2026-10-01,Honda,production,Rest of the world,2027-08-01,LightGBM,37352,30779,45328,32425,42278
+2026-10-01,Honda,production,Rest of the world,2027-09-01,LightGBM,38492,31719,46712,33416,43569
+2026-10-01,Honda,production,Rest of the world,2027-10-01,LightGBM,37842,31183,45923,32851,42833
+2026-10-01,Nissan,production,China,2026-11-01,LightGBM,32286,20195,51616,24426,40145
+2026-10-01,Nissan,production,China,2026-12-01,LightGBM,32303,20205,51643,24439,40166
+2026-10-01,Nissan,production,China,2027-01-01,LightGBM,24850,15544,39728,18801,30899
+2026-10-01,Nissan,production,China,2027-02-01,LightGBM,21618,13522,34561,16355,26880
+2026-10-01,Nissan,production,China,2027-03-01,LightGBM,28749,17982,45962,21750,35747
+2026-10-01,Nissan,production,China,2027-04-01,LightGBM,25339,15850,40511,19171,31508
+2026-10-01,Nissan,production,China,2027-05-01,LightGBM,25351,15857,40529,19180,31522
+2026-10-01,Nissan,production,China,2027-06-01,LightGBM,29232,18284,46734,22116,36348
+2026-10-01,Nissan,production,China,2027-07-01,LightGBM,23341,14600,37317,17659,29023
+2026-10-01,Nissan,production,China,2027-08-01,LightGBM,22503,14076,35977,17025,27981
+2026-10-01,Nissan,production,China,2027-09-01,LightGBM,30917,19339,49428,23391,38443
+2026-10-01,Nissan,production,China,2027-10-01,LightGBM,30984,19381,49535,23442,38527
+2026-10-01,Nissan,production,Europe,2026-11-01,LightGBM,23168,18016,29793,19057,27278
+2026-10-01,Nissan,production,Europe,2026-12-01,LightGBM,19073,14832,24528,15689,22457
+2026-10-01,Nissan,production,Europe,2027-01-01,LightGBM,22783,17717,29299,18741,26826
+2026-10-01,Nissan,production,Europe,2027-02-01,LightGBM,23052,17926,29644,18962,27142
+2026-10-01,Nissan,production,Europe,2027-03-01,LightGBM,24316,18909,31270,20002,28631
+2026-10-01,Nissan,production,Europe,2027-04-01,LightGBM,18320,14246,23559,15070,21570
+2026-10-01,Nissan,production,Europe,2027-05-01,LightGBM,15926,12385,20481,13101,18752
+2026-10-01,Nissan,production,Europe,2027-06-01,LightGBM,22522,17514,28963,18526,26518
+2026-10-01,Nissan,production,Europe,2027-07-01,LightGBM,21939,17060,28213,18046,25831
+2026-10-01,Nissan,production,Europe,2027-08-01,LightGBM,16471,12808,21181,13548,19393
+2026-10-01,Nissan,production,Europe,2027-09-01,LightGBM,23721,18446,30505,19513,27930
+2026-10-01,Nissan,production,Europe,2027-10-01,LightGBM,23372,18175,30055,19225,27519
+2026-10-01,Nissan,production,Japan,2026-11-01,LightGBM,43894,33726,57128,34132,53655
+2026-10-01,Nissan,production,Japan,2026-12-01,LightGBM,42843,32918,55760,33315,52371
+2026-10-01,Nissan,production,Japan,2027-01-01,LightGBM,43458,33391,56561,33793,53123
+2026-10-01,Nissan,production,Japan,2027-02-01,LightGBM,46642,35837,60704,36269,57014
+2026-10-01,Nissan,production,Japan,2027-03-01,LightGBM,47718,36664,62105,37106,58330
+2026-10-01,Nissan,production,Japan,2027-04-01,LightGBM,42687,32798,55556,33194,52179
+2026-10-01,Nissan,production,Japan,2027-05-01,LightGBM,40360,31011,52529,31385,49336
+2026-10-01,Nissan,production,Japan,2027-06-01,LightGBM,47366,36394,61647,36833,57900
+2026-10-01,Nissan,production,Japan,2027-07-01,LightGBM,48229,37056,62770,37503,58955
+2026-10-01,Nissan,production,Japan,2027-08-01,LightGBM,36044,27694,46911,28028,44059
+2026-10-01,Nissan,production,Japan,2027-09-01,LightGBM,48792,37489,63502,37941,59642
+2026-10-01,Nissan,production,Japan,2027-10-01,LightGBM,47894,36799,62335,37243,58546
+2026-10-01,Nissan,production,North America,2026-11-01,LightGBM,85165,69300,104662,69146,101184
+2026-10-01,Nissan,production,North America,2026-12-01,LightGBM,70970,57750,87217,57621,84320
+2026-10-01,Nissan,production,North America,2027-01-01,LightGBM,85860,69866,105516,69710,102010
+2026-10-01,Nissan,production,North America,2027-02-01,LightGBM,91525,74476,112478,74310,108740
+2026-10-01,Nissan,production,North America,2027-03-01,LightGBM,98092,79820,120548,79642,116543
+2026-10-01,Nissan,production,North America,2027-04-01,LightGBM,84370,68653,103684,68500,100240
+2026-10-01,Nissan,production,North America,2027-05-01,LightGBM,92434,75215,113594,75047,109820
+2026-10-01,Nissan,production,North America,2027-06-01,LightGBM,92955,75639,114234,75470,110439
+2026-10-01,Nissan,production,North America,2027-07-01,LightGBM,79728,64876,97980,64731,94724
+2026-10-01,Nissan,production,North America,2027-08-01,LightGBM,95520,77726,117387,77553,113487
+2026-10-01,Nissan,production,North America,2027-09-01,LightGBM,93435,76030,114825,75860,111010
+2026-10-01,Nissan,production,North America,2027-10-01,LightGBM,92042,74897,113113,74730,109355
+2026-10-01,Nissan,production,Rest of the world,2026-11-01,LightGBM,22175,16392,29999,17212,27138
+2026-10-01,Nissan,production,Rest of the world,2026-12-01,LightGBM,20910,15456,28287,16230,25590
+2026-10-01,Nissan,production,Rest of the world,2027-01-01,LightGBM,18489,13667,25012,14351,22626
+2026-10-01,Nissan,production,Rest of the world,2027-02-01,LightGBM,18708,13829,25308,14521,22895
+2026-10-01,Nissan,production,Rest of the world,2027-03-01,LightGBM,21110,15605,28559,16386,25835
+2026-10-01,Nissan,production,Rest of the world,2027-04-01,LightGBM,17898,13230,24213,13892,21904
+2026-10-01,Nissan,production,Rest of the world,2027-05-01,LightGBM,17585,12999,23790,13649,21521
+2026-10-01,Nissan,production,Rest of the world,2027-06-01,LightGBM,19566,14463,26469,15187,23945
+2026-10-01,Nissan,production,Rest of the world,2027-07-01,LightGBM,19395,14337,26238,15054,23736
+2026-10-01,Nissan,production,Rest of the world,2027-08-01,LightGBM,18802,13898,25435,14594,23010
+2026-10-01,Nissan,production,Rest of the world,2027-09-01,LightGBM,19841,14667,26842,15401,24282
+2026-10-01,Nissan,production,Rest of the world,2027-10-01,LightGBM,19735,14588,26698,15318,24152
+2026-10-01,Toyota,sales,Japan,2026-11-01,LightGBM,128768,101256,163756,109882,147654
+2026-10-01,Toyota,sales,Japan,2026-12-01,LightGBM,107808,84774,137100,91996,123619
+2026-10-01,Toyota,sales,Japan,2027-01-01,LightGBM,122686,96473,156021,104692,140679
+2026-10-01,Toyota,sales,Japan,2027-02-01,LightGBM,124276,97724,158044,106049,142504
+2026-10-01,Toyota,sales,Japan,2027-03-01,LightGBM,140298,110322,178418,119721,160874
+2026-10-01,Toyota,sales,Japan,2027-04-01,LightGBM,134985,106145,171662,115187,154783
+2026-10-01,Toyota,sales,Japan,2027-05-01,LightGBM,123273,96934,156767,105193,141352
+2026-10-01,Toyota,sales,Japan,2027-06-01,LightGBM,135979,106926,172925,116035,155922
+2026-10-01,Toyota,sales,Japan,2027-07-01,LightGBM,136579,107398,173689,116547,156610
+2026-10-01,Toyota,sales,Japan,2027-08-01,LightGBM,110204,86658,140147,94040,126367
+2026-10-01,Toyota,sales,Japan,2027-09-01,LightGBM,132292,104027,168237,112889,151694
+2026-10-01,Toyota,sales,Japan,2027-10-01,LightGBM,131225,103188,166881,111979,150472
+2026-10-01,Honda,sales,Japan,2026-11-01,LightGBM,48405,38863,60290,40675,56135
+2026-10-01,Honda,sales,Japan,2026-12-01,LightGBM,43560,34973,54256,36604,50517
+2026-10-01,Honda,sales,Japan,2027-01-01,LightGBM,48533,38965,60449,40782,56283
+2026-10-01,Honda,sales,Japan,2027-02-01,LightGBM,52702,42313,65642,44286,61118
+2026-10-01,Honda,sales,Japan,2027-03-01,LightGBM,70956,56969,88378,59625,82288
+2026-10-01,Honda,sales,Japan,2027-04-01,LightGBM,45224,36309,56328,38002,52446
+2026-10-01,Honda,sales,Japan,2027-05-01,LightGBM,42235,33909,52605,35490,48980
+2026-10-01,Honda,sales,Japan,2027-06-01,LightGBM,54002,43357,67262,45379,62626
+2026-10-01,Honda,sales,Japan,2027-07-01,LightGBM,56616,45456,70517,47575,65658
+2026-10-01,Honda,sales,Japan,2027-08-01,LightGBM,41155,33043,51260,34583,47728
+2026-10-01,Honda,sales,Japan,2027-09-01,LightGBM,53600,43034,66760,45040,62160
+2026-10-01,Honda,sales,Japan,2027-10-01,LightGBM,51347,41225,63954,43147,59546
+2026-10-01,Nissan,sales,Japan,2026-11-01,LightGBM,27822,23059,33568,24212,31432
+2026-10-01,Nissan,sales,Japan,2026-12-01,LightGBM,26745,22167,32269,23275,30215
+2026-10-01,Nissan,sales,Japan,2027-01-01,LightGBM,33478,27747,40392,29134,37821
+2026-10-01,Nissan,sales,Japan,2027-02-01,LightGBM,36854,30545,44465,32072,41636
+2026-10-01,Nissan,sales,Japan,2027-03-01,LightGBM,48624,40301,58666,42315,54933
+2026-10-01,Nissan,sales,Japan,2027-04-01,LightGBM,24837,20586,29967,21615,28060
+2026-10-01,Nissan,sales,Japan,2027-05-01,LightGBM,25087,20793,30268,21832,28342
+2026-10-01,Nissan,sales,Japan,2027-06-01,LightGBM,34548,28635,41684,30066,39031
+2026-10-01,Nissan,sales,Japan,2027-07-01,LightGBM,33735,27960,40702,29358,38112
+2026-10-01,Nissan,sales,Japan,2027-08-01,LightGBM,25776,21364,31100,22432,29121
+2026-10-01,Nissan,sales,Japan,2027-09-01,LightGBM,40047,33192,48318,34851,45244
+2026-10-01,Nissan,sales,Japan,2027-10-01,LightGBM,28421,23556,34291,24733,32109
+2026-10-01,Toyota,production,China,2027-11-01,Scenario (assumptions),132757,,,98468,167046
+2026-10-01,Toyota,production,China,2027-12-01,Scenario (assumptions),133956,,,99358,168555
+2026-10-01,Toyota,production,China,2028-01-01,Scenario (assumptions),110689,,,82100,139278
+2026-10-01,Toyota,production,China,2028-02-01,Scenario (assumptions),87025,,,64548,109502
+2026-10-01,Toyota,production,China,2028-03-01,Scenario (assumptions),138355,,,102620,174090
+2026-10-01,Toyota,production,China,2028-04-01,Scenario (assumptions),114352,,,84817,143887
+2026-10-01,Toyota,production,China,2028-05-01,Scenario (assumptions),104006,,,77143,130868
+2026-10-01,Toyota,production,China,2028-06-01,Scenario (assumptions),121085,,,89811,152360
+2026-10-01,Toyota,production,China,2028-07-01,Scenario (assumptions),102887,,,76313,129460
+2026-10-01,Toyota,production,China,2028-08-01,Scenario (assumptions),111265,,,82527,140003
+2026-10-01,Toyota,production,China,2028-09-01,Scenario (assumptions),123993,,,91968,156019
+2026-10-01,Toyota,production,China,2028-10-01,Scenario (assumptions),114790,,,85142,144438
+2026-10-01,Toyota,production,Europe,2027-11-01,Scenario (assumptions),67636,,,60725,74546
+2026-10-01,Toyota,production,Europe,2027-12-01,Scenario (assumptions),64928,,,58294,71562
+2026-10-01,Toyota,production,Europe,2028-01-01,Scenario (assumptions),68352,,,61368,75336
+2026-10-01,Toyota,production,Europe,2028-02-01,Scenario (assumptions),68161,,,61197,75125
+2026-10-01,Toyota,production,Europe,2028-03-01,Scenario (assumptions),70768,,,63538,77998
+2026-10-01,Toyota,production,Europe,2028-04-01,Scenario (assumptions),66041,,,59294,72789
+2026-10-01,Toyota,production,Europe,2028-05-01,Scenario (assumptions),56926,,,51109,62742
+2026-10-01,Toyota,production,Europe,2028-06-01,Scenario (assumptions),69187,,,62118,76255
+2026-10-01,Toyota,production,Europe,2028-07-01,Scenario (assumptions),68969,,,61923,76016
+2026-10-01,Toyota,production,Europe,2028-08-01,Scenario (assumptions),29699,,,26665,32733
+2026-10-01,Toyota,production,Europe,2028-09-01,Scenario (assumptions),70409,,,63215,77602
+2026-10-01,Toyota,production,Europe,2028-10-01,Scenario (assumptions),70314,,,63130,77498
+2026-10-01,Toyota,production,Japan,2027-11-01,Scenario (assumptions),274316,,,198106,350526
+2026-10-01,Toyota,production,Japan,2027-12-01,Scenario (assumptions),258037,,,186350,329725
+2026-10-01,Toyota,production,Japan,2028-01-01,Scenario (assumptions),263827,,,190531,337123
+2026-10-01,Toyota,production,Japan,2028-02-01,Scenario (assumptions),284598,,,205531,363664
+2026-10-01,Toyota,production,Japan,2028-03-01,Scenario (assumptions),301294,,,217589,384999
+2026-10-01,Toyota,production,Japan,2028-04-01,Scenario (assumptions),267045,,,192855,341234
+2026-10-01,Toyota,production,Japan,2028-05-01,Scenario (assumptions),263035,,,189959,336111
+2026-10-01,Toyota,production,Japan,2028-06-01,Scenario (assumptions),307342,,,221957,392727
+2026-10-01,Toyota,production,Japan,2028-07-01,Scenario (assumptions),312401,,,225611,399191
+2026-10-01,Toyota,production,Japan,2028-08-01,Scenario (assumptions),222688,,,160821,284555
+2026-10-01,Toyota,production,Japan,2028-09-01,Scenario (assumptions),310360,,,224136,396583
+2026-10-01,Toyota,production,Japan,2028-10-01,Scenario (assumptions),310051,,,223914,396189
+2026-10-01,Toyota,production,North America,2027-11-01,Scenario (assumptions),186473,,,166513,206432
+2026-10-01,Toyota,production,North America,2027-12-01,Scenario (assumptions),157417,,,140568,174267
+2026-10-01,Toyota,production,North America,2028-01-01,Scenario (assumptions),158578,,,141604,175552
+2026-10-01,Toyota,production,North America,2028-02-01,Scenario (assumptions),173469,,,154901,192036
+2026-10-01,Toyota,production,North America,2028-03-01,Scenario (assumptions),210550,,,188013,233087
+2026-10-01,Toyota,production,North America,2028-04-01,Scenario (assumptions),204638,,,182734,226542
+2026-10-01,Toyota,production,North America,2028-05-01,Scenario (assumptions),198570,,,177316,219825
+2026-10-01,Toyota,production,North America,2028-06-01,Scenario (assumptions),204649,,,182743,226554
+2026-10-01,Toyota,production,North America,2028-07-01,Scenario (assumptions),173126,,,154595,191657
+2026-10-01,Toyota,production,North America,2028-08-01,Scenario (assumptions),196232,,,175228,217236
+2026-10-01,Toyota,production,North America,2028-09-01,Scenario (assumptions),201661,,,180076,223247
+2026-10-01,Toyota,production,North America,2028-10-01,Scenario (assumptions),204821,,,182898,226745
+2026-10-01,Toyota,production,Rest of the world,2027-11-01,Scenario (assumptions),165779,,,126817,204741
+2026-10-01,Toyota,production,Rest of the world,2027-12-01,Scenario (assumptions),155876,,,119241,192510
+2026-10-01,Toyota,production,Rest of the world,2028-01-01,Scenario (assumptions),161626,,,123640,199613
+2026-10-01,Toyota,production,Rest of the world,2028-02-01,Scenario (assumptions),161721,,,123712,199729
+2026-10-01,Toyota,production,Rest of the world,2028-03-01,Scenario (assumptions),190828,,,145979,235677
+2026-10-01,Toyota,production,Rest of the world,2028-04-01,Scenario (assumptions),179349,,,137198,221501
+2026-10-01,Toyota,production,Rest of the world,2028-05-01,Scenario (assumptions),178693,,,136696,220690
+2026-10-01,Toyota,production,Rest of the world,2028-06-01,Scenario (assumptions),176834,,,135274,218394
+2026-10-01,Toyota,production,Rest of the world,2028-07-01,Scenario (assumptions),182133,,,139328,224939
+2026-10-01,Toyota,production,Rest of the world,2028-08-01,Scenario (assumptions),177785,,,136001,219568
+2026-10-01,Toyota,production,Rest of the world,2028-09-01,Scenario (assumptions),179839,,,137573,222106
+2026-10-01,Toyota,production,Rest of the world,2028-10-01,Scenario (assumptions),166231,,,127163,205299
+2026-10-01,Honda,production,China,2027-11-01,Scenario (assumptions),31415,,,21200,41630
+2026-10-01,Honda,production,China,2027-12-01,Scenario (assumptions),31530,,,21278,41783
+2026-10-01,Honda,production,China,2028-01-01,Scenario (assumptions),22030,,,14867,29194
+2026-10-01,Honda,production,China,2028-02-01,Scenario (assumptions),21064,,,14215,27913
+2026-10-01,Honda,production,China,2028-03-01,Scenario (assumptions),26818,,,18098,35538
+2026-10-01,Honda,production,China,2028-04-01,Scenario (assumptions),21377,,,14426,28328
+2026-10-01,Honda,production,China,2028-05-01,Scenario (assumptions),21392,,,14436,28348
+2026-10-01,Honda,production,China,2028-06-01,Scenario (assumptions),22052,,,14882,29223
+2026-10-01,Honda,production,China,2028-07-01,Scenario (assumptions),18336,,,12374,24297
+2026-10-01,Honda,production,China,2028-08-01,Scenario (assumptions),17689,,,11937,23441
+2026-10-01,Honda,production,China,2028-09-01,Scenario (assumptions),26829,,,18105,35552
+2026-10-01,Honda,production,China,2028-10-01,Scenario (assumptions),26120,,,17627,34613
+2026-10-01,Honda,production,Japan,2027-11-01,Scenario (assumptions),61114,,,52974,69254
+2026-10-01,Honda,production,Japan,2027-12-01,Scenario (assumptions),60434,,,52385,68483
+2026-10-01,Honda,production,Japan,2028-01-01,Scenario (assumptions),57464,,,49811,65118
+2026-10-01,Honda,production,Japan,2028-02-01,Scenario (assumptions),64263,,,55704,72822
+2026-10-01,Honda,production,Japan,2028-03-01,Scenario (assumptions),66171,,,57358,74984
+2026-10-01,Honda,production,Japan,2028-04-01,Scenario (assumptions),58726,,,50904,66547
+2026-10-01,Honda,production,Japan,2028-05-01,Scenario (assumptions),54927,,,47612,62243
+2026-10-01,Honda,production,Japan,2028-06-01,Scenario (assumptions),64047,,,55517,72577
+2026-10-01,Honda,production,Japan,2028-07-01,Scenario (assumptions),65414,,,56701,74126
+2026-10-01,Honda,production,Japan,2028-08-01,Scenario (assumptions),51716,,,44829,58604
+2026-10-01,Honda,production,Japan,2028-09-01,Scenario (assumptions),63239,,,54816,71662
+2026-10-01,Honda,production,Japan,2028-10-01,Scenario (assumptions),61311,,,53145,69477
+2026-10-01,Honda,production,North America,2027-11-01,Scenario (assumptions),141761,,,94165,189357
+2026-10-01,Honda,production,North America,2027-12-01,Scenario (assumptions),116241,,,77214,155269
+2026-10-01,Honda,production,North America,2028-01-01,Scenario (assumptions),139145,,,92428,185863
+2026-10-01,Honda,production,North America,2028-02-01,Scenario (assumptions),140543,,,93356,187730
+2026-10-01,Honda,production,North America,2028-03-01,Scenario (assumptions),154641,,,102721,206561
+2026-10-01,Honda,production,North America,2028-04-01,Scenario (assumptions),150393,,,99899,200888
+2026-10-01,Honda,production,North America,2028-05-01,Scenario (assumptions),144111,,,95726,192496
+2026-10-01,Honda,production,North America,2028-06-01,Scenario (assumptions),142221,,,94471,189971
+2026-10-01,Honda,production,North America,2028-07-01,Scenario (assumptions),142732,,,94811,190654
+2026-10-01,Honda,production,North America,2028-08-01,Scenario (assumptions),147536,,,98002,197071
+2026-10-01,Honda,production,North America,2028-09-01,Scenario (assumptions),150287,,,99829,200745
+2026-10-01,Honda,production,North America,2028-10-01,Scenario (assumptions),153089,,,101690,204488
+2026-10-01,Honda,production,Rest of the world,2027-11-01,Scenario (assumptions),36807,,,29942,43673
+2026-10-01,Honda,production,Rest of the world,2027-12-01,Scenario (assumptions),35509,,,28885,42132
+2026-10-01,Honda,production,Rest of the world,2028-01-01,Scenario (assumptions),39985,,,32527,47443
+2026-10-01,Honda,production,Rest of the world,2028-02-01,Scenario (assumptions),34483,,,28051,40914
+2026-10-01,Honda,production,Rest of the world,2028-03-01,Scenario (assumptions),37350,,,30384,44317
+2026-10-01,Honda,production,Rest of the world,2028-04-01,Scenario (assumptions),35354,,,28760,41949
+2026-10-01,Honda,production,Rest of the world,2028-05-01,Scenario (assumptions),38414,,,31249,45580
+2026-10-01,Honda,production,Rest of the world,2028-06-01,Scenario (assumptions),38567,,,31373,45760
+2026-10-01,Honda,production,Rest of the world,2028-07-01,Scenario (assumptions),38794,,,31558,46030
+2026-10-01,Honda,production,Rest of the world,2028-08-01,Scenario (assumptions),37352,,,30385,44319
+2026-10-01,Honda,production,Rest of the world,2028-09-01,Scenario (assumptions),38492,,,31313,45672
+2026-10-01,Honda,production,Rest of the world,2028-10-01,Scenario (assumptions),37842,,,30784,44900
+2026-10-01,Nissan,production,China,2027-11-01,Scenario (assumptions),32286,,,21171,43401
+2026-10-01,Nissan,production,China,2027-12-01,Scenario (assumptions),32303,,,21182,43423
+2026-10-01,Nissan,production,China,2028-01-01,Scenario (assumptions),24850,,,16295,33405
+2026-10-01,Nissan,production,China,2028-02-01,Scenario (assumptions),21618,,,14175,29060
+2026-10-01,Nissan,production,China,2028-03-01,Scenario (assumptions),28749,,,18852,38646
+2026-10-01,Nissan,production,China,2028-04-01,Scenario (assumptions),25339,,,16616,34063
+2026-10-01,Nissan,production,China,2028-05-01,Scenario (assumptions),25351,,,16623,34078
+2026-10-01,Nissan,production,China,2028-06-01,Scenario (assumptions),29232,,,19168,39295
+2026-10-01,Nissan,production,China,2028-07-01,Scenario (assumptions),23341,,,15306,31377
+2026-10-01,Nissan,production,China,2028-08-01,Scenario (assumptions),22503,,,14756,30250
+2026-10-01,Nissan,production,China,2028-09-01,Scenario (assumptions),30917,,,20273,41561
+2026-10-01,Nissan,production,China,2028-10-01,Scenario (assumptions),30984,,,20317,41651
+2026-10-01,Nissan,production,Europe,2027-11-01,Scenario (assumptions),23168,,,17355,28981
+2026-10-01,Nissan,production,Europe,2027-12-01,Scenario (assumptions),19073,,,14288,23859
+2026-10-01,Nissan,production,Europe,2028-01-01,Scenario (assumptions),22783,,,17067,28500
+2026-10-01,Nissan,production,Europe,2028-02-01,Scenario (assumptions),23052,,,17268,28836
+2026-10-01,Nissan,production,Europe,2028-03-01,Scenario (assumptions),24316,,,18215,30418
+2026-10-01,Nissan,production,Europe,2028-04-01,Scenario (assumptions),18320,,,13723,22916
+2026-10-01,Nissan,production,Europe,2028-05-01,Scenario (assumptions),15926,,,11930,19923
+2026-10-01,Nissan,production,Europe,2028-06-01,Scenario (assumptions),22522,,,16871,28173
+2026-10-01,Nissan,production,Europe,2028-07-01,Scenario (assumptions),21939,,,16434,27444
+2026-10-01,Nissan,production,Europe,2028-08-01,Scenario (assumptions),16471,,,12338,20603
+2026-10-01,Nissan,production,Europe,2028-09-01,Scenario (assumptions),23721,,,17769,29673
+2026-10-01,Nissan,production,Europe,2028-10-01,Scenario (assumptions),23372,,,17508,29236
+2026-10-01,Nissan,production,Japan,2027-11-01,Scenario (assumptions),43894,,,30089,57699
+2026-10-01,Nissan,production,Japan,2027-12-01,Scenario (assumptions),42843,,,29369,56317
+2026-10-01,Nissan,production,Japan,2028-01-01,Scenario (assumptions),43458,,,29790,57126
+2026-10-01,Nissan,production,Japan,2028-02-01,Scenario (assumptions),46642,,,31973,61311
+2026-10-01,Nissan,production,Japan,2028-03-01,Scenario (assumptions),47718,,,32710,62725
+2026-10-01,Nissan,production,Japan,2028-04-01,Scenario (assumptions),42687,,,29261,56112
+2026-10-01,Nissan,production,Japan,2028-05-01,Scenario (assumptions),40360,,,27667,53054
+2026-10-01,Nissan,production,Japan,2028-06-01,Scenario (assumptions),47366,,,32469,62263
+2026-10-01,Nissan,production,Japan,2028-07-01,Scenario (assumptions),48229,,,33061,63397
+2026-10-01,Nissan,production,Japan,2028-08-01,Scenario (assumptions),36044,,,24708,47380
+2026-10-01,Nissan,production,Japan,2028-09-01,Scenario (assumptions),48792,,,33447,64137
+2026-10-01,Nissan,production,Japan,2028-10-01,Scenario (assumptions),47894,,,32831,62957
+2026-10-01,Nissan,production,North America,2027-11-01,Scenario (assumptions),85165,,,62511,107820
+2026-10-01,Nissan,production,North America,2027-12-01,Scenario (assumptions),70970,,,52092,89849
+2026-10-01,Nissan,production,North America,2028-01-01,Scenario (assumptions),85860,,,63021,108700
+2026-10-01,Nissan,production,North America,2028-02-01,Scenario (assumptions),91525,,,67179,115871
+2026-10-01,Nissan,production,North America,2028-03-01,Scenario (assumptions),98092,,,71999,124186
+2026-10-01,Nissan,production,North America,2028-04-01,Scenario (assumptions),84370,,,61927,106813
+2026-10-01,Nissan,production,North America,2028-05-01,Scenario (assumptions),92434,,,67846,117022
+2026-10-01,Nissan,production,North America,2028-06-01,Scenario (assumptions),92955,,,68228,117681
+2026-10-01,Nissan,production,North America,2028-07-01,Scenario (assumptions),79728,,,58520,100936
+2026-10-01,Nissan,production,North America,2028-08-01,Scenario (assumptions),95520,,,70111,120929
+2026-10-01,Nissan,production,North America,2028-09-01,Scenario (assumptions),93435,,,68581,118289
+2026-10-01,Nissan,production,North America,2028-10-01,Scenario (assumptions),92042,,,67559,116526
+2026-10-01,Nissan,production,Rest of the world,2027-11-01,Scenario (assumptions),22175,,,15156,29194
+2026-10-01,Nissan,production,Rest of the world,2027-12-01,Scenario (assumptions),20910,,,14291,27528
+2026-10-01,Nissan,production,Rest of the world,2028-01-01,Scenario (assumptions),18489,,,12637,24340
+2026-10-01,Nissan,production,Rest of the world,2028-02-01,Scenario (assumptions),18708,,,12786,24629
+2026-10-01,Nissan,production,Rest of the world,2028-03-01,Scenario (assumptions),21110,,,14429,27792
+2026-10-01,Nissan,production,Rest of the world,2028-04-01,Scenario (assumptions),17898,,,12233,23563
+2026-10-01,Nissan,production,Rest of the world,2028-05-01,Scenario (assumptions),17585,,,12019,23151
+2026-10-01,Nissan,production,Rest of the world,2028-06-01,Scenario (assumptions),19566,,,13373,25759
+2026-10-01,Nissan,production,Rest of the world,2028-07-01,Scenario (assumptions),19395,,,13256,25534
+2026-10-01,Nissan,production,Rest of the world,2028-08-01,Scenario (assumptions),18802,,,12851,24753
+2026-10-01,Nissan,production,Rest of the world,2028-09-01,Scenario (assumptions),19841,,,13561,26121
+2026-10-01,Nissan,production,Rest of the world,2028-10-01,Scenario (assumptions),19735,,,13489,25982
+2026-10-01,Toyota,sales,Japan,2027-11-01,Scenario (assumptions),128768,,,102060,155477
+2026-10-01,Toyota,sales,Japan,2027-12-01,Scenario (assumptions),107808,,,85447,130169
+2026-10-01,Toyota,sales,Japan,2028-01-01,Scenario (assumptions),122686,,,97238,148133
+2026-10-01,Toyota,sales,Japan,2028-02-01,Scenario (assumptions),124276,,,98499,150053
+2026-10-01,Toyota,sales,Japan,2028-03-01,Scenario (assumptions),140298,,,111197,169398
+2026-10-01,Toyota,sales,Japan,2028-04-01,Scenario (assumptions),134985,,,106987,162983
+2026-10-01,Toyota,sales,Japan,2028-05-01,Scenario (assumptions),123273,,,97704,148841
+2026-10-01,Toyota,sales,Japan,2028-06-01,Scenario (assumptions),135979,,,107774,164183
+2026-10-01,Toyota,sales,Japan,2028-07-01,Scenario (assumptions),136579,,,108250,164908
+2026-10-01,Toyota,sales,Japan,2028-08-01,Scenario (assumptions),110204,,,87345,133062
+2026-10-01,Toyota,sales,Japan,2028-09-01,Scenario (assumptions),132292,,,104852,159731
+2026-10-01,Toyota,sales,Japan,2028-10-01,Scenario (assumptions),131225,,,104007,158444
+2026-10-01,Honda,sales,Japan,2027-11-01,Scenario (assumptions),48405,,,37473,59337
+2026-10-01,Honda,sales,Japan,2027-12-01,Scenario (assumptions),43560,,,33723,53398
+2026-10-01,Honda,sales,Japan,2028-01-01,Scenario (assumptions),48533,,,37572,59493
+2026-10-01,Honda,sales,Japan,2028-02-01,Scenario (assumptions),52702,,,40800,64605
+2026-10-01,Honda,sales,Japan,2028-03-01,Scenario (assumptions),70956,,,54931,86981
+2026-10-01,Honda,sales,Japan,2028-04-01,Scenario (assumptions),45224,,,35011,55438
+2026-10-01,Honda,sales,Japan,2028-05-01,Scenario (assumptions),42235,,,32697,51773
+2026-10-01,Honda,sales,Japan,2028-06-01,Scenario (assumptions),54002,,,41806,66198
+2026-10-01,Honda,sales,Japan,2028-07-01,Scenario (assumptions),56616,,,43830,69403
+2026-10-01,Honda,sales,Japan,2028-08-01,Scenario (assumptions),41155,,,31861,50450
+2026-10-01,Honda,sales,Japan,2028-09-01,Scenario (assumptions),53600,,,41495,65705
+2026-10-01,Honda,sales,Japan,2028-10-01,Scenario (assumptions),51347,,,39750,62943
+2026-10-01,Nissan,sales,Japan,2027-11-01,Scenario (assumptions),27822,,,22716,32927
+2026-10-01,Nissan,sales,Japan,2027-12-01,Scenario (assumptions),26745,,,21837,31653
+2026-10-01,Nissan,sales,Japan,2028-01-01,Scenario (assumptions),33478,,,27335,39621
+2026-10-01,Nissan,sales,Japan,2028-02-01,Scenario (assumptions),36854,,,30091,43617
+2026-10-01,Nissan,sales,Japan,2028-03-01,Scenario (assumptions),48624,,,39702,57547
+2026-10-01,Nissan,sales,Japan,2028-04-01,Scenario (assumptions),24837,,,20280,29395
+2026-10-01,Nissan,sales,Japan,2028-05-01,Scenario (assumptions),25087,,,20484,29690
+2026-10-01,Nissan,sales,Japan,2028-06-01,Scenario (assumptions),34548,,,28209,40888
+2026-10-01,Nissan,sales,Japan,2028-07-01,Scenario (assumptions),33735,,,27545,39925
+2026-10-01,Nissan,sales,Japan,2028-08-01,Scenario (assumptions),25776,,,21046,30506
+2026-10-01,Nissan,sales,Japan,2028-09-01,Scenario (assumptions),40047,,,32699,47396
+2026-10-01,Nissan,sales,Japan,2028-10-01,Scenario (assumptions),28421,,,23206,33636

@@ -3,8 +3,8 @@
 A business intelligence and forecasting tool for the sales team of an automotive supplier working with Japanese carmakers.
 
 **Status: work in progress.** The data of version 1 is collected and checked: Toyota, Honda and Nissan, monthly since
-January 2019. It is loaded in a database with five KPI queries, and the first analysis is done. The
-forecasts come next.
+January 2019. It is loaded in a database with five KPI queries, an analysis and tested forecasts. The
+product modules (C-Power and H2-Power) and the dashboard come next.
 
 ## Business problem
 
@@ -57,13 +57,31 @@ Last 12 months (November 2025 to October 2026), compared with 2019:
 
 The [market analysis](notebooks/01_market_analysis.ipynb) has the charts, the seasons and the alerts still unexplained.
 
+## Forecasts
+
+Four methods compete on the past: seasonal naive (same month of last year), ETS, SARIMA and one LightGBM model for all the
+series. One period chooses the model, a later one measures its error.
+
+| Test: forecasts made from October 2024 to October 2025 | Error for one month (MAPE) | Error on 12 months |
+|---|---|---|
+| **LightGBM (chosen)** | **14.1%** | **7.3%** |
+| Average of the three models | 14.7% | 8.3% |
+| Seasonal naive (method to beat) | 15.8% | 8.5% |
+| SARIMA | 17.1% | 10.8% |
+| ETS | 17.1% | 10.5% |
+
+The gain over the naive method is real in this test, but small and fragile. The
+[forecast notebook](notebooks/03_forecasts.ipynb) explains why, with the intervals, the scenarios over 24 months and the
+unusual months.
+
 ## Monthly update
 
 ```bash
-python src/update.py
+python src/update.py     # data, quality checks, database
+python src/forecast.py   # forecasts, scenarios, unusual months
 ```
 
-This one command downloads the new files, rebuilds the clean data and the database, records revised figures and prints
+The first command downloads the new files, rebuilds the clean data and the database, records revised figures and prints
 the result of the quality checks. Add `--offline` to work with the files already downloaded.
 
 Data by powertrain comes from the Japan Automobile Dealers Association (JADA), which does not allow its figures to be

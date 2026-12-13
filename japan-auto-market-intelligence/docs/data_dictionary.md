@@ -50,12 +50,28 @@ New passenger cars registered in Japan since January 2022, for every maker, from
 
 Kei cars are excluded. Cars built abroad, including by Japanese makers, are under the maker `Imported`.
 
+## `data/processed/forecasts.csv`
+
+Forecasts after `last_known_month`, for 24 months. Production by maker and region, and sales in Japan.
+
+| Column | Meaning |
+|---|---|
+| `method` | The chosen model for months 1 to 12, `Scenario (assumptions)` for months 13 to 24 |
+| `central` | Central forecast, in vehicles |
+| `interval_low`, `interval_high` | 80% interval for one month, first year only |
+| `low_scenario`, `high_scenario` | Use them for yearly totals, not for one month |
+
+The assumptions are written at the top of `src/forecast.py`: the second year repeats the first one, the error grows like the
+square root of time, and one-off events (type `one-off` in `series_breaks.csv`) are replaced by their usual level.
+
 ## Other files
 
 | File | Content |
 |---|---|
 | `data/processed/source_log.csv` | Every downloaded file: publisher, address, date, size and fingerprint (SHA-256) |
 | `data/processed/revisions.csv` | Every figure changed between two releases: old and new value, with both files |
+| `data/processed/model_scores.csv` | Error of each model, on the selection and the test periods |
+| `data/processed/anomalies.csv` | Unusual months: real and expected figures, and the known event if there is one |
 | `data/processed/quality_report.csv` | Result of the checks at the last update |
 | `data/reference/series_breaks.csv` | Known breaks, written by hand. With their sources. The start of the COVID-19 and semiconductor periods is indicative |
 

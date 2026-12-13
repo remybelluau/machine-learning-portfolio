@@ -1,0 +1,11 @@
+block,model,mae,mape,error_12_months_pct,chosen
+selection,Average of the three models,17344.48,19.31,14.34,False
+selection,ETS,19235.68,21.82,16.76,False
+selection,LightGBM,17575.43,19.1,13.24,True
+selection,SARIMA,21166.09,23.45,18.43,False
+selection,Seasonal naive,18435.93,21.1,12.48,False
+test,Average of the three models,10414.78,14.67,8.34,False
+test,ETS,12719.79,17.13,10.46,False
+test,LightGBM,8943.98,14.09,7.27,True
+test,SARIMA,13040.88,17.06,10.83,False
+test,Seasonal naive,9576.51,15.75,8.47,False

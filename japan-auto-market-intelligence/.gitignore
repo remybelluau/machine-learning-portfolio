@@ -29,6 +29,9 @@ data/raw/*
 *.duckdb
 *.duckdb.wal
 
+# Rebuilt by src/forecast.py (about 5 minutes)
+data/processed/backtest.csv
+
 # Temporary files of Power BI
 *.pbix.tmp
 

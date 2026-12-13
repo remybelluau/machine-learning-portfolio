@@ -1,10 +1,13 @@
 start,end,maker,indicator,region,type,cause,source
+2019-10-01,2019-10-01,All,sales,Japan,context,"Typhoons Faxai and Hagibis, and increase of the consumption tax",https://www.nippon.com/en/japan-data/h00628/new-vehicle-sales-in-japan-down-for-first-time-in-three-years.html
 2020-02-01,2021-06-01,All,all,all,context,"COVID-19: plants and dealers closed, then a rebound compared with the same months of 2020","Dates are indicative, read on the data. Cause: https://global.toyota/en/company/profile/production-sales-figures/202303.html"
 2021-07-01,2023-09-01,All,all,all,context,"Shortage of semiconductors and other parts, then catch-up","Start is indicative, read on the data. End: Toyota still explains the growth of April-September 2023 by the end of the shortage, https://global.toyota/en/company/profile/production-sales-figures/202309.html"
 2022-01-01,2022-12-01,Honda,production,Europe,structure,No more production in Europe: the row disappears from the Honda file in 2022,honda/honda_202610.xlsx
 2022-01-01,2022-12-01,Nissan,production,Europe,structure,Production in Spain falls to zero,nissan/nissan_202212.pdf
 2022-10-01,2023-09-01,Nissan,production,China,method,DFAC (Dongfeng Automobile) is no longer consolidated from October 2022,nissan/nissan_202212.pdf
 2025-08-01,2026-07-01,Nissan,production,Rest of the world,method,Renault models built in the Indian plant are no longer counted from August 2025,https://www.nissan-global.com/JP/IR/PERFORMANCE/ASSETS/2026/PDF/Nissan_Sales_202608.pdf
-2025-10-01,2025-11-01,Honda,production,North America,context,"Shortage of Nexperia chips: output cut in Canada, plant stopped in Mexico from 28 October",https://www.ttnews.com/articles/carmakers-chip-shortage
+2025-10-01,2025-11-01,Honda,production,North America,one-off,"Shortage of Nexperia chips: output cut in Canada, plant stopped in Mexico from 28 October",https://www.ttnews.com/articles/carmakers-chip-shortage
 2026-04-01,2026-10-01,Honda,production,China,context,Buyers move from petrol cars to electric and plug-in cars of Chinese brands (analysis by the press),https://chinaevhome.com/2026/10/30/japanese-automakers-china-output-drops-32-to-lowest-since-2008-in-apr-sep/
 2026-04-01,2026-10-01,Nissan,production,China,context,Buyers move from petrol cars to electric and plug-in cars of Chinese brands (analysis by the press),https://chinaevhome.com/2026/10/30/japanese-automakers-china-output-drops-32-to-lowest-since-2008-in-apr-sep/
+2026-01-01,2026-02-01,Toyota,production,North America,context,Change of model of the RAV4 (press),https://www.insidermonkey.com/blog/toyota-motor-tm-releases-january-2026-operating-data-1710136/
+2026-08-01,2026-08-01,Honda,production,Japan,one-off,Kumamoto earthquake of 28 July 2026: Saitama and Suzuka plants stopped for lack of parts,https://global.honda/en/investors/library/financialresult/main/010/teaserItems3/015/linkList/03/link/FYE202703_1Q_financial_presentation_script_e_1.pdf

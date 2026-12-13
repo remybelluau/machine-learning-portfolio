@@ -37,6 +37,10 @@ POWERTRAIN_FILE = LOCAL_DIR / "japan_powertrain.csv"
 POWERTRAIN_QUALITY_FILE = LOCAL_DIR / "quality_report.csv"
 POWERTRAIN_REVISIONS_FILE = LOCAL_DIR / "japan_powertrain_revisions.csv"
 
+BACKTEST_FILE = PROCESSED_DIR / "backtest.csv"  # rebuilt by src/forecast.py, not in Git
+SCORES_FILE = PROCESSED_DIR / "model_scores.csv"
+FORECASTS_FILE = PROCESSED_DIR / "forecasts.csv"
+ANOMALIES_FILE = PROCESSED_DIR / "anomalies.csv"
 DATABASE_FILE = PROCESSED_DIR / "auto_market.duckdb"  # rebuilt from the CSV files, not in Git
 
 # --- Toyota ------------------------------------------------------------------

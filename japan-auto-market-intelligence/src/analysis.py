@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 from statsmodels.tsa.seasonal import STL
 
-from config import JAPAN, MAKERS, POWERTRAIN_FILE, PRODUCTION_REGIONS, VOLUMES_FILE
+from config import BREAKS_FILE, JAPAN, MAKERS, POWERTRAIN_FILE, PRODUCTION_REGIONS, VOLUMES_FILE
 
 
 def load_volumes() -> pd.DataFrame:
@@ -17,6 +17,16 @@ def load_powertrain() -> pd.DataFrame:
     if not POWERTRAIN_FILE.exists():
         raise FileNotFoundError("JADA data is not in Git: run python src/update.py first.")
     return pd.read_csv(POWERTRAIN_FILE, parse_dates=["month", "edition"])
+
+
+def load_breaks() -> pd.DataFrame:
+    """Known events and changes of method."""
+    return pd.read_csv(BREAKS_FILE, parse_dates=["start", "end"])
+
+
+def market_shocks(breaks: pd.DataFrame) -> pd.DataFrame:
+    """Events that disturbed every carmaker, indicator and region."""
+    return breaks[(breaks[["maker", "indicator", "region"]].isin(["All", "all"])).all(axis=1)]
 
 
 def monthly(volumes: pd.DataFrame, indicator: str, by: str | list[str], region: str | None = None) -> pd.DataFrame:
@@ -71,3 +81,17 @@ def export_share(volumes: pd.DataFrame) -> pd.DataFrame:
     """Exports as % of production in Japan, over the last 12 months."""
     built = rolling_year(monthly(volumes, "production", "maker", JAPAN))
     return 100 * rolling_year(monthly(volumes, "exports", "maker")) / built
+
+
+def forecast_series(volumes: pd.DataFrame) -> pd.DataFrame:
+    """Series to forecast: production by maker and region, and sales in Japan.
+
+    Honda no longer builds cars in Europe: this series is left out.
+    """
+    production = monthly(volumes, "production", ["maker", "region"])
+    production = production.loc[:, production.iloc[-12:].min() > 0]
+    production.columns = [f"{maker} | production | {region}" for maker, region in production]
+    sales = monthly(volumes, "sales", "maker").add_suffix(" | sales | Japan")
+    order = {maker: number for number, maker in enumerate(MAKERS)}
+    both = pd.concat([production, sales], axis=1).astype(float)
+    return both[sorted(both, key=lambda name: (name.split(" | ")[1], order[name.split(" | ")[0]]))]

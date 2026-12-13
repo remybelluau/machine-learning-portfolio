@@ -154,3 +154,56 @@ def plot_mix(share: pd.DataFrame, title: str, subtitle: str) -> plt.Figure:
     ax.legend(loc="center left", bbox_to_anchor=(1.0, 0.5), frameon=False, reverse=True)
     _title(fig, title, subtitle)
     return fig
+
+
+def plot_model_errors(errors: pd.Series, chosen: str, title: str, subtitle: str) -> plt.Figure:
+    """One bar per model, the chosen one in blue."""
+    errors = errors.sort_values(ascending=False)
+    fig, ax = plt.subplots(figsize=(10, 3.2))
+    bars = ax.barh(errors.index, errors, height=0.6, color=["#257de0" if name == chosen else AXIS for name in errors.index])
+    ax.bar_label(bars, fmt="%.1f%%", padding=5, color=INK)
+    ax.grid(False)
+    ax.set_xticks([])
+    ax.spines["bottom"].set_visible(False)
+    ax.tick_params(axis="y", labelcolor=INK)
+    _title(fig, title, subtitle)
+    return fig
+
+
+def plot_forecasts(history: pd.DataFrame, forecasts: pd.DataFrame, region: str, title: str, subtitle: str) -> plt.Figure:
+    """Production of a region: past (line), forecast (dashes) and interval (band)."""
+    fig, axes = plt.subplots(len(MAKER_COLORS), 1, figsize=(10, 7), sharex=True)
+    for ax, (maker, color) in zip(axes, MAKER_COLORS.items()):
+        past = history[f"{maker} | production | {region}"]
+        table = forecasts[(forecasts["maker"] == maker) & (forecasts["indicator"] == "production")
+                          & (forecasts["region"] == region) & forecasts["interval_low"].notna()].set_index("month")
+        ax.fill_between(table.index, table["interval_low"], table["interval_high"], color=color, alpha=0.2, linewidth=0)
+        ax.plot(past, color=color, linewidth=1.8)
+        # Start from the last known month, so that the two lines meet
+        ax.plot([past.index[-1], *table.index], [past.iloc[-1], *table["central"]], color=color, linewidth=1.8,
+                linestyle=(0, (3, 1.5)))
+        ax.axvline(past.index[-1], color=AXIS, linewidth=1)
+        ax.set_title(maker)
+        ax.set_ylim(0, max(past.max(), table["interval_high"].max()) * 1.08)
+        ax.yaxis.set_major_formatter(FuncFormatter(_thousands))
+    axes[0].text(history.index[-1], 0.04, " Forecast", transform=axes[0].get_xaxis_transform(), color=MUTED, fontsize=9)
+    _title(fig, title, subtitle)
+    return fig
+
+
+def plot_scenarios(change: pd.DataFrame, title: str, subtitle: str) -> plt.Figure:
+    """Low, central and high change (%) of each series, as a range."""
+    fig, ax = plt.subplots(figsize=(10, 0.36 * len(change) + 1.3))
+    for position, row in enumerate(change.iloc[::-1].itertuples()):
+        color = MAKER_COLORS[row.Index.split(" - ")[0]]
+        ax.plot([row.low, row.high], [position, position], color=color, linewidth=5, alpha=0.3, solid_capstyle="round")
+        ax.plot(row.central, position, "o", color=color, markersize=8, markeredgecolor="white", markeredgewidth=1.5)
+        ax.annotate(f"{round(row.central) or 0:+d}%", (row.high, position), xytext=(9, 0), textcoords="offset points", va="center")
+    ax.axvline(0, color=MUTED, linewidth=1)
+    ax.set_yticks(range(len(change)), change.index[::-1])
+    ax.tick_params(axis="y", labelcolor=INK)
+    ax.grid(axis="y", visible=False)
+    ax.grid(axis="x", visible=True)
+    ax.xaxis.set_major_formatter(FuncFormatter(lambda value, _: f"{value:+g}%" if value else "0"))
+    _title(fig, title, subtitle)
+    return fig
