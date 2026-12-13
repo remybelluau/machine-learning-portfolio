@@ -6,12 +6,29 @@ shrines, small parks, local shops) and few signs of tourism.
 
 It does not predict fashion: it gives a transparent score, to choose which areas are worth a visit on foot.
 
-## Steps
+## Why everyday life
 
-1. **Done:** count the places within 600 m of each of the 597 stations of Tokyo.
-2. Build a score of character, with a few themes.
-3. Add signs of interest (visitor survey, Wikipedia) and of competition (tours already sold).
-4. Check the best areas on site.
+In the 2025 national survey, visitors want less shopping on their next trip (French: 91% did it, 52% want it again). About
+half of French and American visitors want to experience everyday life in Japan. So the score looks for signs of local life:
+shopping streets, fresh food shops, public baths, independent cafés and bars, small shops.
+
+## Method
+
+1. Count the places within 600 m of each of the 597 stations of Tokyo, without the chains.
+2. Turn the counts into four themes of equal weight, then take away points where hotels, attractions or souvenir shops are
+   already numerous.
+3. Group the stations closer than 900 m, and keep the best one.
+4. **Test the choices.** The weights are an opinion, so the ranking is computed 1,000 times with other weights, penalties
+   and walking distances. `stability` is the share of these versions where the area stays in the first 30.
+
+## First result
+
+13 of the first 30 areas stay in the first 30 in at least 80% of the versions: Zoshiki, Ogikubo, Ookayama, Kumanomae,
+Kagurazaka, Asagaya, Koiwa, Koenji, Ochiai, Kanamachi, Hirai, Wakabayashi and Keisei Tateishi. The rest of the order should
+not be taken literally. The full table is in `data/processed/area_scores.csv`.
+
+Kagurazaka and Koenji are already known to many travellers: the map does not see that. The next step is to count the tours
+already sold in each area, then to check the best ones on foot.
 
 ## Run it
 
@@ -19,16 +36,18 @@ It does not predict fashion: it gives a transparent score, to choose which areas
 pip install -r requirements.txt
 python src/download_osm.py
 python src/count_places.py
+python src/score_areas.py
 ```
 
 ## Limits
 
-- OpenStreetMap is drawn by volunteers: a place that nobody has added does not exist in the table.
-- Distances are as the crow flies, not walking distances.
-- Chains are left out of cafés and bookshops: a brand, or a name found at least 4 times in Tokyo.
-- The islands and the western mountains of Tokyo are not covered.
+- The score says where to look, not what will become fashionable: nothing here has been checked against real bookings.
+- OpenStreetMap is drawn by volunteers: a place that nobody has added does not exist in the table, and a closed one may stay.
+- Few hotels does not mean few visitors.
+- Distances are as the crow flies. The islands and the western mountains of Tokyo are not covered.
+- Chains are a brand, or a name found at least 4 times in Tokyo.
 
 ## Source
 
-© [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, downloaded in December 2026. The table
-`data/processed/stations.csv` is available under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/).
+© [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, downloaded in December 2026. The tables of
+`data/processed` are available under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/).

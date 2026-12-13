@@ -4,7 +4,7 @@ Usage: python src/count_places.py   (after download_osm.py)
 
 Output (data/processed/stations.csv), one row per station:
     station, station_ja, lat, lon
-    one column per kind of place of config.PLACES (chains are left out of cafes and bookshops)
+    one column per kind of place of config.PLACES (without the chains for the kinds of config.WITHOUT_CHAINS)
     chain_cafes     cafes that belong to a chain
 """
 
@@ -67,13 +67,22 @@ def find_chains(places: pd.DataFrame) -> pd.Series:
     return places["brand"].notna() | (count >= CHAIN_SHOPS)
 
 
-def count_places() -> pd.DataFrame:
-    """Build the table of the stations and save it."""
+def name_streets(places: pd.DataFrame) -> pd.Series:
+    """Name of the shopping street: the map cuts a street in pieces, with signs and offices around."""
+    return places["name"].str.extract(r"^(.*?(?:商店街|商店会|商栄会))")[0].str.replace(r"\s", "", regex=True)
+
+
+def count_places(radius: int = WALK_METRES) -> pd.DataFrame:
+    """Count every kind of place around each station."""
     found = json.loads(RAW_FILE.read_text(encoding="utf-8"))
     stations = merge_stations(read_places(found["stations"]))
     for kind in PLACES:
         places = read_places(found[kind])
-        near = measure_distances(stations, places) <= WALK_METRES
+        near = measure_distances(stations, places) <= radius
+        if kind == "shopping_streets":
+            streets = name_streets(places)
+            stations[kind] = [streets[row].nunique() for row in near]
+            continue
         if kind in WITHOUT_CHAINS:
             chain = find_chains(places).to_numpy()
             if kind == "cafes":
@@ -82,12 +91,17 @@ def count_places() -> pd.DataFrame:
         stations[kind] = near.sum(axis=1)
     if stations.duplicated(["station_ja", "lat", "lon"]).any() or stations.isna().any().any():
         raise ValueError("Duplicated station or missing value")
+    return stations
+
+
+def save_stations() -> None:
+    """Save the table used by score_areas.py."""
+    stations = count_places()
     STATIONS_FILE.parent.mkdir(parents=True, exist_ok=True)
     stations[["lat", "lon"]] = stations[["lat", "lon"]].round(5)
     stations.to_csv(STATIONS_FILE, index=False, encoding="utf-8")
     print(f"{len(stations)} stations -> {STATIONS_FILE}")
-    return stations
 
 
 if __name__ == "__main__":
-    count_places()
+    save_stations()
