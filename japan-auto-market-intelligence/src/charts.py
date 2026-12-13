@@ -207,3 +207,40 @@ def plot_scenarios(change: pd.DataFrame, title: str, subtitle: str) -> plt.Figur
     ax.xaxis.set_major_formatter(FuncFormatter(lambda value, _: f"{value:+g}%" if value else "0"))
     _title(fig, title, subtitle)
     return fig
+
+
+def plot_before_after(table: pd.DataFrame, title: str, subtitle: str) -> plt.Figure:
+    """Share one year ago (hollow dot) and today (full dot), one line per market."""
+    fig, ax = plt.subplots(figsize=(10, 0.36 * len(table) + 1.3))
+    for position, row in enumerate(table.iloc[::-1].itertuples()):
+        color = MAKER_COLORS[row.Index.split(" - ")[0]]
+        ax.plot([row.before, row.today], [position, position], color=color, linewidth=2, alpha=0.5)
+        ax.plot(row.before, position, "o", markersize=8, color="white", markeredgecolor=color, markeredgewidth=1.8)
+        ax.plot(row.today, position, "o", markersize=8, color=color)
+        ax.annotate(f"{row.today:.1f}%", (max(row.before, row.today), position), xytext=(10, 0),
+                    textcoords="offset points", va="center")
+    ax.set_yticks(range(len(table)), table.index[::-1])
+    ax.tick_params(axis="y", labelcolor=INK)
+    ax.grid(axis="y", visible=False)
+    ax.grid(axis="x", visible=True)
+    ax.set_xlim(left=0)
+    ax.margins(x=0.08)
+    ax.xaxis.set_major_formatter(FuncFormatter(_percent))
+    _title(fig, title, subtitle)
+    return fig
+
+
+def plot_changes(change: pd.Series, title: str, subtitle: str) -> plt.Figure:
+    """Gains and losses in units, from the largest gain to the largest loss."""
+    change = change.sort_values()
+    fig, ax = plt.subplots(figsize=(10, 0.36 * len(change) + 1.2))
+    bars = ax.barh(change.index, change, height=0.6, color=["#257de0" if value > 0 else "#ec4647" for value in change])
+    ax.bar_label(bars, labels=[f"{value / 1000:+,.0f}k" for value in change], padding=5, color=INK)
+    ax.axvline(0, color=MUTED, linewidth=1)
+    ax.grid(False)
+    ax.set_xticks([])
+    ax.margins(x=0.1)
+    ax.spines["bottom"].set_visible(False)
+    ax.tick_params(axis="y", labelcolor=INK)
+    _title(fig, title, subtitle)
+    return fig

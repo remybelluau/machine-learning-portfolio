@@ -41,6 +41,10 @@ BACKTEST_FILE = PROCESSED_DIR / "backtest.csv"  # rebuilt by src/forecast.py, no
 SCORES_FILE = PROCESSED_DIR / "model_scores.csv"
 FORECASTS_FILE = PROCESSED_DIR / "forecasts.csv"
 ANOMALIES_FILE = PROCESSED_DIR / "anomalies.csv"
+MIX_FILE = PROCESSED_DIR / "powertrain_mix.csv"
+CPOWER_FILE = PROCESSED_DIR / "cpower_demand.csv"
+CPOWER_ASSUMPTIONS_FILE = REFERENCE_DIR / "cpower_assumptions.csv"
+SCR_FILE = LOCAL_DIR / "scr_demand_japan.csv"  # uses JADA data, not in Git
 DATABASE_FILE = PROCESSED_DIR / "auto_market.duckdb"  # rebuilt from the CSV files, not in Git
 
 # --- Toyota ------------------------------------------------------------------

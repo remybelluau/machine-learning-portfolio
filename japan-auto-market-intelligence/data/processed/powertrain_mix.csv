@@ -1,0 +1,29 @@
+maker,market,period,start,end,sales,without_tank,plug_in_hybrid,detail,source_file,without_tank_pct,plug_in_hybrid_pct
+Toyota,Japan,recent,2026-04-01,2026-10-01,932483,20665,19044,Japan,toyota/toyota_202610.xlsx,2.22,2.04
+Toyota,North America,recent,2026-04-01,2026-10-01,5006618,249577,135055,Average of all markets outside Japan,toyota/toyota_202610.xlsx,4.98,2.7
+Toyota,Europe,recent,2026-04-01,2026-10-01,5006618,249577,135055,Average of all markets outside Japan,toyota/toyota_202610.xlsx,4.98,2.7
+Toyota,China,recent,2026-04-01,2026-10-01,5006618,249577,135055,Average of all markets outside Japan,toyota/toyota_202610.xlsx,4.98,2.7
+Toyota,Rest of the world,recent,2026-04-01,2026-10-01,5006618,249577,135055,Average of all markets outside Japan,toyota/toyota_202610.xlsx,4.98,2.7
+Toyota,Japan,year_before,2025-04-01,2025-10-01,851473,1649,12441,Japan,toyota/toyota_202610.xlsx,0.19,1.46
+Toyota,North America,year_before,2025-04-01,2025-10-01,5338232,118587,98814,Average of all markets outside Japan,toyota/toyota_202610.xlsx,2.22,1.85
+Toyota,Europe,year_before,2025-04-01,2025-10-01,5338232,118587,98814,Average of all markets outside Japan,toyota/toyota_202610.xlsx,2.22,1.85
+Toyota,China,year_before,2025-04-01,2025-10-01,5338232,118587,98814,Average of all markets outside Japan,toyota/toyota_202610.xlsx,2.22,1.85
+Toyota,Rest of the world,year_before,2025-04-01,2025-10-01,5338232,118587,98814,Average of all markets outside Japan,toyota/toyota_202610.xlsx,2.22,1.85
+Honda,Japan,recent,2026-04-01,2026-10-01,354875,15100,0,Japan,honda/honda_202610.xlsx,4.26,0.0
+Honda,North America,recent,2026-04-01,2026-10-01,1053809,11753,0,North America,honda/honda_202610.xlsx,1.12,0.0
+Honda,Europe,recent,2026-04-01,2026-10-01,49359,1708,2153,Europe,honda/honda_202610.xlsx,3.46,4.36
+Honda,China,recent,2026-04-01,2026-10-01,190164,3312,593,China,honda/honda_202610.xlsx,1.74,0.31
+Honda,Rest of the world,recent,2026-04-01,2026-10-01,276498,552,0,Rest of the world,honda/honda_202610.xlsx,0.2,0.0
+Honda,Japan,year_before,2025-04-01,2025-10-01,342010,7043,0,Japan,honda/honda_202610.xlsx,2.06,0.0
+Honda,North America,year_before,2025-04-01,2025-10-01,977821,35834,0,North America,honda/honda_202610.xlsx,3.66,0.0
+Honda,Europe,year_before,2025-04-01,2025-10-01,50458,1352,2604,Europe,honda/honda_202610.xlsx,2.68,5.16
+Honda,China,year_before,2025-04-01,2025-10-01,370856,9813,4067,China,honda/honda_202610.xlsx,2.65,1.1
+Honda,Rest of the world,year_before,2025-04-01,2025-10-01,282465,365,0,Rest of the world,honda/honda_202610.xlsx,0.13,0.0
+Nissan,Japan,recent,2026-04-01,2026-10-01,129119,12074,0,"Models sold in Japan, without kei cars",nissan/nissan_202610.xlsx,9.35,0.0
+Nissan,Japan,year_before,2025-04-01,2025-10-01,126990,2349,0,"Models sold in Japan, without kei cars",nissan/nissan_202610.xlsx,1.85,0.0
+Nissan,North America,recent,2026-04-01,2026-10-01,541019,1962,1872,Models sold in the United States,nissan/nissan_202610.xlsx,0.36,0.35
+Nissan,North America,year_before,2025-04-01,2025-10-01,511035,13137,0,Models sold in the United States,nissan/nissan_202610.xlsx,2.57,0.0
+Nissan,Europe,recent,2026-04-01,2026-10-01,155203,21749,0,Models sold in Europe,nissan/nissan_202610.xlsx,14.01,0.0
+Nissan,Europe,year_before,2025-04-01,2025-10-01,170174,7555,0,Models sold in Europe,nissan/nissan_202610.xlsx,4.44,0.0
+Nissan,China,recent,2026-01-01,2026-10-01,335363,28310,30958,Models sold in China,nissan/nissan_202610.xlsx,8.44,9.23
+Nissan,China,year_before,2025-01-01,2025-10-01,524993,49401,3048,Models sold in China,nissan/nissan_202610.xlsx,9.41,0.58

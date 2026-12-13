@@ -1,0 +1,11 @@
+parameter,value,type,explanation
+fuel_tank_per_petrol,1,fact,One standard fuel tank per car with a combustion engine
+fuel_tank_per_diesel,1,fact,One standard fuel tank per car with a combustion engine
+fuel_tank_per_HEV,1,assumption,"A hybrid runs its engine often, so it keeps a standard tank. Mild hybrids are counted the same way"
+pressurised_tank_per_PHEV,1,assumption,"The engine can stay off for days, so the tank must hold the fuel vapour under pressure (principle described in US patent 8447494). Every plug-in hybrid is supposed to have one"
+tank_per_BEV_or_FCEV,0,fact,No petrol or diesel on board
+scr_per_diesel,1,assumption,"Toyota presents urea SCR on its GD diesel engine (https://global.toyota/en/detail/8348091/). We suppose that every diesel passenger car sold in Japan has one"
+pace_stable,0,assumption,The share of electric and plug-in cars stays at its level of today
+pace_central,0.5,assumption,It gains half of the points gained over the last year. Middle way between the two other cases (choice made for version 1)
+pace_fast,1,assumption,It gains as many points as over the last year
+nissan_rest_of_world_without_tank,0,assumption,Nissan does not publish its models for these countries. Each point of share would change the demand by 1%

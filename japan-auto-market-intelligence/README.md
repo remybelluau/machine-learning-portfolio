@@ -3,8 +3,8 @@
 A business intelligence and forecasting tool for the sales team of an automotive supplier working with Japanese carmakers.
 
 **Status: work in progress.** The data of version 1 is collected and checked: Toyota, Honda and Nissan, monthly since
-January 2019. It is loaded in a database with five KPI queries, an analysis and tested forecasts. The
-product modules (C-Power and H2-Power) and the dashboard come next.
+January 2019. It is loaded in a database with five KPI queries, an analysis, tested forecasts and
+the demand for fuel tanks. The hydrogen module (H2-Power) and the dashboard come next.
 
 ## Business problem
 
@@ -74,11 +74,25 @@ The gain over the naive method is real in this test, but small and fragile. The
 [forecast notebook](notebooks/03_forecasts.ipynb) explains why, with the intervals, the scenarios over 24 months and the
 unusual months.
 
+## C-Power: demand for fuel tanks
+
+The [C-Power notebook](notebooks/04_cpower_fuel_systems.ipynb) turns vehicles into parts, with the share of electric and
+plug-in cars published by each carmaker.
+
+| Toyota, Honda and Nissan, worldwide | Last 12 months (estimate) | Next 12 months (central) | Change |
+|---|---|---|---|
+| Standard fuel tanks | 14.7 million | 14.5 million | -1.5% |
+| Pressurised tanks (plug-in hybrids) | 305,000 | 327,000 | +7% |
+
+Over one year, the volume of cars matters far more than the pace of electric cars. Every assumption is in
+[one editable table](data/reference/cpower_assumptions.csv), marked as a fact or an assumption.
+
 ## Monthly update
 
 ```bash
 python src/update.py     # data, quality checks, database
 python src/forecast.py   # forecasts, scenarios, unusual months
+python src/cpower.py     # demand for fuel tanks
 ```
 
 The first command downloads the new files, rebuilds the clean data and the database, records revised figures and prints

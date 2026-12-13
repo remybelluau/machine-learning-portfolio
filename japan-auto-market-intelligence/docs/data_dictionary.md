@@ -64,6 +64,25 @@ Forecasts after `last_known_month`, for 24 months. Production by maker and regio
 The assumptions are written at the top of `src/forecast.py`: the second year repeats the first one, the error grows like the
 square root of time, and one-off events (type `one-off` in `series_breaks.csv`) are replaced by their usual level.
 
+## `data/processed/powertrain_mix.csv`
+
+Share of cars without a fuel tank and of plug-in hybrids, by maker and market, from the files of the carmakers. Two periods:
+`recent` (year to date) and `year_before` (same months). Toyota gives one average for all the markets outside Japan. For
+Nissan, each model is classified in `data/reference/nissan_models.csv`; kei cars are left out in Japan.
+
+## `data/processed/cpower_demand.csv`
+
+Parts needed by the carmakers (not the sales of one supplier), by month, maker and region of production.
+
+| Column | Meaning |
+|---|---|
+| `product` | `Fuel tank` or `Pressurised fuel tank` |
+| `volume_scenario` | `low`, `central`, `high`: volumes of the forecasts |
+| `electrification_scenario` | `stable`, `central`, `fast`: pace of electric and plug-in cars |
+| `units` | Number of parts. **Always choose one scenario of each type before adding up** |
+
+SCR systems are only estimated for diesel passenger cars sold in Japan, in `data/processed/local/` (JADA data, not in Git).
+
 ## Other files
 
 | File | Content |
@@ -73,6 +92,8 @@ square root of time, and one-off events (type `one-off` in `series_breaks.csv`) 
 | `data/processed/model_scores.csv` | Error of each model, on the selection and the test periods |
 | `data/processed/anomalies.csv` | Unusual months: real and expected figures, and the known event if there is one |
 | `data/processed/quality_report.csv` | Result of the checks at the last update |
+| `data/reference/cpower_assumptions.csv` | Parts per car and pace of electrification: editable, each line is a fact or an assumption |
+| `data/reference/nissan_models.csv` | Nissan models that are electric or plug-in, with the source |
 | `data/reference/series_breaks.csv` | Known breaks, written by hand. With their sources. The start of the COVID-19 and semiconductor periods is indicative |
 
 ## Checks made at every update
