@@ -268,3 +268,20 @@ def plot_curves(table: pd.DataFrame, colors: list[str], title: str, subtitle: st
     ax.set_xlim(table.index.min(), table.index.max() + 0.14 * (table.index.max() - table.index.min()))
     _title(fig, title, subtitle)
     return fig
+
+
+def plot_production_outlook(history: pd.Series, outlook: pd.DataFrame, maker: str) -> plt.Figure:
+    """Monthly production of one carmaker, then the next 12 months with the two scenarios."""
+    fig, ax = plt.subplots(figsize=(10, 3.6))
+    color = MAKER_COLORS[maker]
+    joined = pd.concat([history.iloc[-1:], outlook["central"]])
+    ax.plot(history.index, history, color=color, linewidth=2, label="Published")
+    ax.plot(joined.index, joined, color=color, linewidth=2, linestyle=(0, (4, 2)), label="Central forecast")
+    ax.fill_between(outlook.index, outlook["low_scenario"], outlook["high_scenario"], color=color, alpha=0.15,
+                    linewidth=0, label="Low to high scenario")
+    ax.set_ylim(bottom=0)
+    ax.yaxis.set_major_formatter(FuncFormatter(_thousands))
+    ax.legend(loc="lower left", ncols=3, frameon=False)
+    _title(fig, f"{maker}: vehicles built each month, all regions",
+           "The two scenarios suppose that every region goes up, or down, at the same time.")
+    return fig

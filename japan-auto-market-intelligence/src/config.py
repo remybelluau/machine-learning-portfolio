@@ -49,6 +49,7 @@ H2POWER_FILE = PROCESSED_DIR / "h2power_demand.csv"
 ELECTRIFIED_HISTORY_FILE = PROCESSED_DIR / "toyota_electrified_history.csv"
 H2POWER_ASSUMPTIONS_FILE = REFERENCE_DIR / "h2power_assumptions.csv"
 HYBRID_HISTORY_FILE = REFERENCE_DIR / "toyota_hybrid_1997_2008.csv"
+ACCOUNTS_DIR = PROJECT_DIR / "accounts"  # one page per carmaker, written by src/accounts.py
 DATABASE_FILE = PROCESSED_DIR / "auto_market.duckdb"  # rebuilt from the CSV files, not in Git
 
 # --- Toyota ------------------------------------------------------------------

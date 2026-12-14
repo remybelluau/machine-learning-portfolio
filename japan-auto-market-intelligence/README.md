@@ -4,7 +4,7 @@ A business intelligence and forecasting tool for the sales team of an automotive
 
 **Status: work in progress.** The data of version 1 is collected and checked: Toyota, Honda and Nissan, monthly since
 January 2019. It is loaded in a database with five KPI queries, an analysis, tested forecasts,
-the demand for fuel tanks and scenarios for hydrogen. The account sheets and the dashboard come next.
+the demand for fuel tanks, scenarios for hydrogen and one page per customer. The dashboard comes next.
 
 ## Business problem
 
@@ -30,6 +30,7 @@ uses no internal data from OP Mobility or any other company, and is not affiliat
 | `data/processed/` | Clean data, see the [data dictionary](docs/data_dictionary.md) |
 | `data/reference/` | Information written by hand, such as known breaks in the series |
 | `docs/` | [Source inventory](docs/source_inventory.md) and data dictionary |
+| `accounts/` | One page per carmaker, generated from the data |
 | `src/` | Reusable code |
 | `sql/` | Star schema and KPI queries, see the [database guide](docs/database.md) |
 | `notebooks/` | Analysis and forecasts. The [powertrain notebook](notebooks/02_powertrain_mix.ipynb) has no results, because of the JADA terms |
@@ -74,6 +75,15 @@ The gain over the naive method is real in this test, but small and fragile. The
 [forecast notebook](notebooks/03_forecasts.ipynb) explains why, with the intervals, the scenarios over 24 months and the
 unusual months.
 
+## Account sheets
+
+One page per carmaker to prepare a customer meeting, written again from the data each month:
+**[Toyota](accounts/toyota.md)**, **[Honda](accounts/honda.md)**, **[Nissan](accounts/nissan.md)**.
+
+Each sheet gives the key figures, the forecasts, the demand for tanks and the points to discuss. The points come from simple
+rules, shown on the page. A change is left out when it only comes from a new way of counting, or when it is smaller than the
+usual error of the forecast.
+
 ## C-Power: demand for fuel tanks
 
 The [C-Power notebook](notebooks/04_cpower_fuel_systems.ipynb) turns vehicles into parts, with the share of electric and
@@ -107,6 +117,7 @@ python src/update.py     # data, quality checks, database
 python src/forecast.py   # forecasts, scenarios, unusual months
 python src/cpower.py     # demand for fuel tanks
 python src/h2power.py    # scenarios for hydrogen tanks
+python src/accounts.py   # one page per carmaker
 ```
 
 The first command downloads the new files, rebuilds the clean data and the database, records revised figures and prints
