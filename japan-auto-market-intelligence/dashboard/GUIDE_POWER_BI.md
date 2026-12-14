@@ -145,7 +145,7 @@ pas résumer*) pour `number`.
 
 ## 7. Mettre à jour chaque mois
 
-1. Lance les scripts dans l'ordre du [README](../README.md#monthly-update), puis `python src/powerbi.py`.
+1. Lance les scripts dans l'ordre du [README](../README.md#run-it), puis `python src/powerbi.py`.
 2. Ferme le fichier Excel s'il est ouvert, puis clique sur **Refresh** (*Actualiser*) dans Power BI.
 3. Compare de nouveau avec `check_values.md`.
 

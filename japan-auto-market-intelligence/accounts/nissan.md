@@ -41,7 +41,7 @@ Total for the next 12 months: **2,414,373 vehicles**, from 1,918,092 (low scenar
 1. **China: production fell by 27.5%** over 12 months (-174,995 vehicles). Known event: Buyers move from petrol cars to electric and plug-in cars of Chinese brands (analysis by the press) ([source](https://chinaevhome.com/2026/10/30/japanese-automakers-china-output-drops-32-to-lowest-since-2008-in-apr-sep/)).
    *Ask:* Which models and plants are concerned? Are the volumes in the contracts still right?
 2. **Plug-in hybrids, China: 9.2% of sales** (January to October 2026), against 0.6% one year before. This share is partly an assumption: Nissan does not publish the split of the NX8.
-   *Ask:* Who supplies the pressurised tanks of these models? When is the next call for offers?
+   *Ask:* Who supplies the pressurised tanks of these models? When is the next request for quotation?
 3. **Cars without a fuel tank, Europe: 14.0% of sales** (April to October 2026), against 4.4% one year before.
    *Ask:* Which models come next, and which ones keep a petrol engine?
 4. **Cars without a fuel tank, Japan: 9.3% of sales** (April to October 2026), against 1.9% one year before.

@@ -105,3 +105,10 @@ def test_scr_file_is_ignored_by_git():
     """It is calculated from JADA data, which cannot be republished."""
     path = str(SCR_FILE.relative_to(PROJECT_DIR))
     assert subprocess.run(["git", "check-ignore", "-q", path], cwd=PROJECT_DIR, check=False).returncode == 0
+
+
+def test_years_until_fall(mix):
+    table = cpower.years_until_fall(load_volumes(), mix, cpower.load_assumptions())
+    assert (table["fast"] <= table["central"]).all()
+    # Plug-in hybrids keep a tank: all tanks together last at least as long as standard ones
+    assert (table.loc["all tanks"] >= table.loc["standard tanks"]).all()

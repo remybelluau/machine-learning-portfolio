@@ -40,3 +40,6 @@ data/processed/local/
 
 # Notebooks run with JADA data: their results stay on this computer too.
 notebooks/local/
+
+# Interview preparation: personal, not published.
+NOTES_ENTRETIEN.md

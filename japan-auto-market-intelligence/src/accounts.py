@@ -172,7 +172,7 @@ def talking_points(maker: str, data: dict) -> list[tuple[str, str]]:
                     f"against {row['plug_in_hybrid_pct', 'year_before']:.1f}% one year before.")
             if maker == "Nissan" and market == "China":
                 fact += " This share is partly an assumption: Nissan does not publish the split of the NX8."
-            points.append((fact, "Who supplies the pressurised tanks of these models? When is the next call for offers?"))
+            points.append((fact, "Who supplies the pressurised tanks of these models? When is the next request for quotation?"))
 
     share = export_share(data["volumes"])[maker]
     gain = share.iloc[-1] - share.iloc[-13]

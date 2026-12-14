@@ -1,67 +1,48 @@
 # Japan Auto Market Intelligence
 
-A business intelligence and forecasting tool for the sales team of an automotive supplier working with Japanese carmakers.
+**Which Japanese carmaker should a supplier of fuel and hydrogen systems visit first, and what should the sales team say?**
 
-**Status: work in progress.** The data of version 1 is collected and checked: Toyota, Honda and Nissan, monthly since
-January 2019. It is loaded in a database with five KPI queries, an analysis, tested forecasts,
-the demand for fuel tanks, scenarios for hydrogen and one page per customer. The files and the guide for the Power BI report are ready.
+This tool collects the monthly figures of Toyota, Honda and Nissan, forecasts their production, and turns it into demand for
+fuel tanks and hydrogen tanks. It ends with one page per customer, ready for a meeting.
 
-## Business problem
+[![Toyota: monthly production and forecast](accounts/toyota.png)](accounts/toyota.md)
 
-A Key Account Manager in charge of a Japanese carmaker has to know where the customer builds and sells its vehicles, how
-its powertrain mix is changing, and which products have the most potential. The public data exists, but it is spread over
-many websites, often in Japanese.
-
-The tool focuses on two product families:
-
-- **Fuel and emission systems:** fuel tanks, pressurised tanks for plug-in hybrids, SCR systems for diesel engines
-- **Hydrogen:** high-pressure tanks and fuel cell systems
-
-## Important note
-
-This is an independent portfolio project. It relies on public data and on illustrative assumptions, labelled as such. It
-uses no internal data from OP Mobility or any other company, and is not affiliated with them.
-
-## Structure
-
-| Folder | Content |
+| I have... | Read |
 |---|---|
-| `data/raw/` | Original files, never edited and not republished here |
-| `data/processed/` | Clean data, see the [data dictionary](docs/data_dictionary.md) |
-| `data/reference/` | Information written by hand, such as known breaks in the series |
-| `docs/` | [Source inventory](docs/source_inventory.md) and data dictionary |
-| `accounts/` | One page per carmaker, generated from the data |
-| `src/` | Reusable code |
-| `sql/` | Star schema and KPI queries, see the [database guide](docs/database.md) |
-| `notebooks/` | Analysis and forecasts. The [powertrain notebook](notebooks/02_powertrain_mix.ipynb) has no results, because of the JADA terms |
-| `dashboard/` | Tables, formulas and theme for Power BI |
-| `tests/` | Automatic checks |
+| One minute | [What this tool tells a sales team](docs/what_this_tool_tells_a_sales_team.md) |
+| Five minutes | An account sheet: [Toyota](accounts/toyota.md), [Honda](accounts/honda.md), [Nissan](accounts/nissan.md) |
+| More time | The [notebooks](notebooks/) and the method below |
 
-## Set up
+> Independent portfolio project, not affiliated with OP Mobility or any other company. It uses **public data and illustrative
+> assumptions, labelled as such**, and no internal data.
 
-```bash
-cd japan-auto-market-intelligence
-python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
-pytest
-```
+## Main results
 
-## First findings
+Data to October 2026. "Central" means the central scenario.
 
-Last 12 months (November 2025 to October 2026), compared with 2019:
+| Question of the sales team | Answer |
+|---|---|
+| Who builds the most, and with which trend? | Toyota: 9.7 million vehicles in 12 months, 7% above 2019. Honda (3.3 million) and Nissan (2.6 million) are 37% and 47% below |
+| Where is volume lost? | China: 63% of the fall since 2019 |
+| What to expect over 12 months? | 15.5 million vehicles for the three carmakers (central), close to the last 12 months |
+| How many fuel tanks is that? | 14.5 million standard tanks (-1.5%) and 327,000 pressurised tanks for plug-in hybrids (+7%) |
+| How long does the fuel tank stay solid? | At the central pace, electric cars need about 7 years to remove 10% of the demand. At the pace of last year, 4 years |
+| And hydrogen? | Small and very uncertain: 700 to 17,000 trucks in Japan in 2030, 3,200 in the central scenario |
+| Where is the potential? | Defend Toyota in Japan (22% of the standard tanks), grow pressurised tanks at Toyota (86% of the total) |
 
-- **Toyota recovered, Honda and Nissan did not:** worldwide production +7%, -37% and -47%.
-- **China explains 63% of the volume lost.** Honda and Nissan build more than 70% fewer vehicles there. Part of the fall
-  of Nissan comes from a change of method in 2022.
-- **Production in Japan is more stable** (-9%), but about 60% of what Toyota and Nissan build there is exported.
+## Method
 
-The [market analysis](notebooks/01_market_analysis.ipynb) has the charts, the seasons and the alerts still unexplained.
+1. **Collect.** One command downloads the Excel and PDF files of the carmakers, reads the Japanese and English headers, and
+   keeps the source, the date and every revision of a figure.
+2. **Check.** Duplicates, missing months, totals against the published ones, sudden changes. Known breaks (COVID, parts
+   shortage, changes of method) are [listed with their source](data/reference/series_breaks.csv).
+3. **Store.** A star schema in DuckDB, with [five KPI queries](docs/database.md) in SQL.
+4. **Forecast.** Four methods compete on the past. One period chooses the model, a later one measures its error.
+5. **Convert into parts.** Vehicles x share of cars that need the part x parts per car.
+6. **Hydrogen apart.** Too few sales for machine learning: a Bass diffusion model and three scenarios.
+7. **Deliver.** Account sheets, and tables for Power BI.
 
-## Forecasts
-
-Four methods compete on the past: seasonal naive (same month of last year), ETS, SARIMA and one LightGBM model for all the
-series. One period chooses the model, a later one measures its error.
+### Forecasts
 
 | Test: forecasts made from October 2024 to October 2025 | Error for one month (MAPE) | Error on 12 months |
 |---|---|---|
@@ -71,64 +52,81 @@ series. One period chooses the model, a later one measures its error.
 | SARIMA | 17.1% | 10.8% |
 | ETS | 17.1% | 10.5% |
 
-The gain over the naive method is real in this test, but small and fragile. The
-[forecast notebook](notebooks/03_forecasts.ipynb) explains why, with the intervals, the scenarios over 24 months and the
-unusual months.
+The gain over the simple method is small and fragile: the [forecast notebook](notebooks/03_forecasts.ipynb) explains why.
 
-## Account sheets
+### Fuel systems (C-Power)
 
-One page per carmaker to prepare a customer meeting, written again from the data each month:
-**[Toyota](accounts/toyota.md)**, **[Honda](accounts/honda.md)**, **[Nissan](accounts/nissan.md)**.
+The share of electric and plug-in cars comes from the carmakers' own files. Each other input is in
+[one editable table](data/reference/cpower_assumptions.csv), marked as a fact or an assumption. Details in the
+[C-Power notebook](notebooks/04_cpower_fuel_systems.ipynb).
 
-Each sheet gives the key figures, the forecasts, the demand for tanks and the points to discuss. The points come from simple
-rules, shown on the page. A change is left out when it only comes from a new way of counting, or when it is smaller than the
-usual error of the forecast.
-
-## C-Power: demand for fuel tanks
-
-The [C-Power notebook](notebooks/04_cpower_fuel_systems.ipynb) turns vehicles into parts, with the share of electric and
-plug-in cars published by each carmaker.
-
-| Toyota, Honda and Nissan, worldwide | Last 12 months (estimate) | Next 12 months (central) | Change |
-|---|---|---|---|
-| Standard fuel tanks | 14.7 million | 14.5 million | -1.5% |
-| Pressurised tanks (plug-in hybrids) | 305,000 | 327,000 | +7% |
-
-Over one year, the volume of cars matters far more than the pace of electric cars. Every assumption is in
-[one editable table](data/reference/cpower_assumptions.csv), marked as a fact or an assumption.
-
-## H2-Power: scenarios for hydrogen
-
-The [H2-Power notebook](notebooks/05_h2power_hydrogen.ipynb) uses the Bass diffusion model, with the speed of the Toyota
-hybrids. Hydrogen sells too little for machine learning.
+### Hydrogen (H2-Power)
 
 | Japan, 2030 | Low | Central | High |
 |---|---|---|---|
-| Hydrogen trucks on the road | 700 | 3,200 | 17,000 (official target) |
+| Hydrogen trucks on the road | 700 | 3,200 | 17,000 (target reached) |
 | Hydrogen tanks needed in the year, cars included | 1,000 | 4,600 | 22,800 |
 
-These are orders of magnitude, not forecasts: tested on the past of the hybrids, the model was wrong by a factor of up to 4.
-The sources and assumptions are in [one editable table](data/reference/h2power_assumptions.csv).
+The speed comes from the Toyota hybrids in Japan. Tested on these same hybrids, the model was wrong by a factor of up to 4: read
+these figures as orders of magnitude. See the [H2-Power notebook](notebooks/05_h2power_hydrogen.ipynb) and
+[its assumptions](data/reference/h2power_assumptions.csv).
 
-## Power BI report
+### Power BI
 
-`dashboard/` holds what is needed to build a six-page report: [tables](dashboard/auto_market.xlsx) in a star schema,
-[DAX measures](dashboard/measures.dax), a [theme](dashboard/theme.json), [check values](dashboard/check_values.md) and a
-[step-by-step guide in French](dashboard/GUIDE_POWER_BI.md). Only public data is used.
+`dashboard/` holds the [tables](dashboard/auto_market.xlsx), [DAX measures](dashboard/measures.dax), [theme](dashboard/theme.json),
+[check values](dashboard/check_values.md) and a [guide in French](dashboard/GUIDE_POWER_BI.md) for a six-page report. The
+report itself is not built yet, and the measures have not been run in Power BI.
 
-## Monthly update
+## Limits
+
+- **Three carmakers, not the whole industry.** Toyota includes Lexus, but not Daihatsu and Hino.
+- **The forecast knows nothing about new models, plant closures or tariffs.** It is the least reliable for Honda and Nissan in
+  China: about 35% of error for one month.
+- **Sales are not production.** We suppose that a plant builds the mix of the market where its cars are sold.
+- **Potential is in number of parts, not in euros.** Prices, current suppliers and contracts are not public.
+- **SCR systems** (diesel) are only estimated for cars sold in Japan, on the user's computer. Trucks are not covered.
+- **Two hydrogen inputs are weak:** the number of trucks today comes from the press, and the share of heavy trucks must still
+  be confirmed in a METI document.
+- Recent figures can be revised by the carmakers.
+
+## Run it
 
 ```bash
-python src/update.py     # data, quality checks, database
+cd japan-auto-market-intelligence
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+
+python src/update.py     # data, quality checks, database (--offline: use the files already downloaded)
 python src/forecast.py   # forecasts, scenarios, unusual months
 python src/cpower.py     # demand for fuel tanks
 python src/h2power.py    # scenarios for hydrogen tanks
 python src/accounts.py   # one page per carmaker
 python src/powerbi.py    # tables for Power BI
+pytest                   # automatic checks
 ```
 
-The first command downloads the new files, rebuilds the clean data and the database, records revised figures and prints
-the result of the quality checks. Add `--offline` to work with the files already downloaded.
+The same six commands make the monthly update.
 
-Data by powertrain comes from the Japan Automobile Dealers Association (JADA), which does not allow its figures to be
-republished. It is not in this repository: the command above downloads it to your computer, for your own use.
+| Folder | Content |
+|---|---|
+| `data/` | Clean data and reference tables, see the [data dictionary](docs/data_dictionary.md). Original files are downloaded, not republished |
+| `src/`, `sql/`, `tests/` | Python code, SQL schema and queries, automatic checks |
+| `notebooks/` | Analysis, forecasts, C-Power and H2-Power |
+| `accounts/` | One page per carmaker, generated from the data |
+| `dashboard/` | Files for Power BI |
+| `docs/` | Note for a sales manager, data dictionary, [database](docs/database.md), [source inventory](docs/source_inventory.md) |
+
+## Sources
+
+| Source | Used for |
+|---|---|
+| [Toyota](https://global.toyota/en/company/profile/production-sales-figures/), [Honda](https://global.honda/en/investors/financial_data/monthly.html), [Nissan](https://www.nissan-global.com/EN/IR/PERFORMANCE/RESULT/) | Production, sales, exports, electrified cars or sales by model |
+| [JADA](https://www.jada.or.jp/pages/342/) (日本自動車販売協会連合会) | Registrations by powertrain in Japan. Its terms do not allow republishing: the script downloads the files for private use, and no JADA table is in this repository. The [powertrain notebook](notebooks/02_powertrain_mix.ipynb) is shown without results |
+| [Toyota press release, 2011](https://global.toyota/en/detail/176665) | Hybrid sales in Japan, 1997 to 2008 |
+| [NeV, vehicles in use](https://www.cev-pc.or.jp/tokei/hoyuudaisu.html) and [hydrogen stations](https://www.cev-pc.or.jp/suiso_station/) | Hydrogen cars and stations in Japan |
+| [Ministry of the Environment](https://www.env.go.jp/seisaku/list/ondanka_saisei/lowcarbon-h2-sc/PDF/hydrogen_policies_of_each_country.pdf), [Tokyo](https://tokyo-resilience.metro.tokyo.lg.jp/en/news/2244/), [Driving Hydrogen](https://drivinghydrogen.com/2025/05/30/japan-to-introduce-%C2%A5700-kg-hydrogen-fuel-subsidy-to-kickstart-commercial-uptake/) (press) | Hydrogen targets and trucks in use |
+| [Hino](https://www.hino.co.jp/corp/news/2025/20250917-003984.html), [Full Load](https://fullload.bestcarweb.jp/news/369866), [Wikipedia](https://en.wikipedia.org/wiki/Toyota_Mirai) | Hydrogen tanks per vehicle |
+| [Nissan models](data/reference/nissan_models.csv), [known events](data/reference/series_breaks.csv) | Each line has its own source |
+
+The full list, with the terms of use and the data traps found, is in the [source inventory](docs/source_inventory.md).

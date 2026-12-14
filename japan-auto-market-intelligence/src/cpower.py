@@ -110,6 +110,27 @@ def last_year_demand(volumes: pd.DataFrame, mix: pd.DataFrame, assumptions: pd.S
     return pd.DataFrame({"vehicles": built, **units}).round().astype(int)
 
 
+def years_until_fall(volumes: pd.DataFrame, mix: pd.DataFrame, assumptions: pd.Series, fall: float = 0.10,
+                     regions: list[str] = PRODUCTION_REGIONS, last: int = 30) -> pd.DataFrame:
+    """Years before the demand falls by 10% because of electric cars alone.
+
+    A simple extension, not a forecast: the number of vehicles and the pace of
+    electrification stay the same every year. Empty when it takes over 30 years.
+    """
+    shares = plant_shares(market_shares(mix, assumptions), volumes)
+    built = monthly(volumes, "production", ["maker", "region"]).iloc[-12:].sum()
+    built = built.reindex(pd.MultiIndex.from_product([MAKERS, regions], names=["maker", "region"]))
+    result = {}
+    for pace in ("central", "fast"):
+        by_year = [demand(built, shares.loc[built.index], 12 * year, assumptions[f"pace_{pace}"], assumptions)
+                   for year in range(last + 1)]
+        for name, products in (("standard tanks", [TANK]), ("all tanks", [TANK, PRESSURISED])):
+            total = pd.Series([sum(units[product].sum() for product in products) for units in by_year])
+            below = total[total <= total[0] * (1 - fall)]
+            result[(name, pace)] = below.index[0] if len(below) else float("nan")
+    return pd.Series(result).unstack()
+
+
 def check_with_sales(volumes: pd.DataFrame, mix: pd.DataFrame, assumptions: pd.Series) -> pd.DataFrame:
     """Compare our number of cars without tank with the published sales.
 
