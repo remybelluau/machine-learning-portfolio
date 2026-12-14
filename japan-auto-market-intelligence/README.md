@@ -4,7 +4,7 @@ A business intelligence and forecasting tool for the sales team of an automotive
 
 **Status: work in progress.** The data of version 1 is collected and checked: Toyota, Honda and Nissan, monthly since
 January 2019. It is loaded in a database with five KPI queries, an analysis, tested forecasts,
-the demand for fuel tanks, scenarios for hydrogen and one page per customer. The dashboard comes next.
+the demand for fuel tanks, scenarios for hydrogen and one page per customer. The files and the guide for the Power BI report are ready.
 
 ## Business problem
 
@@ -34,7 +34,7 @@ uses no internal data from OP Mobility or any other company, and is not affiliat
 | `src/` | Reusable code |
 | `sql/` | Star schema and KPI queries, see the [database guide](docs/database.md) |
 | `notebooks/` | Analysis and forecasts. The [powertrain notebook](notebooks/02_powertrain_mix.ipynb) has no results, because of the JADA terms |
-| `dashboard/` | Files for Power BI |
+| `dashboard/` | Tables, formulas and theme for Power BI |
 | `tests/` | Automatic checks |
 
 ## Set up
@@ -110,6 +110,12 @@ hybrids. Hydrogen sells too little for machine learning.
 These are orders of magnitude, not forecasts: tested on the past of the hybrids, the model was wrong by a factor of up to 4.
 The sources and assumptions are in [one editable table](data/reference/h2power_assumptions.csv).
 
+## Power BI report
+
+`dashboard/` holds what is needed to build a six-page report: [tables](dashboard/auto_market.xlsx) in a star schema,
+[DAX measures](dashboard/measures.dax), a [theme](dashboard/theme.json), [check values](dashboard/check_values.md) and a
+[step-by-step guide in French](dashboard/GUIDE_POWER_BI.md). Only public data is used.
+
 ## Monthly update
 
 ```bash
@@ -118,6 +124,7 @@ python src/forecast.py   # forecasts, scenarios, unusual months
 python src/cpower.py     # demand for fuel tanks
 python src/h2power.py    # scenarios for hydrogen tanks
 python src/accounts.py   # one page per carmaker
+python src/powerbi.py    # tables for Power BI
 ```
 
 The first command downloads the new files, rebuilds the clean data and the database, records revised figures and prints

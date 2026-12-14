@@ -1,0 +1,189 @@
+// Every measure of the report. Paste this file in the DAX query view of Power BI Desktop, run it, compare the
+// table with check_values.md, then click "Update model with changes".
+
+DEFINE
+
+    // --- Dates -----------------------------------------------------------------
+    MEASURE key_measures[Last known month] =
+        CALCULATE ( MAX ( fact_volumes[month] ), REMOVEFILTERS () )
+
+    // --- Market: last 12 months, whatever the dates on the page ------------------
+    MEASURE key_measures[Production] =
+        CALCULATE ( SUM ( fact_volumes[units] ), fact_volumes[indicator] = "production" )
+
+    MEASURE key_measures[Production 12m] =
+        VAR LastMonth = [Last known month]
+        VAR FirstMonth = EDATE ( LastMonth, -11 )
+        RETURN
+            CALCULATE (
+                [Production],
+                REMOVEFILTERS ( dim_date ),
+                dim_date[month] >= FirstMonth && dim_date[month] <= LastMonth
+            )
+
+    MEASURE key_measures[Production 12m before] =
+        VAR LastMonth = EDATE ( [Last known month], -12 )
+        VAR FirstMonth = EDATE ( LastMonth, -11 )
+        RETURN
+            CALCULATE (
+                [Production],
+                REMOVEFILTERS ( dim_date ),
+                dim_date[month] >= FirstMonth && dim_date[month] <= LastMonth
+            )
+
+    MEASURE key_measures[Production change] =
+        DIVIDE ( [Production 12m] - [Production 12m before], [Production 12m before] )
+
+    // Trend without the seasons: total of the 12 months that end at each date of the axis
+    MEASURE key_measures[Production rolling 12m] =
+        VAR ThisMonth = MAX ( dim_date[month] )
+        VAR FirstMonth = EDATE ( ThisMonth, -11 )
+        VAR FirstData = CALCULATE ( MIN ( fact_volumes[month] ), REMOVEFILTERS () )
+        RETURN
+            IF (
+                ThisMonth <= [Last known month] && FirstMonth >= FirstData,
+                CALCULATE (
+                    [Production],
+                    REMOVEFILTERS ( dim_date ),
+                    dim_date[month] >= FirstMonth && dim_date[month] <= ThisMonth
+                )
+            )
+
+    MEASURE key_measures[Sales in Japan 12m] =
+        VAR LastMonth = [Last known month]
+        VAR FirstMonth = EDATE ( LastMonth, -11 )
+        RETURN
+            CALCULATE (
+                SUM ( fact_volumes[units] ),
+                fact_volumes[indicator] = "sales",
+                REMOVEFILTERS ( dim_date ),
+                dim_date[month] >= FirstMonth && dim_date[month] <= LastMonth
+            )
+
+    MEASURE key_measures[Exports 12m] =
+        VAR LastMonth = [Last known month]
+        VAR FirstMonth = EDATE ( LastMonth, -11 )
+        RETURN
+            CALCULATE (
+                SUM ( fact_volumes[units] ),
+                fact_volumes[indicator] = "exports",
+                REMOVEFILTERS ( dim_date ),
+                dim_date[month] >= FirstMonth && dim_date[month] <= LastMonth
+            )
+
+    // The region of an export is its destination, so the region filter is removed
+    MEASURE key_measures[Export share] =
+        DIVIDE (
+            CALCULATE ( [Exports 12m], REMOVEFILTERS ( dim_region ) ),
+            CALCULATE ( [Production 12m], dim_region[region] = "Japan" )
+        )
+
+    // --- Powertrains (public files of the carmakers) ------------------------------
+    MEASURE key_measures[Without fuel tank] =
+        CALCULATE (
+            DIVIDE ( SUM ( fact_powertrain_mix[without_tank_per_month] ), SUM ( fact_powertrain_mix[sales_per_month] ) ),
+            fact_powertrain_mix[period] = "Latest period"
+        )
+
+    MEASURE key_measures[Without fuel tank, one year before] =
+        CALCULATE (
+            DIVIDE ( SUM ( fact_powertrain_mix[without_tank_per_month] ), SUM ( fact_powertrain_mix[sales_per_month] ) ),
+            fact_powertrain_mix[period] = "One year before"
+        )
+
+    MEASURE key_measures[Plug-in hybrids] =
+        CALCULATE (
+            DIVIDE ( SUM ( fact_powertrain_mix[plug_in_hybrid_per_month] ), SUM ( fact_powertrain_mix[sales_per_month] ) ),
+            fact_powertrain_mix[period] = "Latest period"
+        )
+
+    // --- Forecasts -----------------------------------------------------------------
+    MEASURE key_measures[Forecast central] =
+        CALCULATE ( SUM ( fact_forecasts[central] ), fact_forecasts[indicator] = "production" )
+
+    MEASURE key_measures[Forecast low] =
+        CALCULATE ( SUM ( fact_forecasts[low] ), fact_forecasts[indicator] = "production" )
+
+    MEASURE key_measures[Forecast high] =
+        CALCULATE ( SUM ( fact_forecasts[high] ), fact_forecasts[indicator] = "production" )
+
+    MEASURE key_measures[Forecast next 12m] =
+        CALCULATE ( [Forecast central], REMOVEFILTERS ( dim_date ), fact_forecasts[horizon] = "Year 1" )
+
+    MEASURE key_measures[Forecast change] =
+        IF (
+            NOT ISBLANK ( [Forecast next 12m] ),
+            DIVIDE ( [Forecast next 12m] - [Production 12m], [Production 12m] )
+        )
+
+    MEASURE key_measures[Usual forecast error] =
+        CALCULATE (
+            MAX ( model_scores[error_12_months] ),
+            REMOVEFILTERS ( model_scores ),
+            model_scores[block] = "test",
+            model_scores[chosen] = "yes"
+        )
+
+    // --- C-Power: the central scenario is used when nothing is selected --------------
+    MEASURE key_measures[Tanks] =
+        VAR Volume = SELECTEDVALUE ( fact_cpower[volume_scenario], "central" )
+        VAR Pace = SELECTEDVALUE ( fact_cpower[electrification_scenario], "central" )
+        RETURN
+            CALCULATE (
+                SUM ( fact_cpower[units] ),
+                fact_cpower[volume_scenario] = Volume,
+                fact_cpower[electrification_scenario] = Pace
+            )
+
+    MEASURE key_measures[Tanks next 12m] =
+        CALCULATE ( [Tanks], REMOVEFILTERS ( dim_date ), fact_cpower[horizon] = "Year 1" )
+
+    MEASURE key_measures[Fuel tanks next 12m] =
+        CALCULATE ( [Tanks next 12m], dim_product[product] = "Fuel tank" )
+
+    MEASURE key_measures[Pressurised tanks next 12m] =
+        CALCULATE ( [Tanks next 12m], dim_product[product] = "Pressurised fuel tank" )
+
+    MEASURE key_measures[Tanks last 12m] =
+        SUM ( fact_tanks_last_12m[units] )
+
+    MEASURE key_measures[Tanks change] =
+        DIVIDE ( [Tanks next 12m] - [Tanks last 12m], [Tanks last 12m] )
+
+    // --- H2-Power (Japan): the central scenario is used when nothing is selected ------
+    MEASURE key_measures[Hydrogen tanks] =
+        VAR Scenario = SELECTEDVALUE ( dim_scenario[scenario], "central" )
+        RETURN
+            CALCULATE ( SUM ( fact_h2power[hydrogen_tanks] ), dim_scenario[scenario] = Scenario )
+
+    MEASURE key_measures[Hydrogen tanks 2030] =
+        CALCULATE ( [Hydrogen tanks], fact_h2power[year] = 2030 )
+
+    MEASURE key_measures[Hydrogen trucks on the road] =
+        VAR Scenario = SELECTEDVALUE ( dim_scenario[scenario], "central" )
+        RETURN
+            CALCULATE (
+                MAX ( fact_h2_trucks[trucks] ),
+                dim_scenario[scenario] = Scenario
+            )
+
+    // --- Titles ------------------------------------------------------------------------
+    MEASURE key_measures[Page title] =
+        SELECTEDVALUE ( dim_maker[maker], "Toyota, Honda and Nissan" )
+            & ", data to " & FORMAT ( [Last known month], "mmmm yyyy", "en-US" )
+
+// The result must be the same as in check_values.md
+EVALUATE
+    SUMMARIZECOLUMNS (
+        dim_maker[sort_order],
+        dim_maker[maker],
+        "Production 12m", [Production 12m],
+        "Production change", [Production change],
+        "Sales in Japan 12m", [Sales in Japan 12m],
+        "Export share", [Export share],
+        "Without fuel tank", [Without fuel tank],
+        "Forecast next 12m", [Forecast next 12m],
+        "Fuel tanks next 12m", [Fuel tanks next 12m],
+        "Pressurised tanks next 12m", [Pressurised tanks next 12m]
+    )
+ORDER BY dim_maker[sort_order]

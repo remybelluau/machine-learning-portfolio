@@ -1,0 +1,81 @@
+"""Files for Power BI: types, keys, formulas and what must not be published."""
+
+import json
+import re
+import subprocess
+
+import pandas as pd
+import pytest
+
+import powerbi
+from config import DASHBOARD_DIR, POWERBI_CHECK_FILE, POWERBI_FILE, POWERBI_JADA_FILE, PROJECT_DIR
+
+KEYS = {"month": "dim_date", "maker": "dim_maker", "region": "dim_region", "product": "dim_product",
+        "scenario": "dim_scenario"}
+DAX = (DASHBOARD_DIR / "measures.dax").read_text(encoding="utf-8")
+CODE = re.sub(r"//.*", "", DAX)
+
+
+@pytest.fixture(scope="module")
+def tables():
+    return pd.read_excel(POWERBI_FILE, sheet_name=None, engine="openpyxl")
+
+
+def test_workbook_is_up_to_date(tables):
+    current = powerbi.build_tables()
+    assert list(tables) == list(current)
+    for name, table in current.items():
+        pd.testing.assert_frame_equal(tables[name], table.reset_index(drop=True), check_dtype=False, obj=name)
+
+
+def test_every_key_exists_in_its_dimension(tables):
+    """A missing key would create an empty line in the filters of Power BI."""
+    for name, table in tables.items():
+        for column in set(table.columns) & set(KEYS):
+            dimension = tables[KEYS[column]]
+            assert dimension[column].is_unique
+            assert table[column].isin(dimension[column]).all(), (name, column)
+
+
+def test_dates_are_dates(tables):
+    for name in ("dim_date", "fact_volumes", "fact_forecasts", "fact_cpower"):
+        assert pd.api.types.is_datetime64_any_dtype(tables[name]["month"])
+
+
+def test_formulas_only_use_existing_columns_and_measures(tables):
+    measures = re.findall(r"MEASURE key_measures\[([^\]]+)\]", CODE)
+    assert len(measures) == len(set(measures)) > 20
+    for table, column in re.findall(r"(\w+)\[([^\]]+)\]", CODE):
+        assert table == "key_measures" or column in tables[table].columns, f"{table}[{column}]"
+    used = set(re.findall(r"(?<!\w)\[([^\]]+)\]", CODE))
+    assert used <= set(measures), used - set(measures)
+    assert CODE.count("(") == CODE.count(")")
+
+
+def test_filter_values_exist_in_the_data(tables):
+    """A formula that filters on a misspelled word would silently return nothing."""
+    found = re.findall(r'(\w+)\[(\w+)\] = "([^"]+)"', CODE)
+    assert len(found) >= 10
+    for table, column, value in found:
+        assert value in set(tables[table][column]), (table, column, value)
+
+
+def test_check_page_matches_the_account_sheets(tables):
+    page = POWERBI_CHECK_FILE.read_text(encoding="utf-8")
+    for maker in ("toyota", "honda", "nissan"):
+        sheet = (PROJECT_DIR / "accounts" / f"{maker}.md").read_text(encoding="utf-8")
+        production = re.search(r"Production, worldwide[^|]*\| ([\d,]+)", sheet).group(1)
+        tanks = re.search(r"\| Fuel tank \| [\d,]+ \| ([\d,]+)", sheet).group(1)
+        assert production in page and tanks in page
+
+
+def test_theme_is_valid():
+    theme = json.loads((DASHBOARD_DIR / "theme.json").read_text(encoding="utf-8"))
+    assert theme["name"] and all(re.fullmatch(r"#[0-9a-fA-F]{6}", color) for color in theme["dataColors"])
+
+
+def test_jada_stays_local(tables):
+    assert "jada" not in " ".join(tables).lower()
+    assert "registrations" not in set(tables["fact_volumes"]["indicator"])
+    path = str(POWERBI_JADA_FILE.relative_to(PROJECT_DIR))
+    assert subprocess.run(["git", "check-ignore", "-q", path], cwd=PROJECT_DIR, check=False).returncode == 0
