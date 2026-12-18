@@ -13471,35 +13471,58 @@ date,level,name,region,arrivals,is_estimate
 2026-08-01,region,South America,South America,12629,False
 2026-08-01,region,Stateless and other,Stateless and other,58,False
 2026-08-01,total,All countries,,3099188,False
-2026-09-01,country,Australia,Oceania,90700,True
-2026-09-01,country,Canada,North America,49300,True
-2026-09-01,country,China,Asia,430800,True
-2026-09-01,country,Denmark,Europe,4700,True
-2026-09-01,country,Finland,Europe,3000,True
-2026-09-01,country,France,Europe,35700,True
-2026-09-01,country,GCC countries,Asia,4100,True
-2026-09-01,country,Germany,Europe,46100,True
-2026-09-01,country,Hong Kong,Asia,145000,True
-2026-09-01,country,India,Asia,27600,True
-2026-09-01,country,Indonesia,Asia,44000,True
-2026-09-01,country,Israel,Asia,21300,True
-2026-09-01,country,Italy,Europe,26100,True
-2026-09-01,country,Malaysia,Asia,35300,True
-2026-09-01,country,Mexico,North America,22300,True
-2026-09-01,country,Norway,Europe,3300,True
-2026-09-01,country,Philippines,Asia,42800,True
-2026-09-01,country,Russia,Europe,23700,True
-2026-09-01,country,Singapore,Asia,43000,True
-2026-09-01,country,South Korea,Asia,842300,True
-2026-09-01,country,Spain,Europe,23800,True
-2026-09-01,country,Sweden,Europe,5700,True
-2026-09-01,country,Taiwan,Asia,595600,True
-2026-09-01,country,Thailand,Asia,44800,True
-2026-09-01,country,Turkey,Asia,12300,True
-2026-09-01,country,United Kingdom,Europe,45200,True
-2026-09-01,country,United States,North America,217500,True
-2026-09-01,country,Vietnam,Asia,45800,True
-2026-09-01,total,All countries,,3103700,True
+2026-09-01,country,Australia,Oceania,90738,False
+2026-09-01,country,Austria,Europe,5332,False
+2026-09-01,country,Belgium,Europe,5991,False
+2026-09-01,country,Brazil,South America,11493,False
+2026-09-01,country,Canada,North America,49286,False
+2026-09-01,country,China,Asia,430895,False
+2026-09-01,country,Denmark,Europe,4650,False
+2026-09-01,country,Finland,Europe,2952,False
+2026-09-01,country,France,Europe,35705,False
+2026-09-01,country,GCC countries,Asia,4114,False
+2026-09-01,country,Germany,Europe,46060,False
+2026-09-01,country,Hong Kong,Asia,144968,False
+2026-09-01,country,India,Asia,27645,False
+2026-09-01,country,Indonesia,Asia,44023,False
+2026-09-01,country,Ireland,Europe,4078,False
+2026-09-01,country,Israel,Asia,21305,False
+2026-09-01,country,Italy,Europe,26129,False
+2026-09-01,country,Macau,Asia,6916,False
+2026-09-01,country,Malaysia,Asia,35337,False
+2026-09-01,country,Mexico,North America,22326,False
+2026-09-01,country,Mongolia,Asia,6076,False
+2026-09-01,country,Netherlands,Europe,13068,False
+2026-09-01,country,New Zealand,Oceania,13337,False
+2026-09-01,country,Norway,Europe,3343,False
+2026-09-01,country,Other Asia,Asia,31516,False
+2026-09-01,country,Other Europe,Europe,26173,False
+2026-09-01,country,Other North America,North America,2605,False
+2026-09-01,country,Other Oceania,Oceania,669,False
+2026-09-01,country,Other South America,South America,10563,False
+2026-09-01,country,Philippines,Asia,42770,False
+2026-09-01,country,Poland,Europe,13098,False
+2026-09-01,country,Portugal,Europe,5047,False
+2026-09-01,country,Russia,Europe,23658,False
+2026-09-01,country,Singapore,Asia,42987,False
+2026-09-01,country,South Korea,Asia,842323,False
+2026-09-01,country,Spain,Europe,23801,False
+2026-09-01,country,Sweden,Europe,5697,False
+2026-09-01,country,Switzerland,Europe,8959,False
+2026-09-01,country,Taiwan,Asia,595586,False
+2026-09-01,country,Thailand,Asia,44834,False
+2026-09-01,country,Turkey,Asia,12278,False
+2026-09-01,country,United Kingdom,Europe,45193,False
+2026-09-01,country,United States,North America,217492,False
+2026-09-01,country,Vietnam,Asia,45865,False
+2026-09-01,region,Africa,Africa,7019,False
+2026-09-01,region,Asia,Asia,2379438,False
+2026-09-01,region,Europe,Europe,298934,False
+2026-09-01,region,North America,North America,291709,False
+2026-09-01,region,Oceania,Oceania,104744,False
+2026-09-01,region,South America,South America,22056,False
+2026-09-01,region,Stateless and other,Stateless and other,36,False
+2026-09-01,total,All countries,,3103936,False
 2026-10-01,country,Australia,Oceania,102100,True
 2026-10-01,country,Canada,North America,73900,True
 2026-10-01,country,China,Asia,379500,True
@@ -13529,3 +13552,32 @@ date,level,name,region,arrivals,is_estimate
 2026-10-01,country,United States,North America,351500,True
 2026-10-01,country,Vietnam,Asia,48700,True
 2026-10-01,total,All countries,,3912500,True
+2026-11-01,country,Australia,Oceania,87400,True
+2026-11-01,country,Canada,North America,61900,True
+2026-11-01,country,China,Asia,340400,True
+2026-11-01,country,Denmark,Europe,4700,True
+2026-11-01,country,Finland,Europe,4000,True
+2026-11-01,country,France,Europe,42900,True
+2026-11-01,country,GCC countries,Asia,6500,True
+2026-11-01,country,Germany,Europe,37500,True
+2026-11-01,country,Hong Kong,Asia,218200,True
+2026-11-01,country,India,Asia,41100,True
+2026-11-01,country,Indonesia,Asia,59100,True
+2026-11-01,country,Israel,Asia,15100,True
+2026-11-01,country,Italy,Europe,33100,True
+2026-11-01,country,Malaysia,Asia,98800,True
+2026-11-01,country,Mexico,North America,22700,True
+2026-11-01,country,Norway,Europe,2800,True
+2026-11-01,country,Philippines,Asia,106000,True
+2026-11-01,country,Russia,Europe,29300,True
+2026-11-01,country,Singapore,Asia,94100,True
+2026-11-01,country,South Korea,Asia,967700,True
+2026-11-01,country,Spain,Europe,26600,True
+2026-11-01,country,Sweden,Europe,7500,True
+2026-11-01,country,Taiwan,Asia,600700,True
+2026-11-01,country,Thailand,Asia,105100,True
+2026-11-01,country,Turkey,Asia,14200,True
+2026-11-01,country,United Kingdom,Europe,51100,True
+2026-11-01,country,United States,North America,323000,True
+2026-11-01,country,Vietnam,Asia,49600,True
+2026-11-01,total,All countries,,3623300,True

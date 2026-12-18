@@ -7,30 +7,30 @@ Same month last year,validation,United States,16.58,31943.71
 Same month last year,validation,United Kingdom,16.28,5909.71
 Same month last year,validation,Australia,17.87,11923.64
 Same month last year,validation,Canada,16.71,6657.26
-Same month last year,final test,French-speaking,11.14,4097.5
-Same month last year,final test,English-speaking,7.08,30947.17
-Same month last year,final test,Canada (bilingual),9.59,5640.75
-Same month last year,final test,France,11.14,4097.5
-Same month last year,final test,United States,7.2,20219.75
-Same month last year,final test,United Kingdom,10.2,4946.08
-Same month last year,final test,Australia,7.14,7050.0
-Same month last year,final test,Canada,9.59,5640.75
-SARIMA,validation,French-speaking,8.8,2640.25
-SARIMA,validation,English-speaking,6.38,18670.58
-SARIMA,validation,Canada (bilingual),9.01,3489.37
-SARIMA,validation,France,8.8,2640.25
-SARIMA,validation,United States,7.0,13028.65
-SARIMA,validation,United Kingdom,8.85,3339.99
-SARIMA,validation,Australia,8.29,5194.95
-SARIMA,validation,Canada,9.01,3489.37
-SARIMA,final test,French-speaking,14.34,6144.51
-SARIMA,final test,English-speaking,15.18,61997.63
-SARIMA,final test,Canada (bilingual),12.77,7173.32
-SARIMA,final test,France,14.34,6144.51
-SARIMA,final test,United States,16.71,47771.98
-SARIMA,final test,United Kingdom,9.13,4206.26
-SARIMA,final test,Australia,15.84,12030.89
-SARIMA,final test,Canada,12.77,7173.32
+Same month last year,final test,French-speaking,11.14,4097.08
+Same month last year,final test,English-speaking,7.08,30945.25
+Same month last year,final test,Canada (bilingual),9.6,5641.92
+Same month last year,final test,France,11.14,4097.08
+Same month last year,final test,United States,7.2,20220.42
+Same month last year,final test,United Kingdom,10.2,4946.67
+Same month last year,final test,Australia,7.13,7046.83
+Same month last year,final test,Canada,9.6,5641.92
+SARIMA,validation,French-speaking,8.8,2640.48
+SARIMA,validation,English-speaking,6.38,18671.7
+SARIMA,validation,Canada (bilingual),9.01,3489.47
+SARIMA,validation,France,8.8,2640.48
+SARIMA,validation,United States,7.0,13028.05
+SARIMA,validation,United Kingdom,8.85,3340.05
+SARIMA,validation,Australia,8.29,5195.43
+SARIMA,validation,Canada,9.01,3489.47
+SARIMA,final test,French-speaking,14.34,6144.18
+SARIMA,final test,English-speaking,15.19,62027.56
+SARIMA,final test,Canada (bilingual),12.78,7174.11
+SARIMA,final test,France,14.34,6144.18
+SARIMA,final test,United States,16.73,47804.41
+SARIMA,final test,United Kingdom,9.13,4207.02
+SARIMA,final test,Australia,15.84,12027.66
+SARIMA,final test,Canada,12.78,7174.11
 Linear regression,validation,French-speaking,12.59,3463.05
 Linear regression,validation,English-speaking,16.39,47032.91
 Linear regression,validation,Canada (bilingual),13.88,5159.2
@@ -39,14 +39,14 @@ Linear regression,validation,United States,17.14,33699.67
 Linear regression,validation,United Kingdom,12.62,4660.56
 Linear regression,validation,Australia,18.01,11509.83
 Linear regression,validation,Canada,13.88,5159.2
-Linear regression,final test,French-speaking,10.71,3954.04
-Linear regression,final test,English-speaking,10.01,39728.99
-Linear regression,final test,Canada (bilingual),11.04,6315.97
-Linear regression,final test,France,10.71,3954.04
-Linear regression,final test,United States,10.18,26903.39
-Linear regression,final test,United Kingdom,9.01,4133.67
-Linear regression,final test,Australia,18.01,13626.05
-Linear regression,final test,Canada,11.04,6315.97
+Linear regression,final test,French-speaking,10.71,3953.62
+Linear regression,final test,English-speaking,10.01,39727.07
+Linear regression,final test,Canada (bilingual),11.04,6317.14
+Linear regression,final test,France,10.71,3953.62
+Linear regression,final test,United States,10.18,26904.05
+Linear regression,final test,United Kingdom,9.01,4134.25
+Linear regression,final test,Australia,18.0,13622.88
+Linear regression,final test,Canada,11.04,6317.14
 LightGBM,validation,French-speaking,8.16,2463.95
 LightGBM,validation,English-speaking,8.04,23868.29
 LightGBM,validation,Canada (bilingual),9.24,3486.95
@@ -55,11 +55,11 @@ LightGBM,validation,United States,7.95,15307.79
 LightGBM,validation,United Kingdom,10.05,3657.49
 LightGBM,validation,Australia,10.45,6936.11
 LightGBM,validation,Canada,9.24,3486.95
-LightGBM,final test,French-speaking,8.46,3271.66
-LightGBM,final test,English-speaking,8.88,37490.01
-LightGBM,final test,Canada (bilingual),8.34,4918.67
-LightGBM,final test,France,8.46,3271.66
-LightGBM,final test,United States,9.16,26986.88
-LightGBM,final test,United Kingdom,10.03,4879.87
-LightGBM,final test,Australia,8.04,6682.51
-LightGBM,final test,Canada,8.34,4918.67
+LightGBM,final test,French-speaking,8.46,3271.24
+LightGBM,final test,English-speaking,8.88,37488.09
+LightGBM,final test,Canada (bilingual),8.34,4919.84
+LightGBM,final test,France,8.46,3271.24
+LightGBM,final test,United States,9.16,26987.55
+LightGBM,final test,United Kingdom,10.03,4880.45
+LightGBM,final test,Australia,8.03,6679.34
+LightGBM,final test,Canada,8.34,4919.84
