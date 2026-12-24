@@ -1,0 +1,49 @@
+# Can a GitHub machine reach the sources of energy-forecast/?
+# It prints status codes and sizes only: no TEPCO figure goes to the public log.
+name: Energy sources access test
+
+on:
+  push:
+    branches: [energy-forecast]
+    paths: [".github/workflows/energy-access-test.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  access:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false # test every source, even if one is blocked
+      matrix:
+        include:
+          - name: TEPCO supply and demand
+            url: https://www.tepco.co.jp/forecast/html/images/eria_jukyu_202407_03.csv
+            expect: "DATE,TIME"
+          - name: TEPCO forecast archive
+            url: https://www4.tepco.co.jp/forecast/html/images/AREA_202407.zip
+            expect: "AREA_YOSOKU"
+          - name: Open-Meteo single runs
+            url: https://single-runs-api.open-meteo.com/v1/forecast?latitude=35.69&longitude=139.69&hourly=temperature_2m&forecast_days=3&models=ecmwf_ifs&run=2024-07-18T12:00
+            expect: "temperature_2m"
+          - name: Open-Meteo previous runs
+            url: https://previous-runs-api.open-meteo.com/v1/forecast?latitude=35.69&longitude=139.69&hourly=temperature_2m_previous_day2&models=ecmwf_ifs025&start_date=2024-07-20&end_date=2024-07-20
+            expect: "temperature_2m_previous_day2"
+    name: ${{ matrix.name }}
+    steps:
+      - name: Download and look for the expected content
+        env:
+          NAME: ${{ matrix.name }}
+          URL: ${{ matrix.url }}
+          EXPECT: ${{ matrix.expect }}
+        run: |
+          code=$(curl -sSL --max-time 60 -A "energy-forecast (personal project)" -o answer -w '%{http_code}' "$URL") || code="no answer"
+          size=$(wc -c < answer 2>/dev/null || echo 0)
+          if [ "$code" = "200" ] && grep -aq "$EXPECT" answer; then
+            echo "::notice title=$NAME::reachable, HTTP $code, $size bytes"
+          else
+            echo "::error title=$NAME::blocked or unexpected, HTTP $code, $size bytes"
+            exit 1
+          fi
