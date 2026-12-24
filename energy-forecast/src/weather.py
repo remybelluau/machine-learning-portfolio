@@ -42,3 +42,12 @@ def forecast_for(day: pd.Timestamp, fetch=get) -> pd.DataFrame:
         table = table[table["time"].dt.normalize() == day.normalize()]
         tables.append(table.assign(point=point))
     return pd.concat(tables, ignore_index=True)
+
+
+def load(folder) -> pd.DataFrame:
+    """All the forecasts saved by src/collect_weather.py. The index is the start of the run (UTC)."""
+    files = sorted(folder.glob("*.csv"))
+    if not files:
+        raise FileNotFoundError(f"No weather file in {folder}. Run src/collect_weather.py first.")
+    table = pd.concat([pd.read_csv(path, parse_dates=["time", "run_utc"]) for path in files])
+    return table.set_index("run_utc").sort_index()

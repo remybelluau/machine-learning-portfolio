@@ -1,0 +1,57 @@
+"""Download the archived weather forecast of every day of the development period.
+
+    python src/collect_weather.py
+
+One small file per day in data/raw/weather/. Days already there are skipped, so the script can be
+stopped and started again. The final test year is not downloaded before the models are frozen.
+"""
+import sys
+import time
+import urllib.error
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+import pandas as pd
+
+import weather
+
+FOLDER = Path(__file__).resolve().parents[1] / "data" / "raw" / "weather"
+LAST_DAY = "2025-11-30"  # end of the development period
+PAUSE = 0.9  # seconds between two calls. Eight places count as eight calls, and the limit is 600 a minute
+
+
+def save(day: pd.Timestamp) -> None:
+    """Download one day. When Open-Meteo says "too many calls", wait as asked instead of insisting."""
+    for _ in range(70):
+        try:
+            table = weather.forecast_for(day)
+            break
+        except urllib.error.HTTPError as error:
+            if error.code != 429:
+                raise
+            time.sleep(60)
+    else:
+        raise RuntimeError("Open-Meteo still refuses after 70 minutes. Start again later.")
+    path = FOLDER / f"{day:%Y-%m-%d}.csv"
+    partial = path.with_suffix(".part")
+    table.assign(run_utc=weather.run_for(day)).to_csv(partial, index=False)
+    partial.replace(path)  # a file is there only when it is complete
+
+
+def main() -> int:
+    FOLDER.mkdir(parents=True, exist_ok=True)
+    days = pd.date_range(weather.FIRST_DAY, LAST_DAY)[::-1]  # most recent first
+    todo = [day for day in days if not (FOLDER / f"{day:%Y-%m-%d}.csv").exists()]
+    with ThreadPoolExecutor(4) as pool:
+        jobs = []
+        for day in todo:
+            jobs.append(pool.submit(save, day))
+            time.sleep(PAUSE)
+        for job in jobs:
+            job.result()
+    print(f"{len(todo)} days downloaded, {len(days)} days in total")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

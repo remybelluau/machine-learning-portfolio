@@ -1,4 +1,4 @@
-# Data quality, day 1
+# Data quality
 
 Files downloaded on 25 December 2026. Full list of checks: `data/processed/quality_report.csv`, rebuilt by
 `python src/collect.py`. This page and the report give counts, not TEPCO figures.
@@ -10,6 +10,7 @@ Files downloaded on 25 December 2026. Full list of checks: `data/processed/quali
 | Missing, duplicated, empty or impossible values | 0 |
 | Strange values, development period only | 0 |
 | Weather archive, one day a month from March 2024 | 34 days of 34 complete, 8 places, 4 variables |
+| Weather archive, development period | 625 days of 625 complete, 16 March 2024 to 30 November 2025 |
 
 ## How to read it
 
@@ -23,6 +24,6 @@ Files downloaded on 25 December 2026. Full list of checks: `data/processed/quali
 
 ## Not checked yet
 
-- The weather archive was sampled, not downloaded in full.
+- The weather archive of the final test year was only sampled.
 - The difference between forecast and observed weather.
 - How much TEPCO corrects its figures after the first publication: this needs several weeks of downloads.
