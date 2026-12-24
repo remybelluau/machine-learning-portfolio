@@ -1,0 +1,52 @@
+# Sources and terms of use
+
+Checked on 25 December 2026 by opening each page or file.
+
+| Source | Content | Period | Step |
+|---|---|---|---|
+| [TEPCO, supply and demand](https://www.tepco.co.jp/forecast/html/area_jukyu-j.html) | Demand, solar output, solar curtailment, other sources (average MW) | From February 2024 | 30 minutes |
+| [TEPCO, older files](https://www.tepco.co.jp/forecast/html/area_jukyu_p-j.html) | Same subjects, other format and unit | April 2016 to January 2024 | 1 hour |
+| [TEPCO, official forecast](https://www.tepco.co.jp/forecast/html/area-download-j.html) | Forecast of demand and of wind and solar output | Monthly archives; July 2024 opened | 30 minutes |
+| [Open-Meteo, single runs](https://open-meteo.com/en/docs/single-runs-api) | ECMWF forecasts exactly as calculated at a given hour | From 14 March 2024 | 1 hour |
+| [Open-Meteo, previous runs](https://open-meteo.com/en/docs/previous-runs-api) | Forecasts made a fixed time ahead | Most models from January 2024 | 1 hour |
+
+## Why 9:00 the day before
+
+Bids on the JEPX day-ahead market close at **10:00 the day before delivery** (trading rules, article 16, version of
+31 August 2026, on the [JEPX website](https://www.jepx.jp/)). A forecast made at 9:00 is still useful to a buyer.
+
+## Terms of use
+
+| Source | What the site says | Consequence here |
+|---|---|---|
+| TEPCO | The [general terms](https://www.tepco.co.jp/legal/) ask for written permission beyond private use. The [request page](https://www.tepco.co.jp/info/rep-j.html) says that non-commercial and personal use needs no request if the 東京電力 copyright is shown | Credit shown. Original files not published. Whether a public portfolio is "personal use" is our reading, not confirmed by TEPCO |
+| Open-Meteo | [Free for non-commercial use](https://open-meteo.com/en/terms), under 10,000 calls a day, CC BY 4.0 | Credit shown |
+| JEPX | Use allowed if the source is named. Nothing explicit on redistribution. Links should point to the home page | Prices are not used in this version |
+
+## Access from GitHub Actions
+
+Tested on 25 December 2026 with `.github/workflows/energy-access-test.yml`.
+
+| Source | Result |
+|---|---|
+| TEPCO, supply and demand | Works |
+| Open-Meteo, single runs and previous runs | Works |
+| TEPCO, archive of the official forecast | **Refused (HTTP 403)**, although it opens from a computer in Japan |
+
+The daily forecast does not need the refused source. A comparison with TEPCO has to be prepared on a computer.
+One successful test does not prove that access will always work.
+
+## Data traps found
+
+1. **"Previous day 1" weather would be a leak.** Open-Meteo defines it as the value predicted 24 hours before each
+   hour. For 18:00 on day D it was made at 18:00 on D-1, after our 9:00 limit. This project uses the ECMWF run of
+   21:00 (Japan time) on D-2. Runs are published 4 to 6 hours after they start.
+2. **The archived TEPCO forecast may not be the one of the day before.** TEPCO says it publishes it in the evening of
+   D-1, but the archived file for 1 July 2024 was written at 23:39 on that same day. In both cases it is later than
+   9:00 on D-1, so it cannot be compared on equal terms.
+3. **At 9:00, most of the previous day is unknown.** TEPCO plans to publish each half-hour within one hour, so
+   demand is known up to about 8:00 on D-1.
+4. **TEPCO corrects past values without notice** and does not provide the old ones. Our tests use corrected values,
+   while a real forecast used the first ones. `src/tepco.py` keeps every replaced file from now on.
+5. **Demand is measured on the grid.** Solar power consumed where it is produced is not in it.
+6. **Open-Meteo calls its older ECMWF runs "hindcasts"**: they may differ slightly from what was published at the time.

@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# Original files belong to TEPCO: downloaded by src/, not republished here.
+data/raw/*
+!data/raw/.gitkeep
+
+# Personal working document, not published.
+BRIEF.md
