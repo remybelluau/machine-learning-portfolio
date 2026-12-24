@@ -8,7 +8,7 @@ import pandas as pd
 import pytest
 
 import powerbi
-from config import DASHBOARD_DIR, POWERBI_CHECK_FILE, POWERBI_FILE, POWERBI_JADA_FILE, PROJECT_DIR
+from config import DASHBOARD_DIR, POWERBI_CHECK_FILE, POWERBI_FILE, POWERBI_JADA_FILE, PROJECT_DIR, RAW_DIR
 
 KEYS = {"month": "dim_date", "maker": "dim_maker", "region": "dim_region", "product": "dim_product",
         "scenario": "dim_scenario"}
@@ -21,6 +21,8 @@ def tables():
     return pd.read_excel(POWERBI_FILE, sheet_name=None, engine="openpyxl")
 
 
+@pytest.mark.skipif(not any((RAW_DIR / "toyota").glob("toyota_*.xlsx")),
+                    reason="The carmakers' files are not in Git: run python src/update.py")
 def test_workbook_is_up_to_date(tables):
     current = powerbi.build_tables()
     assert list(tables) == list(current)

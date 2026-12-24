@@ -5,11 +5,13 @@ import pandas as pd
 import pytest
 
 import h2power
-from config import H2POWER_FILE
+from config import H2POWER_FILE, RAW_DIR
 
 
 @pytest.fixture(scope="module")
 def history():
+    if not any((RAW_DIR / "toyota").glob("toyota_*.xlsx")):
+        pytest.skip("The carmakers' files are not in Git: run python src/update.py")
     return h2power.load_history()
 
 
