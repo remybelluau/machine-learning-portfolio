@@ -1,19 +1,19 @@
 method,group,size,wape
-LightGBM + split by prefecture,French-speaking,medium,35.46
-LightGBM + split by prefecture,French-speaking,small,47.05
+LightGBM + split by prefecture,French-speaking,medium,36.61
+LightGBM + split by prefecture,French-speaking,small,47.42
 LightGBM + split by prefecture,French-speaking,large,24.93
-LightGBM + split by prefecture,English-speaking,large,22.06
-LightGBM + split by prefecture,English-speaking,small,30.24
-LightGBM + split by prefecture,English-speaking,medium,26.67
-LightGBM + split by prefecture,Canada (bilingual),large,24.74
-LightGBM + split by prefecture,Canada (bilingual),small,44.55
-LightGBM + split by prefecture,Canada (bilingual),medium,34.19
-Last known year,French-speaking,medium,43.93
-Last known year,French-speaking,small,52.28
-Last known year,French-speaking,large,33.43
-Last known year,English-speaking,large,41.1
-Last known year,English-speaking,small,39.36
-Last known year,English-speaking,medium,42.75
-Last known year,Canada (bilingual),large,43.63
-Last known year,Canada (bilingual),small,51.09
-Last known year,Canada (bilingual),medium,50.14
+LightGBM + split by prefecture,English-speaking,large,22.92
+LightGBM + split by prefecture,English-speaking,small,30.38
+LightGBM + split by prefecture,English-speaking,medium,27.08
+LightGBM + split by prefecture,Canada (bilingual),large,25.93
+LightGBM + split by prefecture,Canada (bilingual),small,44.96
+LightGBM + split by prefecture,Canada (bilingual),medium,34.72
+Last known year,French-speaking,medium,44.98
+Last known year,French-speaking,small,52.43
+Last known year,French-speaking,large,33.26
+Last known year,English-speaking,large,42.2
+Last known year,English-speaking,small,39.58
+Last known year,English-speaking,medium,43.53
+Last known year,Canada (bilingual),large,44.92
+Last known year,Canada (bilingual),small,51.31
+Last known year,Canada (bilingual),medium,51.22
