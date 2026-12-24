@@ -1,0 +1,15 @@
+{
+  "name": "Japan Auto Market Intelligence",
+  "dataColors": ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#898781"],
+  "background": "#FFFFFF",
+  "foreground": "#191919",
+  "tableAccent": "#257de0",
+  "good": "#257de0",
+  "neutral": "#898781",
+  "bad": "#ec4647",
+  "textClasses": {
+    "title": { "fontFace": "Segoe UI Semibold", "fontSize": 12, "color": "#191919" },
+    "label": { "fontFace": "Segoe UI", "fontSize": 10, "color": "#666666" },
+    "callout": { "fontFace": "Segoe UI Semibold", "fontSize": 24, "color": "#191919" }
+  }
+}

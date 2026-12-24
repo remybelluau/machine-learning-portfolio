@@ -1,0 +1,9 @@
+powertrain,powertrain_name,powertrain_group,has_fuel_tank,has_hydrogen_tank,sort_order
+petrol,Petrol,Combustion,true,false,1
+diesel,Diesel,Combustion,true,false,2
+HEV,Hybrid,Hybrid,true,false,3
+PHEV,Plug-in hybrid,Hybrid,true,false,4
+BEV,Battery electric,Electric,false,false,5
+FCEV,Hydrogen fuel cell,Electric,false,true,6
+other,LPG and others,Combustion,,false,7
+all,Not split,Not split,,,8

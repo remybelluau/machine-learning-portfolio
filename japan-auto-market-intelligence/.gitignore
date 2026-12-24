@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environment
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Secrets (never publish)
+.env
+.streamlit/secrets.toml
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Original files belong to their publishers: they are downloaded by the scripts
+# in src/, not republished here. data/processed/ is kept in Git.
+data/raw/*
+!data/raw/.gitkeep
+
+# The database is rebuilt from data/processed/
+*.duckdb
+*.duckdb.wal
+
+# Rebuilt by src/forecast.py (about 5 minutes)
+data/processed/backtest.csv
+
+# Temporary files of Power BI
+*.pbix.tmp
+
+# JADA does not allow its data to be republished: it stays on this computer.
+data/processed/local/
+
+# Notebooks run with JADA data: their results stay on this computer too.
+notebooks/local/
+
+# Interview preparation: personal, not published.
+NOTES_ENTRETIEN.md

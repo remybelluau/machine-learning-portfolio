@@ -1,0 +1,12 @@
+maker,maker_type,in_scope
+Toyota,Japanese carmaker,true
+Honda,Japanese carmaker,true
+Nissan,Japanese carmaker,true
+Daihatsu,Japanese carmaker,false
+Hino,Japanese carmaker,false
+Isuzu,Japanese carmaker,false
+Mazda,Japanese carmaker,false
+Mitsubishi,Japanese carmaker,false
+Subaru,Japanese carmaker,false
+Suzuki,Japanese carmaker,false
+Imported,Built abroad (all brands),false

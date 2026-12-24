@@ -1,0 +1,12 @@
+model,bev_share,phev_share,type,source
+Leaf,1,0,fact,Electric model
+New Leaf,1,0,fact,Electric model
+Ariya,1,0,fact,Electric model
+Micra BEV,1,0,fact,Electric model (name in the Nissan file)
+N7,1,0,fact,https://en.wikipedia.org/wiki/Nissan_N7
+D60 EV,1,0,fact,Electric model (name in the Nissan file)
+Venucia VX6,1,0,fact,https://en.wikipedia.org/wiki/Venucia_VX6
+N6,0,1,fact,https://en.wikipedia.org/wiki/Nissan_N6
+V-online-PHEV,0,1,fact,Plug-in hybrid (name in the Nissan file)
+Rogue PHEV,0,1,fact,Plug-in hybrid (name in the Nissan file)
+NX8,0.5,0.5,assumption,"Sold as electric and with a petrol range extender; Nissan does not publish the split: https://global.nissannews.com/en/releases/dongfeng-nissan-launches-the-all-new-nx8-in-china"

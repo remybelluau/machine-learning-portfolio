@@ -1,0 +1,13 @@
+parameter,value,type,explanation,source
+tanks_per_car,3,fact,Toyota Mirai (second generation). Toyota gives the mass of hydrogen but the number of tanks comes from Wikipedia,https://en.wikipedia.org/wiki/Toyota_Mirai
+tanks_per_light_truck,2,fact,Light truck based on the Isuzu Elf (2023): 10.5 kg of hydrogen,https://fullload.bestcarweb.jp/news/369866
+tanks_per_heavy_truck,6,fact,Hino Profia Z FCV (October 2025): 50 kg of hydrogen,https://www.hino.co.jp/corp/news/2025/20250917-003984.html
+trucks_today,160,fact,Commercial hydrogen vehicles in Japan in May 2025. Press figure; no official count was found,https://drivinghydrogen.com/2025/05/30/japan-to-introduce-%C2%A5700-kg-hydrogen-fuel-subsidy-to-kickstart-commercial-uptake/
+trucks_today_year,2025,fact,Year of the figure above,same article
+truck_launch_year,2023,assumption,Year of the first light trucks: the clock of the diffusion starts here,https://fullload.bestcarweb.jp/news/369866
+truck_target,17000,fact,Commercial hydrogen vehicles that Japan needs in 2030 according to government forecasts. The article says 'over 17000',https://drivinghydrogen.com/2025/05/30/japan-to-introduce-%C2%A5700-kg-hydrogen-fuel-subsidy-to-kickstart-commercial-uptake/
+truck_target_year,2030,fact,Year of the target,same article
+heavy_share,0.294,assumption,5000 heavy trucks out of 17000. TO CONFIRM: seen in a search extract of a METI document that could not be opened automatically,https://www.meti.go.jp/shingikai/mono_info_service/mobility_hydrogen/pdf/007_03_00.pdf
+central_delay_years,5,assumption,Central scenario: the target is reached five years late,Choice made for version 1
+past_achievement,0.0424,fact,Low scenario: share of the 2025 target reached by hydrogen cars (8487 cars in March 2026 for a target of 200000),https://www.cev-pc.or.jp/tokei/hoyuudaisu.html and https://www.env.go.jp/seisaku/list/ondanka_saisei/lowcarbon-h2-sc/PDF/hydrogen_policies_of_each_country.pdf
+last_year,2035,assumption,Last year of the scenarios,Choice made for version 1
