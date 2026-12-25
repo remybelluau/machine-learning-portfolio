@@ -37,11 +37,15 @@ gave 51%: the intervals had to be corrected with the errors of the last 90 known
 of the days exceeded in the same season of the two years before. With an alert from 30%, 35 of the 42 very high peaks of
 the year were announced, with 14 false alerts.
 
+**How much solar power?** In daylight, the average error is 899 MW, against 1,947 MW for the best simple rule. Here the plain
+linear model is the best one. Its 80% interval contains the output 81% of the time.
+
 ## What does not work yet
 
 - **The first winter is weak.** In December 2024 the linear model and LightGBM, used alone, are worse than the simple
   rule: they had never seen a winter. The combined model is better, but forecasts too little demand in January 2025.
 - **The intervals are too narrow on days off from Monday to Friday:** 68% inside instead of 80%, on 22 days only.
+- **The solar intervals are too narrow in spring** (76% instead of 80%) and too wide in winter (88%).
 - **Winter peaks cannot be judged:** there were only 3 very high ones, and 2 were not announced.
 - **August is still weak**, and the cause is not known yet.
 - Three ideas were tried and not kept, because their gain could be luck: heat stored in buildings, weather of the
@@ -60,6 +64,7 @@ the year were announced, with 14 false alerts.
 - Four changes to improve the model, one kept: [notebook 03](notebooks/03_improving_the_model.ipynb)
 - Intervals, and whether they keep their promise: [notebook 04](notebooks/04_intervals.ipynb)
 - Probability of a very high peak: [notebook 05](notebooks/05_peak_risk.ipynb)
+- Solar output: [notebook 06](notebooks/06_solar_output.ipynb)
 
 ## No data from the future
 
@@ -83,6 +88,7 @@ python src/improve.py            # about 8 minutes
 python src/intervals.py          # about 8 minutes
 python src/tepco_hourly.py       # older files, 2016 to January 2024
 python src/peak.py
+python src/solar.py              # about 8 minutes
 pytest
 ```
 

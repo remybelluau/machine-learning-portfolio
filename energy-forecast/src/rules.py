@@ -23,4 +23,15 @@ def last_similar_day(known: Known, target: str = "demand") -> np.ndarray:
     return np.full(48, np.nan)
 
 
+def average_of_last_week(known: Known, target: str = "demand") -> np.ndarray:
+    """Same time, average of the last seven complete days."""
+    return np.mean([same_slots(known.history[target], known.day, back) for back in range(2, 9)], axis=0)
+
+
+def last_known_day(known: Known, target: str = "demand") -> np.ndarray:
+    """Same time, two days before: the last complete day at 9:00."""
+    return same_slots(known.history[target], known.day, 2)
+
+
+SOLAR_RULES = {"last_known_day": last_known_day, "average_of_last_week": average_of_last_week}
 RULES = {"last_week": last_week, "last_similar_day": last_similar_day}

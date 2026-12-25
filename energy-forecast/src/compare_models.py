@@ -6,6 +6,7 @@
 Same days as `score_rules.py`: December 2024 to November 2025. The final test year is dropped at once.
 Writes errors only in data/processed/. The forecasts stay in data/raw/, which is not published.
 """
+import hashlib
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -29,13 +30,30 @@ BEST = "linear_then_lightgbm"
 MEASURES = ["mae_mw", "mape_pct", "peak_error_mw", "peak_time_error_h"]
 
 
+def fingerprint() -> str:
+    """Changes as soon as a raw file, or the code that builds the inputs, changes."""
+    seen = hashlib.sha256()
+    for name in ("days", "features", "known", "tepco", "weather"):
+        seen.update((PROJECT / "src" / f"{name}.py").read_bytes())
+    for path in sorted([*(PROJECT / "data/raw/tepco").glob("*.csv"), *(PROJECT / "data/raw/weather").glob("*.csv")]):
+        seen.update(f"{path.name} {path.stat().st_size} {path.stat().st_mtime_ns}".encode())
+    return seen.hexdigest()
+
+
 def read_inputs() -> tuple[pd.DataFrame, pd.Series]:
+    """Every input and the demand, for the development period. Kept on disk until the code or the data changes."""
+    kept, now = PROJECT / "data" / "raw" / "inputs.pkl", fingerprint()
+    if kept.exists():
+        before, x, y = pd.read_pickle(kept)
+        if before == now:
+            return x, y
     table = tepco.load(PROJECT / "data" / "raw" / "tepco").loc[:LAST_DEVELOPMENT_DAY]
     forecasts = weather.load(PROJECT / "data" / "raw" / "weather")
     x = build_many(pd.date_range(weather.FIRST_DAY, LAST_DEVELOPMENT_DAY), table, forecasts)
     y = table["demand"].reindex(x.index)
     if without_ideas(x).isna().any().any() or y.isna().any():
         raise SystemExit("Some inputs are empty.")
+    pd.to_pickle((now, x, y), kept)
     return x, y
 
 

@@ -1,0 +1,31 @@
+level,method,kind,group,days,inside_pct,low_95,high_95,width_mw,score_mw
+80,past errors,all,all days,365,77.8,74.9,81.9,2902.0,4347.9
+80,quantiles,all,all days,365,58.5,54.0,61.0,1906.1,4517.6
+80,corrected quantiles,all,all days,365,81.2,78.9,83.8,2913.8,4049.7
+95,past errors,all,all days,365,94.1,92.6,95.8,4994.7,6315.5
+95,quantiles,all,all days,365,79.6,76.0,81.7,2888.7,7584.7
+95,corrected quantiles,all,all days,365,95.5,94.4,96.5,4685.6,5740.2
+80,past errors,season,winter,90,86.7,,,3045.9,3950.6
+80,quantiles,season,winter,90,49.1,,,1219.9,3575.7
+80,corrected quantiles,season,winter,90,87.8,,,2626.1,3171.8
+80,past errors,season,spring,92,63.9,,,2342.6,4498.6
+80,quantiles,season,spring,92,59.3,,,1991.4,4691.5
+80,corrected quantiles,season,spring,92,76.4,,,2836.0,4187.7
+80,past errors,season,summer,92,79.7,,,2907.5,4249.9
+80,quantiles,season,summer,92,65.4,,,2132.0,4465.3
+80,corrected quantiles,season,summer,92,80.8,,,2920.3,4155.3
+80,past errors,season,autumn,91,83.6,,,3421.5,4651.1
+80,quantiles,season,autumn,91,57.2,,,2129.8,5220.5
+80,corrected quantiles,season,autumn,91,81.3,,,3253.3,4536.0
+95,past errors,season,winter,90,96.2,,,5045.6,5927.0
+95,quantiles,season,winter,90,73.7,,,2159.7,6410.8
+95,corrected quantiles,season,winter,90,97.4,,,4331.0,4772.4
+95,past errors,season,spring,92,88.4,,,4252.3,6561.4
+95,quantiles,season,spring,92,80.0,,,3000.3,8089.7
+95,corrected quantiles,season,spring,92,94.0,,,4541.9,5932.4
+95,past errors,season,summer,92,95.3,,,5168.4,6029.7
+95,quantiles,season,summer,92,86.4,,,3141.0,6700.4
+95,corrected quantiles,season,summer,92,95.7,,,4793.7,5622.5
+95,past errors,season,autumn,91,97.4,,,5596.6,6738.9
+95,quantiles,season,autumn,91,75.6,,,3086.0,9169.0
+95,corrected quantiles,season,autumn,91,95.3,,,5032.1,6528.6

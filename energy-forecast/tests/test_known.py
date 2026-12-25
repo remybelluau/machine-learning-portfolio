@@ -8,7 +8,7 @@ import pytest
 
 from features import PEOPLE, area_weather, build
 from known import known_at_nine
-from rules import RULES
+from rules import RULES, SOLAR_RULES
 from weather import VARIABLES
 
 DAYS = pd.to_datetime(["2025-01-06", "2025-05-07", "2025-08-14", "2025-11-26"])  # after New Year, holidays, Obon, plain
@@ -43,7 +43,7 @@ def everything(day, tepco, weather):
     """All the inputs and all the rules, for every target."""
     known = known_at_nine(day, tepco, weather)
     result = build(known)
-    for name, rule in RULES.items():
+    for name, rule in (RULES | SOLAR_RULES).items():
         for target in ("demand", "solar"):
             result[f"{name}_{target}"] = rule(known, target)
     return result
