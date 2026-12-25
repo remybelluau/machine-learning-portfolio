@@ -24,7 +24,8 @@ def made_up_weather(days):
     """Three runs for each day: 12:00 UTC two days before (the good one), then two that come out too late."""
     random = np.random.default_rng(1)
     parts = []
-    for day in days:
+    earlier = [day - pd.Timedelta(days=back) for day in days for back in (1, 2, 7)]
+    for day in sorted({*days, *earlier}):
         for hours_before in (36, 30, 12):
             for point in PEOPLE:
                 table = pd.DataFrame({"time": pd.date_range(day, periods=24, freq="h"), "point": point})
@@ -100,6 +101,31 @@ def test_a_missing_place_gives_no_average():
     weather = made_up_weather([day])
     weather = weather[weather["point"] != "Kofu"]
     assert area_weather(weather[weather.index == weather.index.min()], day)["temperature_2m"].isna().all()
+
+
+def test_the_weather_of_the_days_before(tables):
+    """Each day before uses the run made for it, never a later one that knew more."""
+    day = pd.Timestamp("2025-05-07")
+    known = known_at_nine(day, *tables)
+    for back in (1, 2, 7):
+        assert known.earlier[back].index.unique().tolist() == [day - pd.Timedelta(days=back, hours=36)]
+        assert known.earlier[back]["time"].dt.normalize().unique().tolist() == [day - pd.Timedelta(days=back)]
+
+
+def test_heat_of_the_last_24_hours():
+    day = pd.Timestamp("2025-08-06")
+    parts = []
+    for back, temperature in [(0, 34.0), (1, 26.0), (2, 25.0), (7, 10.0)]:  # needs: 10, 2 and 1 above 24, 6 below 16
+        date = day - pd.Timedelta(days=back)
+        for point in PEOPLE:
+            table = pd.DataFrame({"time": pd.date_range(date, periods=24, freq="h"), "point": point, "temperature_2m": temperature,
+                                  "relative_humidity_2m": 50.0, "cloud_cover": 0.0, "shortwave_radiation": 0.0})
+            parts.append(table.set_index(pd.DatetimeIndex([date - pd.Timedelta(hours=36)] * 24, name="run_utc")))
+    x = build(known_at_nine(day, made_up_tepco(), pd.concat(parts).sort_index()))
+    assert x["cooling_last_24h"].iloc[0] == pytest.approx((47 * 2 + 10) / 48)
+    assert x["cooling_last_24h"].iloc[-1] == pytest.approx(10)
+    assert (x["cooling_2d_ago"] == 1).all() and (x["heating_7d_ago"] == 6).all() and (x["heating_2d_ago"] == 0).all()
+    assert x["humid_heat"].to_numpy() == pytest.approx(5)
 
 
 def test_the_history_stops_at_the_last_published_half_hour(tables):

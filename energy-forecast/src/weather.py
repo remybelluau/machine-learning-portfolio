@@ -14,7 +14,7 @@ from tepco import get
 URL = "https://single-runs-api.open-meteo.com/v1/forecast?"
 VARIABLES = ["temperature_2m", "relative_humidity_2m", "shortwave_radiation", "cloud_cover"]
 FIRST_DAY = "2024-03-16"  # the archive starts with the runs of 14 March 2024
-# Capitals of the eight prefectures that TEPCO supplies entirely. Weights: to be decided on day 2.
+# Capitals of the eight prefectures that TEPCO supplies entirely. Weights: see src/features.py.
 POINTS = {
     "Tokyo": (35.69, 139.69), "Yokohama": (35.45, 139.64), "Saitama": (35.86, 139.65), "Chiba": (35.61, 140.12),
     "Mito": (36.34, 140.45), "Utsunomiya": (36.57, 139.88), "Maebashi": (36.39, 139.06), "Kofu": (35.66, 138.57),

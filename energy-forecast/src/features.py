@@ -10,7 +10,14 @@ from weather import VARIABLES
 # Assumption: electricity follows population. Factories and eastern Shizuoka are not represented.
 PEOPLE = {"Tokyo": 14_047_594, "Yokohama": 9_237_337, "Saitama": 7_344_765, "Chiba": 6_284_480,
           "Mito": 2_867_009, "Utsunomiya": 1_933_146, "Maebashi": 1_939_110, "Kofu": 809_974}
-HEATING_BELOW, COOLING_ABOVE = 18.0, 22.0  # degrees C, chosen by hand, tested in notebook 02
+# Degrees C. The best of nine pairs in notebook 02, tried on the scored days: the scores are slightly flattering.
+HEATING_BELOW, COOLING_ABOVE = 16.0, 24.0
+# Ideas tried in notebook 03 and not kept: no clear gain. `build` still gives them, `without_ideas` removes them.
+IDEAS = {
+    "last 24 hours": ["heating_last_24h", "cooling_last_24h"],
+    "weather of compared days": ["heating_2d_ago", "cooling_2d_ago", "heating_7d_ago", "cooling_7d_ago"],
+    "humid heat": ["humid_heat"],
+}
 DAY = pd.Timedelta(days=1)
 
 
@@ -37,6 +44,11 @@ def area_weather(forecast: pd.DataFrame, day: pd.Timestamp) -> pd.DataFrame:
     table = hourly.reindex(slots).interpolate(limit=1)
     table["shortwave_radiation"] = radiation.reindex(slots).ffill(limit=1)
     return table[VARIABLES]
+
+
+def needs(temperature: pd.Series) -> tuple[pd.Series, pd.Series]:
+    """Degrees below the heating limit and above the cooling limit."""
+    return (HEATING_BELOW - temperature).clip(lower=0), (temperature - COOLING_ABOVE).clip(lower=0)
 
 
 def build(known: Known) -> pd.DataFrame:
@@ -67,9 +79,22 @@ def build(known: Known) -> pd.DataFrame:
     # Weather forecast
     table = area_weather(known.weather, day)
     x[VARIABLES] = table[VARIABLES]
-    x["heating"] = (HEATING_BELOW - x["temperature_2m"]).clip(lower=0)
-    x["cooling"] = (x["temperature_2m"] - COOLING_ABOVE).clip(lower=0)
+    x["heating"], x["cooling"] = needs(x["temperature_2m"])
+
+    # Buildings keep the heat and the cold: average need of the last 24 hours. Part of it belongs to the day before.
+    earlier = {back: needs(area_weather(part, day - back * DAY)["temperature_2m"]) for back, part in known.earlier.items()}
+    for number, name in enumerate(("heating", "cooling")):
+        two_days = np.concatenate([earlier[1][number], x[name]])
+        x[f"{name}_last_24h"] = [two_days[slot + 1:slot + 49].mean() for slot in range(48)]
+        for back in (2, 7):  # the past demand used above depends on the weather of its own day
+            x[f"{name}_{back}d_ago"] = earlier[back][number].to_numpy()
+    x["humid_heat"] = x["cooling"] * x["relative_humidity_2m"] / 100
     return x
+
+
+def without_ideas(x: pd.DataFrame) -> pd.DataFrame:
+    """The inputs that the models use."""
+    return x.drop(columns=sum(IDEAS.values(), []))
 
 
 def build_many(days, tepco: pd.DataFrame, weather: pd.DataFrame) -> pd.DataFrame:

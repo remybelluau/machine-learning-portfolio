@@ -1,4 +1,4 @@
-"""Compare the models with the simple rules, then change the inputs to see what each one brings.
+"""First version of the models (notebook 02): compare them with the simple rules, then change the inputs to see what each one brings.
 
     python src/compare_models.py            # everything, several minutes
     python src/compare_models.py models     # only one part: models, blocks, inputs or limits
@@ -16,7 +16,7 @@ import pandas as pd
 import tepco
 import weather
 from days import is_off
-from features import build_many
+from features import build_many, without_ideas
 from models import GROUPS, MODELS
 from score_rules import SEASONS, day_errors
 from validate import rolling_forecast
@@ -34,7 +34,7 @@ def read_inputs() -> tuple[pd.DataFrame, pd.Series]:
     forecasts = weather.load(PROJECT / "data" / "raw" / "weather")
     x = build_many(pd.date_range(weather.FIRST_DAY, LAST_DEVELOPMENT_DAY), table, forecasts)
     y = table["demand"].reindex(x.index)
-    if x.isna().any().any() or y.isna().any():
+    if without_ideas(x).isna().any().any() or y.isna().any():
         raise SystemExit("Some inputs are empty.")
     return x, y
 
@@ -118,8 +118,14 @@ def with_limits(heating_below: float, cooling_above: float):
                               cooling=(x["temperature_2m"] - cooling_above).clip(lower=0))
 
 
+def first_version(x: pd.DataFrame) -> pd.DataFrame:
+    """The inputs of notebook 02: heating below 18 degrees C, cooling above 22, none of the later ideas."""
+    return with_limits(18, 22)(without_ideas(x))
+
+
 def main(parts) -> int:
     x, y = read_inputs()
+    x = first_version(x)
     if "models" in parts:
         score_models(x, y)
     if "blocks" in parts:

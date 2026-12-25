@@ -1,10 +1,11 @@
 # Tokyo electricity: what can be known the day before?
 
 Forecast of the electricity demand of the Tokyo area for the 48 half-hours of the next day, made at 9:00 (Japan time)
-the day before.
+the day before. It is designed for an electricity retailer that buys on the day-ahead market.
 
-**Status: day 3 of the project. The models are compared on the development period. The final test, on a year that no
-model has seen, is still to come: the figures below are not the final result.**
+**Status: work in progress ([roadmap](docs/roadmap.md)). The models are compared on the
+development period. The final test, on a year that no model has seen, is still to come: the figures below are not the
+final result.**
 
 ## Result so far
 
@@ -17,10 +18,11 @@ by a model trained only on the days known when that month starts.
 | Rule: same time, last similar day (working or off) | 2,297 MW | 6.9% |
 | LightGBM | 1,262 MW | 3.8% |
 | Linear model | 1,099 MW | 3.4% |
-| **Linear model, then LightGBM on what is left** | **973 MW** | **3.0%** |
+| Linear model, then LightGBM on what is left | 973 MW | 3.0% |
+| **The same, with better temperature limits** | **915 MW** | to come |
 
-- The combined model is 1,324 MW better than the best rule (95% interval 1,056 to 1,662), and better in each of the 12
-  months.
+- Before the new limits, the combined model is already 1,324 MW better than the best rule (95% interval 1,056 to
+  1,662), and better in each of the 12 months.
 - It is also 126 MW better than the linear model alone (63 to 203): a small gain, but a clear one.
 - **The weather forecast matters most.** Without it, the error of the combined model rises to 1,777 MW. It rises to
   1,568 MW without the calendar and to 1,294 MW without the recent past.
@@ -31,10 +33,11 @@ by a model trained only on the days known when that month starts.
 
 - **The first winter is weak.** In December 2024 the linear model and LightGBM, used alone, are worse than the simple
   rule: they had never seen a winter. The combined model is better, but forecasts too little demand in January 2025.
-- The temperature limits for heating and cooling (18 and 22°C) were chosen by hand and are not the best ones: 16 and
-  24°C give 915 MW. They are not changed yet, because that pair was found on the scored days.
-- The best of three models was chosen on the same days as the scores above, so its score is slightly flattering. Only
-  the final test will tell.
+- **August is still weak**, and the cause is not known yet.
+- Three ideas were tried and not kept, because their gain could be luck: heat stored in buildings, weather of the
+  compared days, humid heat ([notebook 03](notebooks/03_improving_the_model.ipynb)).
+- The model and its temperature limits (heating below 16°C, cooling above 24°C) were chosen on the same days as the
+  scores above, so the scores are flattering. Only the final test will tell.
 - There is no comparison with the official TEPCO forecast: it is published later than 9:00 the day before, so it would
   not be on equal terms ([details](docs/sources.md)).
 
@@ -44,6 +47,7 @@ by a model trained only on the days known when that month starts.
 - Quality of the data: [docs/data_quality.md](docs/data_quality.md)
 - Exploration and simple rules: [notebook 01](notebooks/01_exploration_and_simple_rules.ipynb)
 - Models, rolling validation, value of each input: [notebook 02](notebooks/02_models_and_inputs.ipynb)
+- Four changes to improve the model, one kept: [notebook 03](notebooks/03_improving_the_model.ipynb)
 
 ## No data from the future
 
@@ -63,6 +67,7 @@ python src/collect.py            # TEPCO files and checks
 python src/collect_weather.py    # about 20 minutes, can be stopped and started again
 python src/score_rules.py
 python src/compare_models.py     # about 15 minutes
+python src/improve.py            # about 8 minutes
 pytest
 ```
 
