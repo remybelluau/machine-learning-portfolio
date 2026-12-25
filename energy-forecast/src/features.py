@@ -10,7 +10,7 @@ from weather import VARIABLES
 # Assumption: electricity follows population. Factories and eastern Shizuoka are not represented.
 PEOPLE = {"Tokyo": 14_047_594, "Yokohama": 9_237_337, "Saitama": 7_344_765, "Chiba": 6_284_480,
           "Mito": 2_867_009, "Utsunomiya": 1_933_146, "Maebashi": 1_939_110, "Kofu": 809_974}
-HEATING_BELOW, COOLING_ABOVE = 18.0, 22.0  # degrees C, chosen by hand. To be tested on day 3
+HEATING_BELOW, COOLING_ABOVE = 18.0, 22.0  # degrees C, chosen by hand, tested in notebook 02
 DAY = pd.Timedelta(days=1)
 
 

@@ -1,0 +1,10 @@
+model,change,mae_mw,cost_mw,low_95,high_95
+linear,without calendar,1557.8,458.9,335.1,589.5
+linear,without recent history,1501.2,402.3,278.6,541.2
+linear,without weather,1731.7,632.8,478.7,817.7
+lightgbm,without calendar,1778.0,515.7,409.0,640.4
+lightgbm,without recent history,1483.5,221.3,56.9,419.5
+lightgbm,without weather,1919.9,657.6,521.8,816.7
+linear_then_lightgbm,without calendar,1568.2,595.0,473.9,746.1
+linear_then_lightgbm,without recent history,1293.8,320.5,187.0,464.6
+linear_then_lightgbm,without weather,1776.6,803.3,659.8,967.9

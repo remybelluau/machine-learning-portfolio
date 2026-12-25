@@ -3,31 +3,53 @@
 Forecast of the electricity demand of the Tokyo area for the 48 half-hours of the next day, made at 9:00 (Japan time)
 the day before.
 
-**Status: day 2 of the project. The data is checked and the score to beat is known. There is no model yet.**
+**Status: day 3 of the project. The models are compared on the development period. The final test, on a year that no
+model has seen, is still to come: the figures below are not the final result.**
 
-## The score to beat
+## Result so far
 
-Two simple rules were tested on every day from December 2024 to November 2025, with only what is known at 9:00 the day
-before.
+Every day from December 2024 to November 2025, with only what is known at 9:00 the day before. Each month is forecast
+by a model trained only on the days known when that month starts.
 
-| Rule | Average error | In % |
+| Forecast | Average error | In % |
 |---|---|---|
-| Same time last week | 3,042 MW | 9.2% |
-| **Same time, last similar day (working or off)** | **2,297 MW** | **6.9%** |
+| Rule: same time last week | 3,042 MW | 9.2% |
+| Rule: same time, last similar day (working or off) | 2,297 MW | 6.9% |
+| LightGBM | 1,262 MW | 3.8% |
+| Linear model | 1,099 MW | 3.4% |
+| **Linear model, then LightGBM on what is left** | **973 MW** | **3.0%** |
 
-The best rule fails when the weather changes: its error is about four times larger when the temperature moves by more
-than 6°C than when it moves by less than 1°C. A model with the weather forecast should do better. This is not proven yet.
+- The combined model is 1,324 MW better than the best rule (95% interval 1,056 to 1,662), and better in each of the 12
+  months.
+- It is also 126 MW better than the linear model alone (63 to 203): a small gain, but a clear one.
+- **The weather forecast matters most.** Without it, the error of the combined model rises to 1,777 MW. It rises to
+  1,568 MW without the calendar and to 1,294 MW without the recent past.
+- Taken one at a time, 4 of the 24 inputs tested are clearly useful: day off, demand of this morning, heating need and
+  humidity. Most of the others repeat each other.
+
+## What does not work yet
+
+- **The first winter is weak.** In December 2024 the linear model and LightGBM, used alone, are worse than the simple
+  rule: they had never seen a winter. The combined model is better, but forecasts too little demand in January 2025.
+- The temperature limits for heating and cooling (18 and 22°C) were chosen by hand and are not the best ones: 16 and
+  24°C give 915 MW. They are not changed yet, because that pair was found on the scored days.
+- The best of three models was chosen on the same days as the scores above, so its score is slightly flattering. Only
+  the final test will tell.
+- There is no comparison with the official TEPCO forecast: it is published later than 9:00 the day before, so it would
+  not be on equal terms ([details](docs/sources.md)).
 
 ## Done so far
 
 - Sources, terms of use and known traps: [docs/sources.md](docs/sources.md)
 - Quality of the data: [docs/data_quality.md](docs/data_quality.md)
 - Exploration and simple rules: [notebook 01](notebooks/01_exploration_and_simple_rules.ipynb)
+- Models, rolling validation, value of each input: [notebook 02](notebooks/02_models_and_inputs.ipynb)
 
 ## No data from the future
 
 Every input goes through one function, `known_at_nine` in `src/known.py`. A test replaces all the data published after
 9:00 the day before by absurd values, for demand, solar output and weather, and checks that no input changes.
+Another test does the same with the training: absurd values on the scored days must not change their forecast.
 
 ## Run it
 
@@ -40,6 +62,7 @@ pip install -r requirements.txt
 python src/collect.py            # TEPCO files and checks
 python src/collect_weather.py    # about 20 minutes, can be stopped and started again
 python src/score_rules.py
+python src/compare_models.py     # about 15 minutes
 pytest
 ```
 

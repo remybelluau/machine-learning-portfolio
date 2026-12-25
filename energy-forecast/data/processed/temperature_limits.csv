@@ -1,0 +1,9 @@
+model,change,mae_mw,cost_mw,low_95,high_95
+linear_then_lightgbm,"heating below 16, cooling above 20",959.1,-14.1,-46.4,17.1
+linear_then_lightgbm,"heating below 16, cooling above 22",941.8,-31.5,-62.4,-0.8
+linear_then_lightgbm,"heating below 16, cooling above 24",915.2,-58.1,-98.9,-26.4
+linear_then_lightgbm,"heating below 18, cooling above 20",977.2,3.9,-21.9,32.0
+linear_then_lightgbm,"heating below 18, cooling above 24",945.4,-27.9,-60.8,-1.2
+linear_then_lightgbm,"heating below 20, cooling above 20",1005.9,32.6,10.0,58.1
+linear_then_lightgbm,"heating below 20, cooling above 22",1005.3,32.1,6.1,63.4
+linear_then_lightgbm,"heating below 20, cooling above 24",997.8,24.5,-17.9,65.5
