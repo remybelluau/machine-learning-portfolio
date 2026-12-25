@@ -19,7 +19,7 @@ by a model trained only on the days known when that month starts.
 | LightGBM | 1,262 MW | 3.8% |
 | Linear model | 1,099 MW | 3.4% |
 | Linear model, then LightGBM on what is left | 973 MW | 3.0% |
-| **The same, with better temperature limits** | **915 MW** | to come |
+| **The same, with better temperature limits** | **915 MW** | **2.8%** |
 
 - Before the new limits, the combined model is already 1,324 MW better than the best rule (95% interval 1,056 to
   1,662), and better in each of the 12 months.
@@ -29,10 +29,15 @@ by a model trained only on the days known when that month starts.
 - Taken one at a time, 4 of the 24 inputs tested are clearly useful: day off, demand of this morning, heating need and
   humidity. Most of the others repeat each other.
 
+**How sure is it?** Each forecast comes with an interval. The 80% interval contains the demand 81% of the time over the
+year, and the 95% interval 96% of the time. The 80% interval is 3.0 GW wide on average. LightGBM alone promised 80% and
+gave 51%: the intervals had to be corrected with the errors of the last 90 known days.
+
 ## What does not work yet
 
 - **The first winter is weak.** In December 2024 the linear model and LightGBM, used alone, are worse than the simple
   rule: they had never seen a winter. The combined model is better, but forecasts too little demand in January 2025.
+- **The intervals are too narrow on days off from Monday to Friday:** 68% inside instead of 80%, on 22 days only.
 - **August is still weak**, and the cause is not known yet.
 - Three ideas were tried and not kept, because their gain could be luck: heat stored in buildings, weather of the
   compared days, humid heat ([notebook 03](notebooks/03_improving_the_model.ipynb)).
@@ -48,6 +53,7 @@ by a model trained only on the days known when that month starts.
 - Exploration and simple rules: [notebook 01](notebooks/01_exploration_and_simple_rules.ipynb)
 - Models, rolling validation, value of each input: [notebook 02](notebooks/02_models_and_inputs.ipynb)
 - Four changes to improve the model, one kept: [notebook 03](notebooks/03_improving_the_model.ipynb)
+- Intervals, and whether they keep their promise: [notebook 04](notebooks/04_intervals.ipynb)
 
 ## No data from the future
 
@@ -68,6 +74,7 @@ python src/collect_weather.py    # about 20 minutes, can be stopped and started 
 python src/score_rules.py
 python src/compare_models.py     # about 15 minutes
 python src/improve.py            # about 8 minutes
+python src/intervals.py          # about 8 minutes
 pytest
 ```
 
