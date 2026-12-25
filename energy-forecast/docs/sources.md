@@ -9,6 +9,8 @@ Checked on 25 December 2026 by opening each page or file.
 | [TEPCO, official forecast](https://www.tepco.co.jp/forecast/html/area-download-j.html) | Forecast of demand and of wind and solar output | Monthly archives; July 2024 opened | 30 minutes |
 | [Open-Meteo, single runs](https://open-meteo.com/en/docs/single-runs-api) | ECMWF forecasts exactly as calculated at a given hour | From 14 March 2024 | 1 hour |
 | [Open-Meteo, previous runs](https://open-meteo.com/en/docs/previous-runs-api) | Forecasts made a fixed time ahead | Most models from January 2024 | 1 hour |
+| [Open-Meteo, historical weather](https://open-meteo.com/en/docs/historical-weather-api) | ERA5: past weather, reconstructed. Only to judge the forecasts | From 1940 | 1 hour |
+| [Japan Meteorological Agency](https://www.data.jma.go.jp/stats/etrn/index.php) | Temperature measured at Tokyo, Yokohama and Utsunomiya. Only to check ERA5 | March 2024 to November 2025 | 1 day |
 | 2020 census, Statistics Bureau of Japan, in this [Ministry of Health table](https://www.mhlw.go.jp/toukei/saikin/hw/eisei/20/dl/sanko2.pdf) | People living in each prefecture | 1 October 2020 | - |
 
 The weather of the area is the average of eight cities, weighted by the population of their prefecture. This assumes that
@@ -25,6 +27,7 @@ Bids on the JEPX day-ahead market close at **10:00 the day before delivery** (tr
 |---|---|---|
 | TEPCO | The [general terms](https://www.tepco.co.jp/legal/) ask for written permission beyond private use. The [request page](https://www.tepco.co.jp/info/rep-j.html) says that non-commercial and personal use needs no request if the 東京電力 copyright is shown | Credit shown. Original files not published. Whether a public portfolio is "personal use" is our reading, not confirmed by TEPCO |
 | Open-Meteo | [Free for non-commercial use](https://open-meteo.com/en/terms), under 10,000 calls a day, CC BY 4.0 | Credit shown |
+| Japan Meteorological Agency | Source to be named and processing to be mentioned, according to the pages of its local offices. The full terms were not read | Credit shown. Original values not published |
 | JEPX | Use allowed if the source is named. Nothing explicit on redistribution. Links should point to the home page | Prices are not used in this version |
 
 ## Access from GitHub Actions

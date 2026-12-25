@@ -40,6 +40,10 @@ the year were announced, with 14 false alerts.
 **How much solar power?** In daylight, the average error is 899 MW, against 1,947 MW for the best simple rule. Here the plain
 linear model is the best one. Its 80% interval contains the output 81% of the time.
 
+**What does the weather forecast cost?** The temperature is forecast with an average error of 0.8°C. If the real weather were
+known in advance, the error of the demand would fall by about 15%, perhaps more: most of what is left comes from
+elsewhere.
+
 ## What does not work yet
 
 - **The first winter is weak.** In December 2024 the linear model and LightGBM, used alone, are worse than the simple
@@ -47,7 +51,8 @@ linear model is the best one. Its 80% interval contains the output 81% of the ti
 - **The intervals are too narrow on days off from Monday to Friday:** 68% inside instead of 80%, on 22 days only.
 - **The solar intervals are too narrow in spring** (76% instead of 80%) and too wide in winter (88%).
 - **Winter peaks cannot be judged:** there were only 3 very high ones, and 2 were not announced.
-- **August is still weak**, and the cause is not known yet.
+- **August is still weak.** The two worst days, 11 and 12 August 2025, just before Obon, are not explained by the weather. Early
+  closing of companies is a hypothesis, to be tested on the long history.
 - Three ideas were tried and not kept, because their gain could be luck: heat stored in buildings, weather of the
   compared days, humid heat ([notebook 03](notebooks/03_improving_the_model.ipynb)).
 - The model and its temperature limits (heating below 16°C, cooling above 24°C) were chosen on the same days as the
@@ -65,12 +70,14 @@ linear model is the best one. Its 80% interval contains the output 81% of the ti
 - Intervals, and whether they keep their promise: [notebook 04](notebooks/04_intervals.ipynb)
 - Probability of a very high peak: [notebook 05](notebooks/05_peak_risk.ipynb)
 - Solar output: [notebook 06](notebooks/06_solar_output.ipynb)
+- Quality of the weather forecast and its cost: [notebook 07](notebooks/07_weather_quality.ipynb)
 
 ## No data from the future
 
 Every input goes through one function, `known_at_nine` in `src/known.py`. A test replaces all the data published after
 9:00 the day before by absurd values, for demand, solar output and weather, and checks that no input changes.
-Another test does the same with the training: absurd values on the scored days must not change their forecast.
+Another test does the same with the training: absurd values on the scored days must not change their forecast. The
+weather that really happened is used in one study only, and a test checks that no forecasting file reads it.
 
 ## Run it
 
@@ -89,6 +96,8 @@ python src/intervals.py          # about 8 minutes
 python src/tepco_hourly.py       # older files, 2016 to January 2024
 python src/peak.py
 python src/solar.py              # about 8 minutes
+python src/collect_observed.py   # weather that happened, only to judge the forecasts
+python src/weather_quality.py
 pytest
 ```
 
@@ -96,5 +105,6 @@ The original files go to `data/raw/` and are not published here.
 
 ## Sources
 
-Demand and solar output: © 東京電力 (TEPCO). Weather forecasts: [Open-Meteo](https://open-meteo.com/) (CC BY 4.0).
+Demand and solar output: © 東京電力 (TEPCO). Weather forecasts and ERA5: [Open-Meteo](https://open-meteo.com/) (CC BY 4.0),
+Copernicus Climate Change Service. Measured temperatures: Japan Meteorological Agency (気象庁), processed for this project.
 Personal, non-commercial project, not affiliated with these organisations.

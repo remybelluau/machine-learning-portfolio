@@ -17,8 +17,8 @@ This project forecasts the demand of the whole area. One retailer would need the
 | 4.2 | How sure is each forecast? Intervals, and do they keep their promise? | Done |
 | 4.3 | How likely is a very high peak tomorrow? | Done |
 | 4.4 | How much solar power tomorrow? | Done |
-| 5 | Weather: how wrong is the forecast, and how much of the demand error comes from it? | Next |
-| 6 | Long history, 2016 to 2024: how have demand and winters changed? | |
+| 5 | Weather: how wrong is the forecast, and how much of the demand error comes from it? | Done |
+| 6 | Long history, 2016 to 2024: how have demand and winters changed? Do the days around Obon explain the errors of August? | Next |
 | 7 | Prices: what does a forecast error cost a retailer? Only if the terms of JEPX allow it | |
 | 8 | Error analysis, then the final test, once, with frozen models | |
 | 9 | Daily forecast, online application, Power BI report | |

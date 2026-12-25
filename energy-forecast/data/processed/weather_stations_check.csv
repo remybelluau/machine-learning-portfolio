@@ -1,0 +1,7 @@
+station,source,days,average_error,bias
+Tokyo,forecast,365,1.07,-0.91
+Tokyo,ERA5,365,0.85,-0.7
+Yokohama,forecast,365,0.89,-0.67
+Yokohama,ERA5,365,0.63,-0.37
+Utsunomiya,forecast,365,1.36,-1.23
+Utsunomiya,ERA5,365,0.68,-0.61
