@@ -9,7 +9,7 @@ Checked on 25 December 2026 by opening each page or file.
 | [TEPCO, official forecast](https://www.tepco.co.jp/forecast/html/area-download-j.html) | Forecast of demand and of wind and solar output | Monthly archives; July 2024 opened | 30 minutes |
 | [Open-Meteo, single runs](https://open-meteo.com/en/docs/single-runs-api) | ECMWF forecasts exactly as calculated at a given hour | From 14 March 2024 | 1 hour |
 | [Open-Meteo, previous runs](https://open-meteo.com/en/docs/previous-runs-api) | Forecasts made a fixed time ahead | Most models from January 2024 | 1 hour |
-| [Open-Meteo, historical weather](https://open-meteo.com/en/docs/historical-weather-api) | ERA5: past weather, reconstructed. Only to judge the forecasts | From 1940 | 1 hour |
+| [Open-Meteo, historical weather](https://open-meteo.com/en/docs/historical-weather-api) | ERA5: past weather, reconstructed. To judge the forecasts, and to study 2016 to March 2024 | From 1940 | 1 hour |
 | [Japan Meteorological Agency](https://www.data.jma.go.jp/stats/etrn/index.php) | Temperature measured at Tokyo, Yokohama and Utsunomiya. Only to check ERA5 | March 2024 to November 2025 | 1 day |
 | 2020 census, Statistics Bureau of Japan, in this [Ministry of Health table](https://www.mhlw.go.jp/toukei/saikin/hw/eisei/20/dl/sanko2.pdf) | People living in each prefecture | 1 October 2020 | - |
 

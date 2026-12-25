@@ -44,6 +44,10 @@ linear model is the best one. Its 80% interval contains the output 81% of the ti
 known in advance, the error of the demand would fall by about 15%, perhaps more: most of what is left comes from
 elsewhere.
 
+**Do companies close around Obon?** Eight summers say yes, and for longer than the official days: on working days of 10 to 12
+August, the demand is 5 to 6% lower than on an ordinary day with the same weather, depending on the method. A correction learned on these years helps
+around the breaks, but does not reduce the error of the whole scored year (921 MW against 915), so it was not kept.
+
 ## What does not work yet
 
 - **The first winter is weak.** In December 2024 the linear model and LightGBM, used alone, are worse than the simple
@@ -51,8 +55,8 @@ elsewhere.
 - **The intervals are too narrow on days off from Monday to Friday:** 68% inside instead of 80%, on 22 days only.
 - **The solar intervals are too narrow in spring** (76% instead of 80%) and too wide in winter (88%).
 - **Winter peaks cannot be judged:** there were only 3 very high ones, and 2 were not announced.
-- **August is still weak.** The two worst days, 11 and 12 August 2025, just before Obon, are not explained by the weather. Early
-  closing of companies is a hypothesis, to be tested on the long history.
+- **August is still weak.** The two worst days, 11 and 12 August 2025, just before Obon, are not explained by the weather. The
+  long history shows that the demand falls every year around 12 August, but the correction tried was not kept.
 - Three ideas were tried and not kept, because their gain could be luck: heat stored in buildings, weather of the
   compared days, humid heat ([notebook 03](notebooks/03_improving_the_model.ipynb)).
 - The model and its temperature limits (heating below 16°C, cooling above 24°C) were chosen on the same days as the
@@ -71,13 +75,15 @@ elsewhere.
 - Probability of a very high peak: [notebook 05](notebooks/05_peak_risk.ipynb)
 - Solar output: [notebook 06](notebooks/06_solar_output.ipynb)
 - Quality of the weather forecast and its cost: [notebook 07](notebooks/07_weather_quality.ipynb)
+- Eight years of history, Obon and New Year: [notebook 08](notebooks/08_long_history.ipynb)
 
 ## No data from the future
 
 Every input goes through one function, `known_at_nine` in `src/known.py`. A test replaces all the data published after
 9:00 the day before by absurd values, for demand, solar output and weather, and checks that no input changes.
 Another test does the same with the training: absurd values on the scored days must not change their forecast. The
-weather that really happened is used in one study only, and a test checks that no forecasting file reads it.
+weather that really happened is used only to judge the forecasts and to study the years before March 2024. A test checks
+that no forecasting file reads it.
 
 ## Run it
 
@@ -98,6 +104,9 @@ python src/peak.py
 python src/solar.py              # about 8 minutes
 python src/collect_observed.py   # weather that happened, only to judge the forecasts
 python src/weather_quality.py
+python src/collect_observed.py --history
+python src/history.py
+python src/closures.py
 pytest
 ```
 

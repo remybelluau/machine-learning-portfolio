@@ -11,9 +11,12 @@ from weather_quality import temperature_errors, with_weather
 SRC = Path(__file__).resolve().parents[1] / "src"
 
 
-def test_only_one_file_reads_the_observed_weather():
+def test_no_forecasting_file_reads_the_observed_weather():
+    """`history.py` reads it too, but only until March 2024, before the first day of the demand models."""
     users = {path.name for path in SRC.glob("*.py") if re.search(r'"observed"|era5|jma_daily', path.read_text(encoding="utf-8"), re.I)}
-    assert users == {"collect_observed.py", "weather_quality.py"}
+    assert users == {"collect_observed.py", "weather_quality.py", "history.py"}
+    assert 'glob("era5_20*.csv")' in (SRC / "history.py").read_text(encoding="utf-8")
+    assert '"2024-03-15")' in (SRC / "collect_observed.py").read_text(encoding="utf-8")
     importers = {path.name for path in SRC.glob("*.py") if re.search(r"import weather_quality|from weather_quality", path.read_text(encoding="utf-8"))}
     assert importers == set()
 

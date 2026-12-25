@@ -19,8 +19,11 @@ FOLDER = Path(__file__).resolve().parents[1] / "data" / "raw" / "tepco_hourly"
 FIRST, LAST = "2016-04-01 00:00", "2024-01-31 23:00"
 
 
-def read_year(path: Path) -> pd.Series:
-    """Average demand of each hour in MW. The index is the START of the hour, Japan time."""
+COLUMNS = {"demand": 2, "solar": 8}
+
+
+def read_year(path: Path, column: str = "demand") -> pd.Series:
+    """Average of each hour in MW. The index is the START of the hour, Japan time."""
     raw = path.read_bytes()
     try:
         text = raw.decode("utf-8-sig")
@@ -29,14 +32,17 @@ def read_year(path: Path) -> pd.Series:
     lines = text.splitlines()
     if "万kWh" not in lines[0] or not lines[1].startswith("DATE,TIME,東京エリア需要"):
         raise ValueError(f"{path.name}: unknown format: {lines[0][:40]} / {lines[1][:40]}")
-    table = pd.read_csv(io.StringIO(text), skiprows=3, header=None, usecols=[0, 1, 2], thousands=",").dropna()
+    number = COLUMNS[column]
+    if column == "solar" and lines[2].split(",")[number] != "太陽光発電実績":
+        raise ValueError(f"{path.name}: the solar column has moved")
+    table = pd.read_csv(io.StringIO(text), skiprows=3, header=None, usecols=[0, 1, number], thousands=",").dropna()
     start = pd.to_datetime(table[0] + " " + table[1], format="%Y/%m/%d %H:%M")
     # 1 万kWh = 10,000 kWh. Used in one hour: an average of 10 MW.
-    return pd.Series(table[2].to_numpy(float) * 10, pd.DatetimeIndex(start, name="start"), name="demand")
+    return pd.Series(table[number].to_numpy(float) * 10, pd.DatetimeIndex(start, name="start"), name=column)
 
 
-def load(folder: Path = FOLDER) -> pd.Series:
-    return pd.concat([read_year(folder / f"area-{year}.csv") for year in YEARS])
+def load(folder: Path = FOLDER, column: str = "demand") -> pd.Series:
+    return pd.concat([read_year(folder / f"area-{year}.csv", column) for year in YEARS])
 
 
 def problems(demand: pd.Series) -> dict:

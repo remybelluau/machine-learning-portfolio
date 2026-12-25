@@ -1,0 +1,14 @@
+period,days,years,number_of_days,gap_pct,low_95,high_95,years_below_zero,break_name
+6 to 9 August,working,8,21,-0.731,-2.286,0.824,5,Obon
+6 to 9 August,off,6,11,-1.244,-2.925,0.437,5,Obon
+10 to 12 August,working,7,12,-6.424,-9.107,-3.742,7,Obon
+10 to 12 August,off,7,12,-3.489,-5.251,-1.727,7,Obon
+13 to 16 August,off,8,32,-6.237,-7.288,-5.185,8,Obon
+17 to 20 August,working,8,22,-4.644,-7.81,-1.477,7,Obon
+17 to 20 August,off,6,10,-2.595,-3.883,-1.307,6,Obon
+24 to 26 December,working,8,14,-1.086,-2.095,-0.076,6,New Year
+24 to 26 December,off,7,10,-0.313,-2.9,2.274,4,New Year
+27 and 28 December,working,8,14,-7.201,-8.915,-5.487,8,New Year
+29 December to 3 January,off,8,48,-15.35,-16.593,-14.107,8,New Year
+4 to 8 January,working,8,25,-7.93,-11.84,-4.021,8,New Year
+4 to 8 January,off,7,15,-3.3,-7.123,0.522,5,New Year
