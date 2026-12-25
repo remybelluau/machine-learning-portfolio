@@ -15,8 +15,8 @@ This project forecasts the demand of the whole area. One retailer would need the
 | 3 | Do models beat the rule, and which inputs matter? | Done |
 | 4.1 | Can the weak points of the demand model be improved? | Done |
 | 4.2 | How sure is each forecast? Intervals, and do they keep their promise? | Done |
-| 4.3 | How likely is a very high peak tomorrow? | Next |
-| 4.4 | How much solar power tomorrow? | |
+| 4.3 | How likely is a very high peak tomorrow? | Done |
+| 4.4 | How much solar power tomorrow? | Next |
 | 5 | Weather: how wrong is the forecast, and how much of the demand error comes from it? | |
 | 6 | Long history, 2016 to 2024: how have demand and winters changed? | |
 | 7 | Prices: what does a forecast error cost a retailer? Only if the terms of JEPX allow it | |

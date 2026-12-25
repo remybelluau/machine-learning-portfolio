@@ -33,11 +33,16 @@ by a model trained only on the days known when that month starts.
 year, and the 95% interval 96% of the time. The 80% interval is 3.0 GW wide on average. LightGBM alone promised 80% and
 gave 51%: the intervals had to be corrected with the errors of the last 90 known days.
 
+**How likely is a very high peak?** Each day gets the probability that its highest hour goes above the level that only 10%
+of the days exceeded in the same season of the two years before. With an alert from 30%, 35 of the 42 very high peaks of
+the year were announced, with 14 false alerts.
+
 ## What does not work yet
 
 - **The first winter is weak.** In December 2024 the linear model and LightGBM, used alone, are worse than the simple
   rule: they had never seen a winter. The combined model is better, but forecasts too little demand in January 2025.
 - **The intervals are too narrow on days off from Monday to Friday:** 68% inside instead of 80%, on 22 days only.
+- **Winter peaks cannot be judged:** there were only 3 very high ones, and 2 were not announced.
 - **August is still weak**, and the cause is not known yet.
 - Three ideas were tried and not kept, because their gain could be luck: heat stored in buildings, weather of the
   compared days, humid heat ([notebook 03](notebooks/03_improving_the_model.ipynb)).
@@ -54,6 +59,7 @@ gave 51%: the intervals had to be corrected with the errors of the last 90 known
 - Models, rolling validation, value of each input: [notebook 02](notebooks/02_models_and_inputs.ipynb)
 - Four changes to improve the model, one kept: [notebook 03](notebooks/03_improving_the_model.ipynb)
 - Intervals, and whether they keep their promise: [notebook 04](notebooks/04_intervals.ipynb)
+- Probability of a very high peak: [notebook 05](notebooks/05_peak_risk.ipynb)
 
 ## No data from the future
 
@@ -75,6 +81,8 @@ python src/score_rules.py
 python src/compare_models.py     # about 15 minutes
 python src/improve.py            # about 8 minutes
 python src/intervals.py          # about 8 minutes
+python src/tepco_hourly.py       # older files, 2016 to January 2024
+python src/peak.py
 pytest
 ```
 

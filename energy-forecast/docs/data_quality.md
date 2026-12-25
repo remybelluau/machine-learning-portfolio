@@ -12,6 +12,11 @@ Files downloaded on 25 December 2026. Full list of checks: `data/processed/quali
 | Weather archive, one day a month from March 2024 | 34 days of 34 complete, 8 places, 4 variables |
 | Weather archive, development period | 625 days of 625 complete, 16 March 2024 to 30 November 2025 |
 
+The older hourly files (`src/tepco_hourly.py`) hold 68,688 hours, April 2016 to January 2024: none missing, duplicated or
+impossible. Two jumps above 8,000 MW in an hour, at 8:00 on 1 and 2 August 2022, were looked at and kept. The junction
+with the recent files, on 1 February 2024, is continuous. The highest hour of a day is 0.3% below its highest
+half-hour on average, so peaks are compared by hour everywhere.
+
 ## How to read it
 
 - **The final test year (December 2025 to November 2026) was only checked for its format.** No chart, no average, no
