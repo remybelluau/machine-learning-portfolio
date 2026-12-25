@@ -119,6 +119,9 @@ def mix_changes(maker: str, data: dict) -> pd.DataFrame:
     mix = data["mix"].query("maker == @maker")
     if maker == "Toyota":  # one figure for all the markets outside Japan
         mix = mix[mix["market"].isin([JAPAN, "North America"])].replace({"market": {"North America": "outside Japan"}})
+    # From the number of cars: the percentages of the file are already rounded, and rounding twice can change the result
+    mix = mix.assign(without_tank_pct=100 * mix["without_tank"] / mix["sales"],
+                     plug_in_hybrid_pct=100 * mix["plug_in_hybrid"] / mix["sales"])
     return mix.pivot(index="market", columns="period", values=["without_tank_pct", "plug_in_hybrid_pct"])
 
 
@@ -202,7 +205,8 @@ def warnings(maker: str, data: dict) -> list[str]:
                      "included.")
     if maker == "Nissan":
         found.append("Nissan does not publish its models outside Japan, the United States, Europe and China: no electric "
-                     "car is counted there. The split of the NX8 in China is an assumption.")
+                     "car is counted there. The split of the NX8 in China is an assumption. In Japan, the shares leave out kei "
+                     "cars, such as the electric Sakura.")
     found.append("Tanks are the demand of the carmaker, for all suppliers. The last 12 months are estimated with the share of "
                  "electric cars of today. SCR systems are not estimated here.")
     return [text if text.endswith((".", ")")) else text + "." for text in found]
