@@ -67,3 +67,19 @@ def test_jada_is_never_used():
 def test_zero_is_written_without_a_sign():
     assert accounts.show_pct(-0.03) == "0.0%" and accounts.show_pct(0.03) == "0.0%"
     assert accounts.show_pct(10.0) == "+10.0%" and accounts.show_pct(float("nan")) == "-"
+
+
+@pytest.mark.parametrize("maker", MAKERS)
+def test_shares_are_rounded_only_once(maker, data):
+    """12,074 of 129,119 cars is 9.4%, but 9.3% if it is first rounded to 9.35."""
+    shares = accounts.mix_changes(maker, data)
+    mix = data["mix"].query("maker == @maker").set_index(["market", "period"])
+    for market in shares.index:
+        for period in ("recent", "year_before"):
+            cars = mix.loc[("North America" if market == "outside Japan" else market, period)]
+            for kind in ("without_tank", "plug_in_hybrid"):
+                assert shares.loc[market, (f"{kind}_pct", period)] == pytest.approx(100 * cars[kind] / cars["sales"], abs=1e-9)
+
+
+def test_the_nissan_sheet_says_that_kei_cars_are_left_out(data):
+    assert any("kei cars" in text for text in accounts.warnings("Nissan", data))

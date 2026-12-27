@@ -1,0 +1,41 @@
+table fact_h2_trucks
+	lineageTag: c9246c89-4911-43ef-adf6-9b5dcf1a96a6
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: ecfb4d38-b6ff-42b4-8740-d18002079c22
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = User
+
+	column scenario
+		dataType: string
+		lineageTag: 7ddd5b80-7024-4fad-8036-3902523e628f
+		summarizeBy: none
+		sourceColumn: scenario
+
+		annotation SummarizationSetBy = Automatic
+
+	column trucks
+		dataType: int64
+		formatString: 0
+		lineageTag: f3d1829f-ba0e-47fd-a402-465b71384926
+		summarizeBy: sum
+		sourceColumn: trucks
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_h2_trucks = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\projets\japan-auto-market\japan-auto-market-intelligence\dashboard\auto_market.xlsx"), null, true),
+				    fact_h2_trucks_Table = Source{[Item="fact_h2_trucks",Kind="Table"]}[Data],
+				    #"Type modifié" = Table.TransformColumnTypes(fact_h2_trucks_Table,{{"year", Int64.Type}, {"scenario", type text}, {"trucks", Int64.Type}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_ResultType = Table
+

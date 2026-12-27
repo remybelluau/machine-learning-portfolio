@@ -1,0 +1,40 @@
+table account_notes
+	lineageTag: b1fcd69a-bde8-40fe-a031-3d868c871001
+
+	column maker
+		dataType: string
+		lineageTag: cdea0586-95a8-4117-9b13-e8618ff58ee7
+		summarizeBy: none
+		sourceColumn: maker
+
+		annotation SummarizationSetBy = Automatic
+
+	column number
+		dataType: int64
+		formatString: 0
+		lineageTag: 2450e6ab-632f-46c3-a694-ff571d6e01c0
+		summarizeBy: none
+		sourceColumn: number
+
+		annotation SummarizationSetBy = User
+
+	column note
+		dataType: string
+		lineageTag: cd44de7b-7078-4399-8ff1-649548bc0316
+		summarizeBy: none
+		sourceColumn: note
+
+		annotation SummarizationSetBy = Automatic
+
+	partition account_notes = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\projets\japan-auto-market\japan-auto-market-intelligence\dashboard\auto_market.xlsx"), null, true),
+				    account_notes_Table = Source{[Item="account_notes",Kind="Table"]}[Data],
+				    #"Type modifié" = Table.TransformColumnTypes(account_notes_Table,{{"maker", type text}, {"number", Int64.Type}, {"note", type text}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_ResultType = Table
+

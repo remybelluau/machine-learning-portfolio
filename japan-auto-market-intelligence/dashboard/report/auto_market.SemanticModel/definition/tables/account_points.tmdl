@@ -1,0 +1,48 @@
+table account_points
+	lineageTag: 22c4afe9-bcda-4ba6-b6dc-637e937e960c
+
+	column maker
+		dataType: string
+		lineageTag: 983b2a7b-acd9-4cc5-abda-ce38789c4b04
+		summarizeBy: none
+		sourceColumn: maker
+
+		annotation SummarizationSetBy = Automatic
+
+	column number
+		dataType: int64
+		formatString: 0
+		lineageTag: 784f6d09-0cd1-41ea-bdbc-c418ed30efa2
+		summarizeBy: none
+		sourceColumn: number
+
+		annotation SummarizationSetBy = User
+
+	column fact
+		dataType: string
+		lineageTag: 9f2e84b7-4085-42ef-a192-c44d26ca08ce
+		summarizeBy: none
+		sourceColumn: fact
+
+		annotation SummarizationSetBy = Automatic
+
+	column question
+		dataType: string
+		lineageTag: 41e5eed0-f81a-444a-9522-671b5630be16
+		summarizeBy: none
+		sourceColumn: question
+
+		annotation SummarizationSetBy = Automatic
+
+	partition account_points = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\projets\japan-auto-market\japan-auto-market-intelligence\dashboard\auto_market.xlsx"), null, true),
+				    account_points_Table = Source{[Item="account_points",Kind="Table"]}[Data],
+				    #"Type modifié" = Table.TransformColumnTypes(account_points_Table,{{"maker", type text}, {"number", Int64.Type}, {"fact", type text}, {"question", type text}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_ResultType = Table
+

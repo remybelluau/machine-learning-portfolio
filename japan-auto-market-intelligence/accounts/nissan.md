@@ -44,7 +44,7 @@ Total for the next 12 months: **2,414,373 vehicles**, from 1,918,092 (low scenar
    *Ask:* Who supplies the pressurised tanks of these models? When is the next request for quotation?
 3. **Cars without a fuel tank, Europe: 14.0% of sales** (April to October 2026), against 4.4% one year before.
    *Ask:* Which models come next, and which ones keep a petrol engine?
-4. **Cars without a fuel tank, Japan: 9.3% of sales** (April to October 2026), against 1.9% one year before.
+4. **Cars without a fuel tank, Japan: 9.4% of sales** (April to October 2026), against 1.8% one year before.
    *Ask:* Which models come next, and which ones keep a petrol engine?
 5. **Cars without a fuel tank, North America: 0.4% of sales** (April to October 2026), against 2.6% one year before.
    *Ask:* Do hybrids replace these electric cars? Which tanks will they need?
@@ -54,7 +54,7 @@ Total for the next 12 months: **2,414,373 vehicles**, from 1,918,092 (low scenar
 - **Rest of the world, change in the way of counting:** Renault models built in the Indian plant are no longer counted from August 2025. Do not quote the change of this region, nor the change of the total, as a real trend.
 - **Forecasts:** in our test, the total of 12 months was wrong by 7.3% on average. An expected change smaller than that is not a signal.
 - **China:** production is changing fast, so the forecast for this region is very uncertain.
-- Nissan does not publish its models outside Japan, the United States, Europe and China: no electric car is counted there. The split of the NX8 in China is an assumption.
+- Nissan does not publish its models outside Japan, the United States, Europe and China: no electric car is counted there. The split of the NX8 in China is an assumption. In Japan, the shares leave out kei cars, such as the electric Sakura.
 - Tanks are the demand of the carmaker, for all suppliers. The last 12 months are estimated with the share of electric cars of today. SCR systems are not estimated here.
 
 ---

@@ -1,0 +1,69 @@
+table fact_powertrain_mix
+	lineageTag: 104f061e-421e-4a60-85f2-7deb14b25212
+
+	column maker
+		dataType: string
+		lineageTag: 4aead446-d303-44b2-9394-fc4170dbb54b
+		summarizeBy: none
+		sourceColumn: maker
+
+		annotation SummarizationSetBy = Automatic
+
+	column market
+		dataType: string
+		lineageTag: 46d6f64c-9c62-43b7-a2ae-0935b7dbaf9d
+		summarizeBy: none
+		sourceColumn: market
+
+		annotation SummarizationSetBy = Automatic
+
+	column period
+		dataType: string
+		lineageTag: 22750bac-c683-47f2-9e58-0630dd6811fa
+		summarizeBy: none
+		sourceColumn: period
+
+		annotation SummarizationSetBy = Automatic
+
+	column sales_per_month
+		dataType: double
+		lineageTag: af225ffb-ba32-4990-9b55-cb581ee2a8d8
+		summarizeBy: sum
+		sourceColumn: sales_per_month
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column without_tank_per_month
+		dataType: double
+		lineageTag: e5bbebd6-6b81-477a-b399-4ee8868dde2f
+		summarizeBy: sum
+		sourceColumn: without_tank_per_month
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column plug_in_hybrid_per_month
+		dataType: double
+		lineageTag: 0e901c07-d281-4e12-a9c3-9c913d1ac711
+		summarizeBy: sum
+		sourceColumn: plug_in_hybrid_per_month
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_powertrain_mix = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\projets\japan-auto-market\japan-auto-market-intelligence\dashboard\auto_market.xlsx"), null, true),
+				    fact_powertrain_mix_Table = Source{[Item="fact_powertrain_mix",Kind="Table"]}[Data],
+				    #"Type modifié" = Table.TransformColumnTypes(fact_powertrain_mix_Table,{{"maker", type text}, {"market", type text}, {"period", type text}, {"sales_per_month", type number}, {"without_tank_per_month", type number}, {"plug_in_hybrid_per_month", type number}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_ResultType = Table
+

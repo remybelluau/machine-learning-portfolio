@@ -1,0 +1,225 @@
+table key_measures
+	lineageTag: 19be41bf-a612-4a65-b40c-df75a38248b9
+
+	measure 'Last known month' = CALCULATE ( MAX ( fact_volumes[month] ), REMOVEFILTERS () )
+		formatString: mmmm yyyy
+		lineageTag: ca324328-6788-4d27-9c08-0516f78e343a
+
+	measure Production = CALCULATE ( SUM ( fact_volumes[units] ), fact_volumes[indicator] = "production" )
+		formatString: #,0
+		lineageTag: 2cd57c88-96b9-4b79-9114-76a6390ebbda
+
+	measure 'Production 12m' =
+			VAR LastMonth = [Last known month]
+			VAR FirstMonth = EDATE ( LastMonth, -11 )
+			RETURN
+			    CALCULATE (
+			        [Production],
+			        REMOVEFILTERS ( dim_date ),
+			        dim_date[month] >= FirstMonth && dim_date[month] <= LastMonth
+			    )
+		formatString: #,0
+		lineageTag: 89ed0503-870b-44b7-81e8-9c6fc175510b
+
+	measure 'Production 12m before' =
+			VAR LastMonth = EDATE ( [Last known month], -12 )
+			VAR FirstMonth = EDATE ( LastMonth, -11 )
+			RETURN
+			    CALCULATE (
+			        [Production],
+			        REMOVEFILTERS ( dim_date ),
+			        dim_date[month] >= FirstMonth && dim_date[month] <= LastMonth
+			    )
+		formatString: #,0
+		lineageTag: 1283baf9-0bbd-44a4-9148-4d85e7003451
+
+	measure 'Production change' = DIVIDE ( [Production 12m] - [Production 12m before], [Production 12m before] )
+		formatString: 0.0%
+		lineageTag: 6a8a19f5-cdd9-48cf-937d-db1fcda794aa
+
+	measure 'Production rolling 12m' =
+			VAR ThisMonth = MAX ( dim_date[month] )
+			VAR FirstMonth = EDATE ( ThisMonth, -11 )
+			VAR FirstData = CALCULATE ( MIN ( fact_volumes[month] ), REMOVEFILTERS () )
+			RETURN
+			    IF (
+			        ThisMonth <= [Last known month] && FirstMonth >= FirstData,
+			        CALCULATE (
+			            [Production],
+			            REMOVEFILTERS ( dim_date ),
+			            dim_date[month] >= FirstMonth && dim_date[month] <= ThisMonth
+			        )
+			    )
+		formatString: #,0
+		lineageTag: d8074ea0-fcc4-48c5-ba5f-c732abc97355
+
+	measure 'Sales in Japan 12m' =
+			VAR LastMonth = [Last known month]
+			VAR FirstMonth = EDATE ( LastMonth, -11 )
+			RETURN
+			    CALCULATE (
+			        SUM ( fact_volumes[units] ),
+			        fact_volumes[indicator] = "sales",
+			        REMOVEFILTERS ( dim_date ),
+			        dim_date[month] >= FirstMonth && dim_date[month] <= LastMonth
+			    )
+		formatString: #,0
+		lineageTag: 72481683-828a-48e3-ae83-c324b6ba0d8d
+
+	measure 'Exports 12m' =
+			VAR LastMonth = [Last known month]
+			VAR FirstMonth = EDATE ( LastMonth, -11 )
+			RETURN
+			    CALCULATE (
+			        SUM ( fact_volumes[units] ),
+			        fact_volumes[indicator] = "exports",
+			        REMOVEFILTERS ( dim_date ),
+			        dim_date[month] >= FirstMonth && dim_date[month] <= LastMonth
+			    )
+		formatString: #,0
+		lineageTag: 4abcdd05-95bf-459e-837a-9b3cf53c30ec
+
+	measure 'Export share' =
+			DIVIDE (
+			    CALCULATE ( [Exports 12m], REMOVEFILTERS ( dim_region ) ),
+			    CALCULATE ( [Production 12m], dim_region[region] = "Japan" )
+			)
+		formatString: 0.0%
+		lineageTag: 93abf3c7-d32f-4aa3-bd93-523abe598c9a
+
+	measure 'Without fuel tank' =
+			CALCULATE (
+			    DIVIDE ( SUM ( fact_powertrain_mix[without_tank_per_month] ), SUM ( fact_powertrain_mix[sales_per_month] ) ),
+			    fact_powertrain_mix[period] = "Latest period"
+			)
+		formatString: 0.0%
+		lineageTag: b3ad3867-d993-4019-a526-ef52c23f86dc
+
+	measure 'Without fuel tank, one year before' =
+			CALCULATE (
+			    DIVIDE ( SUM ( fact_powertrain_mix[without_tank_per_month] ), SUM ( fact_powertrain_mix[sales_per_month] ) ),
+			    fact_powertrain_mix[period] = "One year before"
+			)
+		formatString: 0.0%
+		lineageTag: 994ddfd9-0add-4920-bec2-032f8a7928dd
+
+	measure 'Plug-in hybrids' =
+			CALCULATE (
+			    DIVIDE ( SUM ( fact_powertrain_mix[plug_in_hybrid_per_month] ), SUM ( fact_powertrain_mix[sales_per_month] ) ),
+			    fact_powertrain_mix[period] = "Latest period"
+			)
+		formatString: 0.0%
+		lineageTag: cd4b0f5f-9cc2-42b1-bbe6-e1f16273dbfe
+
+	measure 'Forecast central' = CALCULATE ( SUM ( fact_forecasts[central] ), fact_forecasts[indicator] = "production" )
+		formatString: #,0
+		lineageTag: 70cf94b0-84ca-4fba-9429-ea7084053001
+
+	measure 'Forecast low' = CALCULATE ( SUM ( fact_forecasts[low] ), fact_forecasts[indicator] = "production" )
+		formatString: #,0
+		lineageTag: 43910270-d86a-46e2-8d12-fc725d02cb0f
+
+	measure 'Forecast high' = CALCULATE ( SUM ( fact_forecasts[high] ), fact_forecasts[indicator] = "production" )
+		formatString: #,0
+		lineageTag: a4457c42-e2f8-4add-98f7-ec03a0b7b1a0
+
+	measure 'Forecast next 12m' = CALCULATE ( [Forecast central], REMOVEFILTERS ( dim_date ), fact_forecasts[horizon] = "Year 1" )
+		formatString: #,0
+		lineageTag: 5e27bf99-5924-487b-b159-7fd33f7d0e39
+
+	measure 'Forecast change' =
+			IF (
+			    NOT ISBLANK ( [Forecast next 12m] ),
+			    DIVIDE ( [Forecast next 12m] - [Production 12m], [Production 12m] )
+			)
+		formatString: 0.0%
+		lineageTag: 0a9502bb-0d84-4c21-abac-8d4e3fa21c37
+
+	measure 'Usual forecast error' =
+			CALCULATE (
+			    MAX ( model_scores[error_12_months] ),
+			    REMOVEFILTERS ( model_scores ),
+			    model_scores[block] = "test",
+			    model_scores[chosen] = "yes"
+			)
+		formatString: 0.0%
+		lineageTag: 086d3b41-57a4-4da8-a930-4fe2e06e43a2
+
+	measure Tanks =
+			VAR Volume = SELECTEDVALUE ( fact_cpower[volume_scenario], "central" )
+			VAR Pace = SELECTEDVALUE ( fact_cpower[electrification_scenario], "central" )
+			RETURN
+			    CALCULATE (
+			        SUM ( fact_cpower[units] ),
+			        fact_cpower[volume_scenario] = Volume,
+			        fact_cpower[electrification_scenario] = Pace
+			    )
+		formatString: #,0
+		lineageTag: 716c2ed9-dafb-4b00-9690-01c6a76ba1cc
+
+	measure 'Tanks next 12m' = CALCULATE ( [Tanks], REMOVEFILTERS ( dim_date ), fact_cpower[horizon] = "Year 1" )
+		formatString: #,0
+		lineageTag: 04e6cead-f285-49a6-a5d5-0a8cc15fc240
+
+	measure 'Fuel tanks next 12m' = CALCULATE ( [Tanks next 12m], dim_product[product] = "Fuel tank" )
+		formatString: #,0
+		lineageTag: 52e42792-7cf5-48da-aa11-0397b1b336de
+
+	measure 'Pressurised tanks next 12m' = CALCULATE ( [Tanks next 12m], dim_product[product] = "Pressurised fuel tank" )
+		formatString: #,0
+		lineageTag: 5a33f267-748a-424e-978c-15e05b50b00a
+
+	measure 'Tanks last 12m' = SUM ( fact_tanks_last_12m[units] )
+		formatString: #,0
+		lineageTag: c4b0ebf0-77f6-45ed-912b-46f5d88ae52c
+
+	measure 'Tanks change' = DIVIDE ( [Tanks next 12m] - [Tanks last 12m], [Tanks last 12m] )
+		formatString: 0.0%
+		lineageTag: f9cb201a-c62b-453b-a582-b6c62970884a
+
+	measure 'Hydrogen tanks' =
+			VAR Scenario = SELECTEDVALUE ( dim_scenario[scenario], "central" )
+			RETURN
+			    CALCULATE ( SUM ( fact_h2power[hydrogen_tanks] ), dim_scenario[scenario] = Scenario )
+		formatString: #,0
+		lineageTag: c4e7af69-f976-42ea-8991-25847ee3743e
+
+	measure 'Hydrogen tanks 2030' = CALCULATE ( [Hydrogen tanks], fact_h2power[year] = 2030 )
+		formatString: #,0
+		lineageTag: e43ffb63-621b-437f-99f0-22175da2d062
+
+	measure 'Hydrogen trucks on the road' =
+			VAR Scenario = SELECTEDVALUE ( dim_scenario[scenario], "central" )
+			RETURN
+			    CALCULATE (
+			        MAX ( fact_h2_trucks[trucks] ),
+			        dim_scenario[scenario] = Scenario
+			    )
+		formatString: #,0
+		lineageTag: 4812ef56-757e-459c-9440-59b468db4025
+
+	measure 'Page title' =
+			SELECTEDVALUE ( dim_maker[maker], "Toyota, Honda and Nissan" )
+			    & ", data to " & FORMAT ( [Last known month], "mmmm yyyy", "en-US" )
+		lineageTag: e1e15b3e-ece9-46e5-8398-6aca955bf93d
+
+	column note
+		dataType: string
+		lineageTag: d51f1d49-bb80-425b-aa0a-90902d758dc1
+		summarizeBy: none
+		sourceColumn: note
+
+		annotation SummarizationSetBy = Automatic
+
+	partition key_measures = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\projets\japan-auto-market\japan-auto-market-intelligence\dashboard\auto_market.xlsx"), null, true),
+				    key_measures_Table = Source{[Item="key_measures",Kind="Table"]}[Data],
+				    #"Type modifié" = Table.TransformColumnTypes(key_measures_Table,{{"note", type text}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_ResultType = Table
+

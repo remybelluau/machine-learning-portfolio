@@ -1,0 +1,69 @@
+table fact_volumes
+	lineageTag: 775c55b2-b6c3-495c-b4a3-665f383c9f13
+
+	column month
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: c5224fd6-a79d-4d66-b2b3-90f11869891f
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column maker
+		dataType: string
+		lineageTag: ac5798c6-d37f-4e73-8a76-414456ea2ace
+		summarizeBy: none
+		sourceColumn: maker
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: b8b7aaea-f8fc-4840-b39f-c9f617484980
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column indicator
+		dataType: string
+		lineageTag: da2cb623-4abd-4e0d-8c25-5be6a577e66f
+		summarizeBy: none
+		sourceColumn: indicator
+
+		annotation SummarizationSetBy = Automatic
+
+	column vehicle_class
+		dataType: string
+		lineageTag: 616cff60-c5cc-4e9d-b4ab-a8b316dc76ef
+		summarizeBy: none
+		sourceColumn: vehicle_class
+
+		annotation SummarizationSetBy = Automatic
+
+	column units
+		dataType: int64
+		formatString: 0
+		lineageTag: ead0f2ff-f280-4388-b962-33be02e6b139
+		summarizeBy: sum
+		sourceColumn: units
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_volumes = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\projets\japan-auto-market\japan-auto-market-intelligence\dashboard\auto_market.xlsx"), null, true),
+				    fact_volumes_Table = Source{[Item="fact_volumes",Kind="Table"]}[Data],
+				    #"Type modifié" = Table.TransformColumnTypes(fact_volumes_Table,{{"month", type date}, {"maker", type text}, {"region", type text}, {"indicator", type text}, {"vehicle_class", type text}, {"units", Int64.Type}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,85 @@
+table fact_cpower
+	lineageTag: d0683744-0bcd-47ca-91e9-5e92fba9d4a2
+
+	column month
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: cea4e7dd-8f61-453c-92da-9e981b76cb12
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column maker
+		dataType: string
+		lineageTag: 80f35d7a-0221-4211-baa3-11ef892480f6
+		summarizeBy: none
+		sourceColumn: maker
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: a6db1169-10b4-4170-ba72-1e9dddf2db56
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column product
+		dataType: string
+		lineageTag: 9db37444-9918-4caf-8914-9880b17589d2
+		summarizeBy: none
+		sourceColumn: product
+
+		annotation SummarizationSetBy = Automatic
+
+	column horizon
+		dataType: string
+		lineageTag: da26dc3c-6473-4c32-8c69-1bbe0f536ab6
+		summarizeBy: none
+		sourceColumn: horizon
+
+		annotation SummarizationSetBy = Automatic
+
+	column volume_scenario
+		dataType: string
+		lineageTag: 7c038517-c22c-466b-9a62-3978c61f7b55
+		summarizeBy: none
+		sourceColumn: volume_scenario
+
+		annotation SummarizationSetBy = Automatic
+
+	column electrification_scenario
+		dataType: string
+		lineageTag: 84685a25-5620-445f-b34a-1c9cbd9df74a
+		summarizeBy: none
+		sourceColumn: electrification_scenario
+
+		annotation SummarizationSetBy = Automatic
+
+	column units
+		dataType: int64
+		formatString: 0
+		lineageTag: fc5b3f65-0b38-4f20-ade5-badd54ea6518
+		summarizeBy: sum
+		sourceColumn: units
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_cpower = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\projets\japan-auto-market\japan-auto-market-intelligence\dashboard\auto_market.xlsx"), null, true),
+				    fact_cpower_Table = Source{[Item="fact_cpower",Kind="Table"]}[Data],
+				    #"Type modifié" = Table.TransformColumnTypes(fact_cpower_Table,{{"month", type date}, {"maker", type text}, {"region", type text}, {"product", type text}, {"horizon", type text}, {"volume_scenario", type text}, {"electrification_scenario", type text}, {"units", Int64.Type}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_ResultType = Table
+

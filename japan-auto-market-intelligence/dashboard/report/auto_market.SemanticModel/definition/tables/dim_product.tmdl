@@ -1,0 +1,31 @@
+table dim_product
+	lineageTag: 536555ed-0fdf-4529-a929-53da875f4ff4
+
+	column product
+		dataType: string
+		lineageTag: 3f32ff1b-5a40-4c85-8ef8-cd6b1b4fa753
+		summarizeBy: none
+		sourceColumn: product
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_line
+		dataType: string
+		lineageTag: 5793ca0a-7da1-40dd-b51e-f560008342ae
+		summarizeBy: none
+		sourceColumn: product_line
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_product = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\projets\japan-auto-market\japan-auto-market-intelligence\dashboard\auto_market.xlsx"), null, true),
+				    dim_product_Table = Source{[Item="dim_product",Kind="Table"]}[Data],
+				    #"Type modifié" = Table.TransformColumnTypes(dim_product_Table,{{"product", type text}, {"product_line", type text}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_ResultType = Table
+

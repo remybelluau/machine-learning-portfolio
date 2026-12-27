@@ -1,0 +1,33 @@
+table dim_maker
+	lineageTag: 68fc0ff7-dce3-4e01-990f-8100e386b980
+
+	column maker
+		dataType: string
+		lineageTag: 674bcadb-8e6c-4185-8071-ea88befedc49
+		summarizeBy: none
+		sourceColumn: maker
+		sortByColumn: sort_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column sort_order
+		dataType: int64
+		formatString: 0
+		lineageTag: 40e03a38-8367-4ac6-b5bf-a56ec7effb72
+		summarizeBy: none
+		sourceColumn: sort_order
+
+		annotation SummarizationSetBy = User
+
+	partition dim_maker = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\projets\japan-auto-market\japan-auto-market-intelligence\dashboard\auto_market.xlsx"), null, true),
+				    dim_maker_Table = Source{[Item="dim_maker",Kind="Table"]}[Data],
+				    #"Type modifié" = Table.TransformColumnTypes(dim_maker_Table,{{"maker", type text}, {"sort_order", Int64.Type}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_ResultType = Table
+
