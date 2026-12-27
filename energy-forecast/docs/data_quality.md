@@ -19,7 +19,7 @@ half-hour on average, so peaks are compared by hour everywhere.
 
 ## How to read it
 
-- **The final test year (December 2025 to November 2026) was only checked for its format.** No chart, no average, no
+- **Until the final test of 27 December 2026, the test year (December 2025 to November 2026) was only checked for its format.** No chart, no average, no
   model has used it. It will be used once, on day 5.
 - **The development period has one full winter,** 2024-25, plus February 2024, and forecasts from the ECMWF archive
   only start in March 2024. Conclusions about winter peaks will be fragile.
@@ -29,6 +29,6 @@ half-hour on average, so peaks are compared by hour everywhere.
 
 ## Not checked yet
 
-- The weather archive of the final test year was only sampled.
+- The weather archive of the test year was only sampled before the final test. It was then downloaded: no day and no value is missing.
 - The difference between forecast and observed weather.
 - How much TEPCO corrects its figures after the first publication: this needs several weeks of downloads.

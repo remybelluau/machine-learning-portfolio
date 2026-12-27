@@ -3,11 +3,32 @@
 Forecast of the electricity demand of the Tokyo area for the 48 half-hours of the next day, made at 9:00 (Japan time)
 the day before. It is designed for an electricity retailer that buys on the day-ahead market.
 
-**Status: work in progress ([roadmap](docs/roadmap.md)). The models are compared on the
-development period. The final test, on a year that no model has seen, is still to come: the figures below are not the
-final result.**
+**Status: models tested, daily forecast still to come ([roadmap](docs/roadmap.md)).**
 
-## Result so far
+## Final result
+
+One test, on a year that no model had seen (December 2025 to November 2026), with
+[rules written and committed before](docs/test_final.md).
+
+| Forecast | Average error | In % |
+|---|---|---|
+| Rule: same time last week | 2,633 MW | 8.2% |
+| Rule: same time, last similar day (working or off) | 2,264 MW | 7.1% |
+| Linear model | 1,047 MW | 3.3% |
+| LightGBM | 1,036 MW | 3.3% |
+| **Linear model, then LightGBM on what is left** | **929 MW** | **2.9%** |
+
+- The model is 1,335 MW better than the best rule (95% interval 1,099 to 1,589), and better on 86% of the days.
+- The 80% interval contains the demand 79% of the time, and the 95% interval 95% of the time.
+- 23 of the 24 very high peaks were announced, with 12 false alerts.
+- Solar output, in daylight: 1,047 MW of average error, against 2,189 MW for the best simple rule.
+- A correction for Obon and New Year, declared before the test, reduces the error on these 31 dates from 1,292 to 1,147 MW. It will be
+  used in the daily forecast. Its effect on the whole year is not proven.
+- Weak points: August and September (about 1,400 to 1,500 MW), and public holidays on weekdays, where the 80% interval holds only 64%.
+
+## How it was built: the development year
+
+The figures below come from the year used to make the choices.
 
 Every day from December 2024 to November 2025, with only what is known at 9:00 the day before. Each month is forecast
 by a model trained only on the days known when that month starts.
@@ -46,14 +67,14 @@ elsewhere.
 
 **Do companies close around Obon?** Eight summers say yes, and for longer than the official days: on working days of 10 to 12
 August, the demand is 5 to 6% lower than on an ordinary day with the same weather, depending on the method. A correction learned on these years helps
-around the breaks, but does not reduce the error of the whole scored year (921 MW against 915), so it was not kept.
+around the breaks, but does not reduce the error of the whole scored year (921 MW against 915). It was therefore only a second candidate for the final test.
 
 **What does an error cost?** For an invented retailer with 1% of the area, the errors of the model cost 70 million yen over the
 year, against 120 million for the simple rule. The saving is **not proven**: its 95% interval goes from -53 to +177 million,
 because errors sometimes earn money and a few days of September decide the total. The risk is clearly smaller: the worst day
 costs 8 million yen instead of 23.
 
-## What does not work yet
+## What did not work on the development year
 
 - **The first winter is weak.** In December 2024 the linear model and LightGBM, used alone, are worse than the simple
   rule: they had never seen a winter. The combined model is better, but forecasts too little demand in January 2025.
@@ -64,8 +85,6 @@ costs 8 million yen instead of 23.
   long history shows that the demand falls every year around 12 August, but the correction tried was not kept.
 - Three ideas were tried and not kept, because their gain could be luck: heat stored in buildings, weather of the
   compared days, humid heat ([notebook 03](notebooks/03_improving_the_model.ipynb)).
-- The model and its temperature limits (heating below 16°C, cooling above 24°C) were chosen on the same days as the
-  scores above, so the scores are flattering. Only the final test will tell.
 - There is no comparison with the official TEPCO forecast: it is published later than 9:00 the day before, so it would
   not be on equal terms ([details](docs/sources.md)).
 
@@ -82,6 +101,8 @@ costs 8 million yen instead of 23.
 - Quality of the weather forecast and its cost: [notebook 07](notebooks/07_weather_quality.ipynb)
 - Eight years of history, Obon and New Year: [notebook 08](notebooks/08_long_history.ipynb)
 - Cost of the errors for a retailer: [notebook 09](notebooks/09_cost_of_errors.ipynb)
+- What errors are left: [notebook 10](notebooks/10_error_analysis.ipynb)
+- **Final test:** [notebook 11](notebooks/11_final_test.ipynb)
 
 ## No data from the future
 
@@ -115,6 +136,9 @@ python src/history.py
 python src/closures.py
 python src/prices.py           # first read the top of this file: two files to download by hand
 python src/cost.py
+python src/error_analysis.py
+python src/collect_weather.py --final-test
+python src/final_test.py         # already run: it refuses to run again while its results are there
 pytest
 ```
 

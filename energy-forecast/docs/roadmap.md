@@ -20,7 +20,7 @@ This project forecasts the demand of the whole area. One retailer would need the
 | 5 | Weather: how wrong is the forecast, and how much of the demand error comes from it? | Done |
 | 6 | Long history, 2016 to 2024: how have demand and winters changed? Do the days around Obon explain the errors of August? | Done |
 | 7 | Prices: what does a forecast error cost a retailer? | Done |
-| 8 | Error analysis. Should the correction for Obon and New Year be a second candidate? Then the final test, once, with frozen models | Next |
-| 9 | Daily forecast, online application, Power BI report | |
+| 8 | Error analysis. Should the correction for Obon and New Year be a second candidate? Then the final test, once, with frozen models | Done |
+| 9 | Daily forecast, online application, Power BI report | Next |
 
-The order may change. The final test year (December 2025 to November 2026) stays closed until step 8.
+The order may change. The final test year (December 2025 to November 2026) was opened once, at step 8, with [rules written before](test_final.md).

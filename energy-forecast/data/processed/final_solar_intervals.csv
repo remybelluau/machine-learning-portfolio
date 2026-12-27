@@ -1,0 +1,17 @@
+level,method,kind,group,days,inside_pct,low_95,high_95,width_mw,score_mw
+80,corrected quantiles,all,all days,365,79.51,77.03,82.12,3276.06,4751.31
+95,corrected quantiles,all,all days,365,94.93,93.71,96.27,5543.04,6855.23
+80,corrected quantiles,season,winter,90,78.02,,,2584.36,4012.99
+80,corrected quantiles,season,spring,92,74.63,,,3174.65,5050.03
+80,corrected quantiles,season,summer,92,83.64,,,3796.71,4863.2
+80,corrected quantiles,season,autumn,91,81.29,,,3347.1,4917.36
+95,corrected quantiles,season,winter,90,94.56,,,4418.03,6436.12
+95,corrected quantiles,season,spring,92,92.47,,,5395.87,7132.58
+95,corrected quantiles,season,summer,92,97.05,,,6424.67,6808.67
+95,corrected quantiles,season,autumn,91,95.45,,,5593.33,6963.85
+80,corrected quantiles,day,working day,238,79.64,,,3337.09,4777.19
+80,corrected quantiles,day,weekend,104,80.01,,,3158.86,4478.4
+80,corrected quantiles,day,"day off, Monday to Friday",23,75.84,,,3169.93,5751.74
+95,corrected quantiles,day,working day,238,95.08,,,5631.46,6970.89
+95,corrected quantiles,day,weekend,104,95.76,,,5387.32,6148.91
+95,corrected quantiles,day,"day off, Monday to Friday",23,89.51,,,5323.32,8922.12
