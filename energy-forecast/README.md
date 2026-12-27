@@ -3,7 +3,9 @@
 Forecast of the electricity demand of the Tokyo area for the 48 half-hours of the next day, made at 9:00 (Japan time)
 the day before. It is designed for an electricity retailer that buys on the day-ahead market.
 
-**Status: models tested, daily forecast still to come ([roadmap](docs/roadmap.md)).**
+**Status: models tested once on an unseen year. The daily forecast and the app are ready, not online yet ([roadmap](docs/roadmap.md)).**
+
+![The app: forecast of 28 December 2026](images/app_forecast.jpg)
 
 ## Final result
 
@@ -22,9 +24,26 @@ One test, on a year that no model had seen (December 2025 to November 2026), wit
 - The 80% interval contains the demand 79% of the time, and the 95% interval 95% of the time.
 - 23 of the 24 very high peaks were announced, with 12 false alerts.
 - Solar output, in daylight: 1,047 MW of average error, against 2,189 MW for the best simple rule.
-- A correction for Obon and New Year, declared before the test, reduces the error on these 31 dates from 1,292 to 1,147 MW. It will be
+- A correction for Obon and New Year, declared before the test, reduces the error on these 31 dates from 1,292 to 1,147 MW. It is
   used in the daily forecast. Its effect on the whole year is not proven.
 - Weak points: August and September (about 1,400 to 1,500 MW), and public holidays on weekdays, where the 80% interval holds only 64%.
+
+## The daily forecast
+
+`python src/forecast_daily.py` downloads the data, checks it, forecasts the next day and scores the days that are over. On GitHub,
+[a workflow](../.github/workflows/energy-daily.yml) is set to run it every morning and to publish the result on the branch `energy-daily`.
+
+- **Nothing is rewritten.** Lines are only added to [data/daily/](data/daily/), and each day is scored once.
+- **Each forecast says when it was made:** `live` before the market closes at 10:00, `late` after, `rebuilt` when it was calculated
+  afterwards with only what was known at 9:00. Everything before 28 December 2026 is rebuilt.
+- **No forecast rather than a wrong one:** the program stops if TEPCO's file is late or has an error.
+- **The whole recipe was checked** on the year of the final test ([daily_check.csv](data/processed/daily_check.csv)): 915 MW of average
+  error, 80% and 95% of the half-hours inside the two intervals. This is a check of the program, not a new score.
+
+**The app**, in English and French, shows the forecast, its intervals, the real demand once it is known, and the track record:
+`streamlit run app/streamlit_app.py`
+
+**The Power BI report** has its data, its formulas and [a guide in French](dashboard/GUIDE_POWER_BI.md). The report itself is still to be built.
 
 ## How it was built: the development year
 
@@ -139,6 +158,9 @@ python src/cost.py
 python src/error_analysis.py
 python src/collect_weather.py --final-test
 python src/final_test.py         # already run: it refuses to run again while its results are there
+python src/daily_check.py        # about 10 minutes
+python src/forecast_daily.py     # every day, after 9:00 in Japan
+python src/powerbi.py
 pytest
 ```
 
