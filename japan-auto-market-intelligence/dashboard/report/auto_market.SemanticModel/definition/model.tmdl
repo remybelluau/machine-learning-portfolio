@@ -1,0 +1,36 @@
+model Model
+	culture: fr-FR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: fr-FR
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["account_notes","account_points","dim_date","dim_maker","dim_product","dim_region","dim_scenario","fact_cpower","fact_forecasts","fact_h2_trucks","fact_h2power","fact_powertrain_mix","fact_tanks_last_12m","fact_toyota_history","fact_volumes","key_measures","known_events","model_scores"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table account_notes
+ref table account_points
+ref table dim_date
+ref table dim_maker
+ref table dim_product
+ref table dim_region
+ref table dim_scenario
+ref table fact_cpower
+ref table fact_forecasts
+ref table fact_h2_trucks
+ref table fact_h2power
+ref table fact_powertrain_mix
+ref table fact_tanks_last_12m
+ref table fact_toyota_history
+ref table fact_volumes
+ref table key_measures
+ref table known_events
+ref table model_scores
+
+ref cultureInfo fr-FR
+

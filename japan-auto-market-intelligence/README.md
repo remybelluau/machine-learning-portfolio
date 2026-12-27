@@ -10,6 +10,7 @@ fuel tanks and hydrogen tanks. It ends with one page per customer, ready for a m
 | I have... | Read |
 |---|---|
 | One minute | [What this tool tells a sales team](docs/what_this_tool_tells_a_sales_team.md) |
+| Two minutes | The [Power BI report](#power-bi-report), in six pages |
 | Five minutes | An account sheet: [Toyota](accounts/toyota.md), [Honda](accounts/honda.md), [Nissan](accounts/nissan.md) |
 | More time | The [notebooks](notebooks/) and the method below |
 
@@ -40,7 +41,7 @@ Data to October 2026. "Central" means the central scenario.
 4. **Forecast.** Four methods compete on the past. One period chooses the model, a later one measures its error.
 5. **Convert into parts.** Vehicles x share of cars that need the part x parts per car.
 6. **Hydrogen apart.** Too few sales for machine learning: a Bass diffusion model and three scenarios.
-7. **Deliver.** Account sheets, and tables for Power BI.
+7. **Deliver.** Account sheets, and a Power BI report.
 
 ### Forecasts
 
@@ -71,11 +72,22 @@ The speed comes from the Toyota hybrids in Japan. Tested on these same hybrids, 
 these figures as orders of magnitude. See the [H2-Power notebook](notebooks/05_h2power_hydrogen.ipynb) and
 [its assumptions](data/reference/h2power_assumptions.csv).
 
-### Power BI
+## Power BI report
 
-`dashboard/` holds the [tables](dashboard/auto_market.xlsx), [DAX measures](dashboard/measures.dax), [theme](dashboard/theme.json),
-[check values](dashboard/check_values.md) and a [guide in French](dashboard/GUIDE_POWER_BI.md) for a six-page report. The
-report itself is not built yet, and the measures have not been run in Power BI.
+Six pages, one question each. Click on a page to enlarge it.
+
+| | |
+|---|---|
+| **1. Market:** who grows, and where? [![Market page](dashboard/images/1_market.jpg)](dashboard/images/1_market.jpg) | **2. Powertrains:** where do cars without a fuel tank grow? [![Powertrains page](dashboard/images/2_powertrains.jpg)](dashboard/images/2_powertrains.jpg) |
+| **3. Forecasts:** what do we expect, and how sure are we? [![Forecasts page](dashboard/images/3_forecasts.jpg)](dashboard/images/3_forecasts.jpg) | **4. C-Power:** how many fuel tanks? [![C-Power page](dashboard/images/4_cpower.jpg)](dashboard/images/4_cpower.jpg) |
+| **5. H2-Power:** how big can hydrogen be in Japan? [![H2-Power page](dashboard/images/5_h2power.jpg)](dashboard/images/5_h2power.jpg) | **6. Accounts:** what to say to this customer? [![Accounts page, here for Nissan](dashboard/images/6_accounts.jpg)](dashboard/images/6_accounts.jpg) |
+
+The numbers are shown in the French format (54,5% is 54.5%).
+
+`dashboard/` holds the [report](dashboard/report/) in the Power BI project format (text files, without the data), its
+[tables](dashboard/auto_market.xlsx), [DAX measures](dashboard/measures.dax), [theme](dashboard/theme.json) and a
+[guide in French](dashboard/GUIDE_POWER_BI.md) that explains how to open it. The main measures were run in Power BI and give the
+same results as a [separate calculation in Python](dashboard/check_values.md).
 
 ## Limits
 
@@ -114,7 +126,7 @@ The same six commands make the monthly update.
 | `src/`, `sql/`, `tests/` | Python code, SQL schema and queries, automatic checks |
 | `notebooks/` | Analysis, forecasts, C-Power and H2-Power |
 | `accounts/` | One page per carmaker, generated from the data |
-| `dashboard/` | Files for Power BI |
+| `dashboard/` | Power BI report, its tables and its measures |
 | `docs/` | Note for a sales manager, data dictionary, [database](docs/database.md), [source inventory](docs/source_inventory.md) |
 
 ## Sources

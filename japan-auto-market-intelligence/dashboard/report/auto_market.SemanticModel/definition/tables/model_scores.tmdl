@@ -1,0 +1,49 @@
+table model_scores
+	lineageTag: cc42a3df-02da-472a-abed-ac105be8e863
+
+	column block
+		dataType: string
+		lineageTag: ba3cbaa7-6abf-458d-be91-0324ae0b31e7
+		summarizeBy: none
+		sourceColumn: block
+
+		annotation SummarizationSetBy = Automatic
+
+	column model
+		dataType: string
+		lineageTag: 27aaab5d-50cb-4e15-a915-2ea6a06bf8d6
+		summarizeBy: none
+		sourceColumn: model
+
+		annotation SummarizationSetBy = Automatic
+
+	column error_12_months
+		dataType: double
+		lineageTag: 02c060cf-c3af-4eec-b3e0-0a224a1e2423
+		summarizeBy: sum
+		sourceColumn: error_12_months
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column chosen
+		dataType: string
+		lineageTag: 6dea61fb-74ce-4d33-be36-619660610d4d
+		summarizeBy: none
+		sourceColumn: chosen
+
+		annotation SummarizationSetBy = Automatic
+
+	partition model_scores = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\projets\japan-auto-market\japan-auto-market-intelligence\dashboard\auto_market.xlsx"), null, true),
+				    model_scores_Table = Source{[Item="model_scores",Kind="Table"]}[Data],
+				    #"Type modifié" = Table.TransformColumnTypes(model_scores_Table,{{"block", type text}, {"model", type text}, {"error_12_months", type number}, {"chosen", type text}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,49 @@
+table fact_toyota_history
+	lineageTag: 83e172c4-8cbe-4134-901c-4bc9d73bf001
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 321f464b-2412-43af-82aa-d710ea838d0d
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = User
+
+	column powertrain
+		dataType: string
+		lineageTag: dd3cecd2-268b-4250-9c38-ffe21b1f36c4
+		summarizeBy: none
+		sourceColumn: powertrain
+
+		annotation SummarizationSetBy = Automatic
+
+	column market
+		dataType: string
+		lineageTag: 7d79567b-9f18-48a0-9c70-f00aa4cd35f0
+		summarizeBy: none
+		sourceColumn: market
+
+		annotation SummarizationSetBy = Automatic
+
+	column units
+		dataType: int64
+		formatString: 0
+		lineageTag: 2f0179bd-d915-40db-93d2-4d7b85b03e1a
+		summarizeBy: sum
+		sourceColumn: units
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_toyota_history = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\projets\japan-auto-market\japan-auto-market-intelligence\dashboard\auto_market.xlsx"), null, true),
+				    fact_toyota_history_Table = Source{[Item="fact_toyota_history",Kind="Table"]}[Data],
+				    #"Type modifié" = Table.TransformColumnTypes(fact_toyota_history_Table,{{"year", Int64.Type}, {"powertrain", type text}, {"market", type text}, {"units", Int64.Type}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_ResultType = Table
+

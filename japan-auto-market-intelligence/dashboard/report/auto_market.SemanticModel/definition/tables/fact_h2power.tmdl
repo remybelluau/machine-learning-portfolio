@@ -1,0 +1,58 @@
+table fact_h2power
+	lineageTag: 5c46eda2-5d49-456e-b9fe-2f4325128b39
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 8c8b7145-5314-450c-9cec-069a1fef0e97
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = User
+
+	column vehicle_type
+		dataType: string
+		lineageTag: 53d7d0a0-ccde-4809-999a-a3eb13b9ec58
+		summarizeBy: none
+		sourceColumn: vehicle_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column scenario
+		dataType: string
+		lineageTag: f7d762aa-2ec5-4e85-84e3-4c2bcaaf872e
+		summarizeBy: none
+		sourceColumn: scenario
+
+		annotation SummarizationSetBy = Automatic
+
+	column vehicles
+		dataType: int64
+		formatString: 0
+		lineageTag: 8de85e64-3a7d-4758-9638-3f9c338b2cbd
+		summarizeBy: sum
+		sourceColumn: vehicles
+
+		annotation SummarizationSetBy = Automatic
+
+	column hydrogen_tanks
+		dataType: int64
+		formatString: 0
+		lineageTag: c1b0ee7e-efab-4fc2-bf00-95b54db96a2d
+		summarizeBy: sum
+		sourceColumn: hydrogen_tanks
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_h2power = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\projets\japan-auto-market\japan-auto-market-intelligence\dashboard\auto_market.xlsx"), null, true),
+				    fact_h2power_Table = Source{[Item="fact_h2power",Kind="Table"]}[Data],
+				    #"Type modifié" = Table.TransformColumnTypes(fact_h2power_Table,{{"year", Int64.Type}, {"vehicle_type", type text}, {"scenario", type text}, {"vehicles", Int64.Type}, {"hydrogen_tanks", Int64.Type}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_ResultType = Table
+

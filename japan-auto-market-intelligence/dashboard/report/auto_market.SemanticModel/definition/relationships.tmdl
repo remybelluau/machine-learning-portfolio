@@ -1,0 +1,72 @@
+relationship AutoDetected_672b723a-9b49-402c-9f98-8a26bca61581
+	fromColumn: account_notes.maker
+	toColumn: dim_maker.maker
+
+relationship AutoDetected_dd227c3b-5418-4a8f-8a51-5a5cbf12e28b
+	fromColumn: account_points.maker
+	toColumn: dim_maker.maker
+
+relationship AutoDetected_4d86138d-87d4-4306-b779-6041f749a8c7
+	fromColumn: fact_cpower.maker
+	toColumn: dim_maker.maker
+
+relationship AutoDetected_66a2f0aa-1be6-46f8-b9ab-cb696b0dea47
+	fromColumn: fact_forecasts.maker
+	toColumn: dim_maker.maker
+
+relationship AutoDetected_c656c6d6-6bd4-426a-80f3-43b90e34cc78
+	fromColumn: fact_powertrain_mix.maker
+	toColumn: dim_maker.maker
+
+relationship AutoDetected_a9307566-ff28-47b7-95bd-38fd34aefa09
+	fromColumn: fact_tanks_last_12m.maker
+	toColumn: dim_maker.maker
+
+relationship AutoDetected_0533487a-1769-4d4b-8b9d-4c75fa021f3b
+	fromColumn: fact_volumes.maker
+	toColumn: dim_maker.maker
+
+relationship AutoDetected_17f637ff-9442-4275-bd85-8d154adf2b3e
+	fromColumn: fact_cpower.month
+	toColumn: dim_date.month
+
+relationship AutoDetected_60c7f8e2-6060-4a04-80d9-c0ec33f2225c
+	fromColumn: fact_forecasts.month
+	toColumn: dim_date.month
+
+relationship AutoDetected_9b7a0f49-4cb9-4f71-9ff0-d3036bc52b28
+	fromColumn: fact_volumes.month
+	toColumn: dim_date.month
+
+relationship AutoDetected_bfdcc5d5-6705-41f7-86d2-53189c56fd7c
+	fromColumn: fact_cpower.product
+	toColumn: dim_product.product
+
+relationship AutoDetected_6a6c4b69-d3c6-4422-b815-09ba725e6320
+	fromColumn: fact_tanks_last_12m.product
+	toColumn: dim_product.product
+
+relationship AutoDetected_8d349043-e08a-44b1-8501-06f0831b4b43
+	fromColumn: fact_cpower.region
+	toColumn: dim_region.region
+
+relationship AutoDetected_f208f50d-935d-4720-8461-b0b70ce24d7e
+	fromColumn: fact_forecasts.region
+	toColumn: dim_region.region
+
+relationship AutoDetected_3189e47b-8a84-45dd-97ac-6d5d5db23c03
+	fromColumn: fact_tanks_last_12m.region
+	toColumn: dim_region.region
+
+relationship AutoDetected_6c9438f0-2e52-40f0-81c8-023213c3465c
+	fromColumn: fact_volumes.region
+	toColumn: dim_region.region
+
+relationship AutoDetected_7485e297-1a1c-4dc1-ab91-7b0ff5afb453
+	fromColumn: fact_h2_trucks.scenario
+	toColumn: dim_scenario.scenario
+
+relationship AutoDetected_e1a3f0ad-7cd7-4e1c-86b1-5884dbf9ced7
+	fromColumn: fact_h2power.scenario
+	toColumn: dim_scenario.scenario
+

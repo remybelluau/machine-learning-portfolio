@@ -81,3 +81,22 @@ def test_jada_stays_local(tables):
     assert "registrations" not in set(tables["fact_volumes"]["indicator"])
     path = str(POWERBI_JADA_FILE.relative_to(PROJECT_DIR))
     assert subprocess.run(["git", "check-ignore", "-q", path], cwd=PROJECT_DIR, check=False).returncode == 0
+
+
+def test_report_has_its_pages_and_measures():
+    report = DASHBOARD_DIR / "report"
+    pages = [json.loads(file.read_text(encoding="utf-8"))["displayName"]
+             for file in (report / "auto_market.Report" / "definition" / "pages").glob("*/page.json")]
+    assert sorted(pages) == sorted(["Market", "Powertrains", "Forecasts", "C-Power", "H2-Power", "Accounts"])
+    model = (report / "auto_market.SemanticModel" / "definition" / "tables" / "key_measures.tmdl").read_text(encoding="utf-8")
+    in_report = {name.strip("'") for name in re.findall(r"^\tmeasure ('[^']+'|\S+)", model, flags=re.MULTILINE)}
+    assert in_report == set(re.findall(r"MEASURE key_measures\[([^\]]+)\]", CODE))
+
+
+def test_report_holds_no_private_data():
+    tracked = subprocess.run(["git", "ls-files", "--cached", "--others", "--exclude-standard", "dashboard/report"],
+                             cwd=PROJECT_DIR, capture_output=True, text=True, check=True).stdout.splitlines()
+    assert tracked
+    for name in tracked:
+        assert ".pbi/" not in name and not name.endswith((".abf", ".pbix")), name
+        assert not re.search(r"jada|c:\\+users|@gmail", (PROJECT_DIR / name).read_text(encoding="utf-8"), re.IGNORECASE), name

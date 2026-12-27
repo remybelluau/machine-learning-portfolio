@@ -1,0 +1,89 @@
+table known_events
+	lineageTag: 73f8d394-f009-4fec-a4cc-c8c4d003fc3a
+
+	column event_start
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 89a8ac0f-2f07-4ad2-ad9e-5754c6977102
+		summarizeBy: none
+		sourceColumn: event_start
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column event_end
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 6c00722f-7f2b-42b9-b358-d379786e2c94
+		summarizeBy: none
+		sourceColumn: event_end
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column event_maker
+		dataType: string
+		lineageTag: 20d794eb-49db-42f6-8558-606bd0376fb9
+		summarizeBy: none
+		sourceColumn: event_maker
+
+		annotation SummarizationSetBy = Automatic
+
+	column event_indicator
+		dataType: string
+		lineageTag: ad186e3e-7a28-496f-9494-0b5b4a3af5e5
+		summarizeBy: none
+		sourceColumn: event_indicator
+
+		annotation SummarizationSetBy = Automatic
+
+	column event_region
+		dataType: string
+		lineageTag: d3d6d3d5-34e9-4d64-a7ce-c4a281a03a4e
+		summarizeBy: none
+		sourceColumn: event_region
+
+		annotation SummarizationSetBy = Automatic
+
+	column event_type
+		dataType: string
+		lineageTag: bbe74cb0-345e-44e1-9cf4-54687bc6c030
+		summarizeBy: none
+		sourceColumn: event_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column event_cause
+		dataType: string
+		lineageTag: 18954a79-4d28-488a-86ab-3be511fc63a7
+		summarizeBy: none
+		sourceColumn: event_cause
+
+		annotation SummarizationSetBy = Automatic
+
+	column event_source
+		dataType: string
+		lineageTag: d04e2798-f75f-4028-ae73-68ccd99e1e74
+		summarizeBy: none
+		sourceColumn: event_source
+
+		annotation SummarizationSetBy = Automatic
+
+	partition known_events = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\projets\japan-auto-market\japan-auto-market-intelligence\dashboard\auto_market.xlsx"), null, true),
+				    known_events_Table = Source{[Item="known_events",Kind="Table"]}[Data],
+				    #"Type modifié" = Table.TransformColumnTypes(known_events_Table,{{"event_start", type date}, {"event_end", type date}, {"event_maker", type text}, {"event_indicator", type text}, {"event_region", type text}, {"event_type", type text}, {"event_cause", type text}, {"event_source", type text}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_ResultType = Table
+
