@@ -40,9 +40,9 @@ def save(day: pd.Timestamp) -> None:
     partial.replace(path)  # a file is there only when it is complete
 
 
-def main() -> int:
+def collect(last_day) -> None:
+    """Every day up to this one, except those already there."""
     FOLDER.mkdir(parents=True, exist_ok=True)
-    last_day = LAST_TEST_DAY if "--final-test" in sys.argv else LAST_DAY
     days = pd.date_range(weather.FIRST_DAY, last_day)[::-1]  # most recent first
     todo = [day for day in days if not (FOLDER / f"{day:%Y-%m-%d}.csv").exists()]
     with ThreadPoolExecutor(4) as pool:
@@ -53,6 +53,10 @@ def main() -> int:
         for job in jobs:
             job.result()
     print(f"{len(todo)} days downloaded, {len(days)} days in total")
+
+
+def main() -> int:
+    collect(LAST_TEST_DAY if "--final-test" in sys.argv else LAST_DAY)
     return 0
 
 

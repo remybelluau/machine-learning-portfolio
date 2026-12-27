@@ -1,0 +1,65 @@
+# Every morning: download, check, forecast the electricity demand of tomorrow, score yesterday.
+# The result goes to the branch energy-daily, never to main. The app reads that branch.
+name: Daily energy forecast
+
+on:
+  schedule: # 9:07, 9:27, 9:47 and 11:17 in Japan. GitHub often starts late: the first run that works does the job
+    - cron: "7,27,47 0 * * *"
+    - cron: "17 2 * * *"
+  workflow_dispatch: # button "Run workflow" on GitHub
+  push: # try it when this file changes
+    branches: [energy-forecast]
+    paths: [".github/workflows/energy-daily.yml"]
+
+permissions:
+  contents: write # push the branch energy-daily
+
+concurrency: energy-daily # one at a time
+
+jobs:
+  forecast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180 # a few minutes. Much longer when the weather archive has to be downloaded again
+    defaults:
+      run:
+        working-directory: energy-forecast
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      PYTHONUNBUFFERED: "1"
+      BOOK: ${{ github.workspace }}/../energy-daily # copy of the branch energy-daily
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: energy-forecast/requirements.txt
+
+      - run: pip install -r requirements.txt
+
+      - name: Get the forecasts already published
+        run: bash ../.github/scripts/energy_daily_book.sh open
+
+      - name: Get the weather archive # Open-Meteo, CC BY 4.0. The TEPCO files are never kept on GitHub
+        uses: actions/cache/restore@v5
+        with:
+          path: energy-forecast/data/raw/weather
+          key: energy-weather-${{ github.run_id }}
+          restore-keys: energy-weather-
+
+      - name: Download, check, forecast and score
+        id: forecast
+        run: python src/forecast_daily.py
+
+      - name: Publish on the branch energy-daily
+        id: publish
+        run: bash ../.github/scripts/energy_daily_book.sh publish
+
+      - name: Keep the weather archive
+        if: always() && steps.forecast.outcome != 'skipped' && steps.publish.outputs.new != 'no'
+        uses: actions/cache/save@v5
+        with:
+          path: energy-forecast/data/raw/weather
+          key: energy-weather-${{ github.run_id }}

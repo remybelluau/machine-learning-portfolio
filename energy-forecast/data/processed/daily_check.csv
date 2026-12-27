@@ -1,0 +1,15 @@
+measure,value
+mae_mw,914.652
+mape_pct,2.884
+rule_mae_mw,2264.413
+demand_inside_80_pct,80.166
+demand_inside_95_pct,95.325
+solar_inside_80_pct,79.775
+solar_inside_95_pct,95.065
+solar_mae_mw,1047.172
+solar_rule_mae_mw,2188.737
+brier,0.027
+brier_usual_frequency,0.066
+very_high_peaks,24.0
+announced,22.0
+false_alerts,11.0

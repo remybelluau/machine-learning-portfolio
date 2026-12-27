@@ -16,6 +16,13 @@ Checked on 25 December 2026 by opening each page or file.
 The weather of the area is the average of eight cities, weighted by the population of their prefecture. This assumes that
 electricity follows population: factories and the part of Shizuoka supplied by TEPCO are not represented.
 
+## The daily forecast and the app
+
+- The branch `energy-daily` holds forecasts and errors only. The TEPCO files are downloaded again at each run and never kept on GitHub.
+- The app reads TEPCO's current file when a page is opened, and draws the real demand next to the forecast with its source. It does
+  not store it or offer it for download.
+- The weather archive is kept between two runs in the cache of GitHub Actions.
+
 ## Why 9:00 the day before
 
 Bids on the JEPX day-ahead market close at **10:00 the day before delivery** (trading rules, article 16, version of

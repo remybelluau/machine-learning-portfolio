@@ -42,12 +42,13 @@ def save(path: Path, content: bytes, now: pd.Timestamp) -> str:
     return "new"
 
 
-def download(folder: Path, last_month: str, fetch=get, pause: float = 1.0) -> pd.DataFrame:
-    """Download every month again and say which files are new or changed. Any failure stops the script."""
+def download(folder: Path, last_month: str, fetch=get, pause: float = 1.0, only_last: int | None = None) -> pd.DataFrame:
+    """Download every month again, or only the last ones, and say which files are new or changed. Any failure stops the script."""
     folder.mkdir(parents=True, exist_ok=True)
     now = pd.Timestamp.now(tz="Asia/Tokyo")
     log = []
-    for month in pd.period_range(FIRST_MONTH, last_month, freq="M"):
+    months = pd.period_range(FIRST_MONTH, last_month, freq="M")
+    for month in months[-only_last:] if only_last else months:
         content = fetch(URL.format(month.strftime("%Y%m")))
         path = folder / f"eria_jukyu_{month.strftime('%Y%m')}_03.csv"
         log.append({"file": path.name, "downloaded_at": now.isoformat(timespec="seconds"),
@@ -58,8 +59,11 @@ def download(folder: Path, last_month: str, fetch=get, pause: float = 1.0) -> pd
 
 
 def read_month(path: Path) -> pd.DataFrame:
+    return read_bytes(path.read_bytes(), path.name)
+
+
+def read_bytes(raw: bytes, name: str) -> pd.DataFrame:
     """Return one row per half-hour. The index is the START of the half-hour, Japan time."""
-    raw = path.read_bytes()
     try:
         text = raw.decode("utf-8-sig")
     except UnicodeDecodeError:
@@ -67,10 +71,10 @@ def read_month(path: Path) -> pd.DataFrame:
     table = pd.read_csv(io.StringIO(text), skiprows=1)
     missing = ({"DATE", "TIME"} | set(COLUMNS)) - set(table.columns)
     if missing:
-        raise ValueError(f"{path.name}: columns not found {sorted(missing)}. Did TEPCO change the format?")
+        raise ValueError(f"{name}: columns not found {sorted(missing)}. Did TEPCO change the format?")
     unit = text.splitlines()[0]
     if "MW" not in unit:
-        raise ValueError(f"{path.name}: the unit is no longer MW: {unit[:40]}")
+        raise ValueError(f"{name}: the unit is no longer MW: {unit[:40]}")
     table = table.dropna(subset=["DATE", "TIME"])
     start = pd.to_datetime(table["DATE"] + " " + table["TIME"], format="%Y/%m/%d %H:%M")
     values = table[list(COLUMNS)].rename(columns=COLUMNS).apply(pd.to_numeric, errors="coerce")
