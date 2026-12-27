@@ -28,7 +28,14 @@ Bids on the JEPX day-ahead market close at **10:00 the day before delivery** (tr
 | TEPCO | The [general terms](https://www.tepco.co.jp/legal/) ask for written permission beyond private use. The [request page](https://www.tepco.co.jp/info/rep-j.html) says that non-commercial and personal use needs no request if the 東京電力 copyright is shown | Credit shown. Original files not published. Whether a public portfolio is "personal use" is our reading, not confirmed by TEPCO |
 | Open-Meteo | [Free for non-commercial use](https://open-meteo.com/en/terms), under 10,000 calls a day, CC BY 4.0 | Credit shown |
 | Japan Meteorological Agency | Source to be named and processing to be mentioned, according to the pages of its local offices. The full terms were not read | Credit shown. Original values not published |
-| JEPX | Use allowed if the source is named. Nothing explicit on redistribution. Links should point to the home page | Prices are not used in this version |
+| JEPX | Use allowed if the source is named. Nothing explicit on redistribution. Links should point to the home page | Source named. Only our own results are published, no original price |
+| Imbalance prices ([website](https://www.imbalanceprices-cs.jp/) of the grid operators) | Conditions to accept before entering. Rights reserved to the operators, no guarantee of accuracy. Nothing explicit on reuse | Accepted on 27 December 2026. December 2024 to November 2025 only. Only our own results are published, no original price |
+
+**About the imbalance prices** (from the FAQ of the website and the files):
+- The price is the same for a shortage and for a surplus: the FAQ says so (question 1-8), and it is true in every half-hour used.
+- The upper limit rose to 300 yen per kWh in October 2026. The final test year therefore covers two sets of rules.
+- Prices are corrected after publication. The latest version of each month was used, downloaded on 27 December 2026.
+- Not confirmed: the FAQ does not say whether the prices include tax. Both prices are used as published.
 
 ## Access from GitHub Actions
 

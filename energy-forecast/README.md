@@ -48,6 +48,11 @@ elsewhere.
 August, the demand is 5 to 6% lower than on an ordinary day with the same weather, depending on the method. A correction learned on these years helps
 around the breaks, but does not reduce the error of the whole scored year (921 MW against 915), so it was not kept.
 
+**What does an error cost?** For an invented retailer with 1% of the area, the errors of the model cost 70 million yen over the
+year, against 120 million for the simple rule. The saving is **not proven**: its 95% interval goes from -53 to +177 million,
+because errors sometimes earn money and a few days of September decide the total. The risk is clearly smaller: the worst day
+costs 8 million yen instead of 23.
+
 ## What does not work yet
 
 - **The first winter is weak.** In December 2024 the linear model and LightGBM, used alone, are worse than the simple
@@ -76,6 +81,7 @@ around the breaks, but does not reduce the error of the whole scored year (921 M
 - Solar output: [notebook 06](notebooks/06_solar_output.ipynb)
 - Quality of the weather forecast and its cost: [notebook 07](notebooks/07_weather_quality.ipynb)
 - Eight years of history, Obon and New Year: [notebook 08](notebooks/08_long_history.ipynb)
+- Cost of the errors for a retailer: [notebook 09](notebooks/09_cost_of_errors.ipynb)
 
 ## No data from the future
 
@@ -107,6 +113,8 @@ python src/weather_quality.py
 python src/collect_observed.py --history
 python src/history.py
 python src/closures.py
+python src/prices.py           # first read the top of this file: two files to download by hand
+python src/cost.py
 pytest
 ```
 
@@ -116,4 +124,5 @@ The original files go to `data/raw/` and are not published here.
 
 Demand and solar output: © 東京電力 (TEPCO). Weather forecasts and ERA5: [Open-Meteo](https://open-meteo.com/) (CC BY 4.0),
 Copernicus Climate Change Service. Measured temperatures: Japan Meteorological Agency (気象庁), processed for this project.
+Prices: 日本卸電力取引所 (JEPX) and インバランス料金情報公表ウェブサイト, used for calculations only.
 Personal, non-commercial project, not affiliated with these organisations.
