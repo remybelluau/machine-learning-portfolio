@@ -1,0 +1,9 @@
+fact,value
+average size of the level (MW),737.3
+average size of the shape (MW),599.81
+share of the error on the worst 10% of days (%),24.38
+worst days around the breaks,8.0
+worst days,37.0
+worst days with much less error if the weather were known,9.0
+link between the level of a day and of the day before,0.45
+"link with two days before, the last known at 9:00",0.17

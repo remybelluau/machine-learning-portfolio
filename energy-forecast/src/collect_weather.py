@@ -1,6 +1,7 @@
 """Download the archived weather forecast of every day of the development period.
 
     python src/collect_weather.py
+    python src/collect_weather.py --final-test    # the test year, only once docs/test_final.md is written
 
 One small file per day in data/raw/weather/. Days already there are skipped, so the script can be
 stopped and started again. The final test year is not downloaded before the models are frozen.
@@ -17,6 +18,7 @@ import weather
 
 FOLDER = Path(__file__).resolve().parents[1] / "data" / "raw" / "weather"
 LAST_DAY = "2025-11-30"  # end of the development period
+LAST_TEST_DAY = "2026-11-30"
 PAUSE = 0.9  # seconds between two calls. Eight places count as eight calls, and the limit is 600 a minute
 
 
@@ -40,7 +42,8 @@ def save(day: pd.Timestamp) -> None:
 
 def main() -> int:
     FOLDER.mkdir(parents=True, exist_ok=True)
-    days = pd.date_range(weather.FIRST_DAY, LAST_DAY)[::-1]  # most recent first
+    last_day = LAST_TEST_DAY if "--final-test" in sys.argv else LAST_DAY
+    days = pd.date_range(weather.FIRST_DAY, last_day)[::-1]  # most recent first
     todo = [day for day in days if not (FOLDER / f"{day:%Y-%m-%d}.csv").exists()]
     with ThreadPoolExecutor(4) as pool:
         jobs = []
