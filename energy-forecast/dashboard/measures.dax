@@ -1,0 +1,66 @@
+// Every measure of the report. Paste this file in the DAX query view of Power BI Desktop, run it, compare the
+// table with check_values.md, then click "Update model with changes".
+
+DEFINE
+
+    // --- Errors: average of the days on the page ---------------------------------
+    MEASURE key_measures[Average error MW] = AVERAGE ( fact_errors[mae_mw] )
+
+    MEASURE key_measures[Average error %] = AVERAGE ( fact_errors[mape] )
+
+    MEASURE key_measures[Model error MW] =
+        CALCULATE ( [Average error MW], dim_forecast[forecast] = "Model" )
+
+    MEASURE key_measures[Model error %] =
+        CALCULATE ( [Average error %], dim_forecast[forecast] = "Model" )
+
+    MEASURE key_measures[Rule error MW] =
+        CALCULATE ( [Average error MW], dim_forecast[forecast] = "Simple rule" )
+
+    MEASURE key_measures[Error avoided] =
+        DIVIDE ( [Rule error MW] - [Model error MW], [Rule error MW] )
+
+    // Share of the days when the model was closer than the simple rule
+    MEASURE key_measures[Days won] =
+        VAR ScoredDays =
+            FILTER ( VALUES ( dim_date[date] ), NOT ISBLANK ( [Model error MW] ) && NOT ISBLANK ( [Rule error MW] ) )
+        RETURN
+            DIVIDE ( COUNTROWS ( FILTER ( ScoredDays, [Model error MW] < [Rule error MW] ) ), COUNTROWS ( ScoredDays ) )
+
+    // --- Cost for an invented retailer with 1% of the area. Development year only ----
+    MEASURE key_measures[Model cost] =
+        CALCULATE ( SUM ( fact_cost[cost_million_yen] ), dim_forecast[forecast] = "Model" )
+
+    MEASURE key_measures[Rule cost] =
+        CALCULATE ( SUM ( fact_cost[cost_million_yen] ), dim_forecast[forecast] = "Simple rule" )
+
+    // --- Intervals of the final test ------------------------------------------------
+    MEASURE key_measures[Inside the interval] =
+        DIVIDE ( SUMX ( fact_intervals, fact_intervals[inside] * fact_intervals[days] ), SUM ( fact_intervals[days] ) )
+
+    // --- Daily forecast ---------------------------------------------------------------
+    MEASURE key_measures[Next day] = CALCULATE ( MAX ( fact_daily[date] ), REMOVEFILTERS () )
+
+    MEASURE key_measures[Next peak GW] =
+        VAR LastDay = [Next day]
+        RETURN
+            CALCULATE ( SUM ( fact_daily[peak_mw] ), REMOVEFILTERS (), fact_daily[date] = LastDay ) / 1000
+
+    // Only the forecasts really made before 10:00 the day before
+    MEASURE key_measures[Live days scored] =
+        COUNTROWS ( FILTER ( fact_daily, fact_daily[made] = "live" && NOT ISBLANK ( fact_daily[mae_mw] ) ) ) + 0
+
+    MEASURE key_measures[Live error MW] = CALCULATE ( AVERAGE ( fact_daily[mae_mw] ), fact_daily[made] = "live" )
+
+EVALUATE
+    SUMMARIZECOLUMNS (
+        dim_date[period],
+        TREATAS ( { "Development year", "Final test" }, dim_date[period] ),
+        "Error of the model (MW)", [Model error MW],
+        "Error of the model (%)", [Model error %],
+        "Error of the simple rule (MW)", [Rule error MW],
+        "Days won", [Days won],
+        "Cost of the model (M yen)", [Model cost],
+        "Cost of the simple rule (M yen)", [Rule cost]
+    )
+    ORDER BY dim_date[period]
