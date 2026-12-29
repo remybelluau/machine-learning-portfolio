@@ -26,6 +26,7 @@ import numpy as np
 import pandas as pd
 
 import intervals
+import patient
 import peak
 import quality
 import tepco
@@ -211,7 +212,7 @@ def main() -> int:
         collect(target)
     for number in range(TRIES):
         if not offline:
-            tepco.download(RAW / "tepco", f"{now:%Y-%m}", only_last=2 if number else None)
+            tepco.download(RAW / "tepco", f"{now:%Y-%m}", fetch=patient.get, only_last=2 if number else None)
         table = tepco.load(RAW / "tepco")
         if is_ready(table, target):
             break

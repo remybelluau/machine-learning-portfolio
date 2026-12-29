@@ -21,7 +21,7 @@ This project forecasts the demand of the whole area. One retailer would need the
 | 6 | Long history, 2016 to 2024: how have demand and winters changed? Do the days around Obon explain the errors of August? | Done |
 | 7 | Prices: what does a forecast error cost a retailer? | Done |
 | 8 | Error analysis. Should the correction for Obon and New Year be a second candidate? Then the final test, once, with frozen models | Done |
-| 9.1 | Daily forecast, never rewritten, scored every day | Ready, not started on GitHub yet |
+| 9.1 | Daily forecast, never rewritten, scored every day | Ready. First run on GitHub failed on 28 December 2026: connections lost during the weather download. Now tried again automatically |
 | 9.2 | Application in English and French | Ready, not online yet |
 | 9.3 | Power BI report | Data, formulas and guide ready. Report to be built |
 

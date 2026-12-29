@@ -7,9 +7,9 @@ on:
     - cron: "7,27,47 0 * * *"
     - cron: "17 2 * * *"
   workflow_dispatch: # button "Run workflow" on GitHub
-  push: # try it when this file changes
+  push: # try it when this file or the download changes
     branches: [energy-forecast]
-    paths: [".github/workflows/energy-daily.yml"]
+    paths: [".github/workflows/energy-daily.yml", "energy-forecast/src/forecast_daily.py", "energy-forecast/src/collect_weather.py", "energy-forecast/src/patient.py"]
 
 permissions:
   contents: write # push the branch energy-daily

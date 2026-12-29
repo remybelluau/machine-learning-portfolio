@@ -11,9 +11,11 @@ import time
 import urllib.error
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from threading import Event
 
 import pandas as pd
 
+import patient
 import weather
 
 FOLDER = Path(__file__).resolve().parents[1] / "data" / "raw" / "weather"
@@ -26,7 +28,7 @@ def save(day: pd.Timestamp) -> None:
     """Download one day. When Open-Meteo says "too many calls", wait as asked instead of insisting."""
     for _ in range(70):
         try:
-            table = weather.forecast_for(day)
+            table = weather.forecast_for(day, fetch=patient.get)
             break
         except urllib.error.HTTPError as error:
             if error.code != 429:
@@ -41,17 +43,36 @@ def save(day: pd.Timestamp) -> None:
 
 
 def collect(last_day) -> None:
-    """Every day up to this one, except those already there."""
+    """Every day up to this one, except those already there.
+
+    When a day fails after several tries, the days not started yet are given up: the server does not answer, and
+    waiting for each of them takes an hour. The days already saved are kept for the next time.
+    """
     FOLDER.mkdir(parents=True, exist_ok=True)
     days = pd.date_range(weather.FIRST_DAY, last_day)[::-1]  # most recent first
     todo = [day for day in days if not (FOLDER / f"{day:%Y-%m-%d}.csv").exists()]
+    stop = Event()
+
+    def save_unless_stopped(day):
+        if stop.is_set():
+            return
+        try:
+            save(day)
+        except Exception:
+            stop.set()
+            raise
+
     with ThreadPoolExecutor(4) as pool:
         jobs = []
         for day in todo:
-            jobs.append(pool.submit(save, day))
+            if stop.is_set():
+                break
+            jobs.append(pool.submit(save_unless_stopped, day))
             time.sleep(PAUSE)
-        for job in jobs:
-            job.result()
+    if stop.is_set():
+        print(f"Stopped: {sum((FOLDER / f'{day:%Y-%m-%d}.csv').exists() for day in days)} days of {len(days)} are there.", flush=True)
+    for job in jobs:
+        job.result()
     print(f"{len(todo)} days downloaded, {len(days)} days in total")
 
 
