@@ -1,0 +1,13 @@
+model,against,gain_mw,low_95,high_95,days_better_pct,dates
+main model,last_similar_day,1335.34,1098.72,1589.33,85.75,all days
+with closures,main model,14.43,-14.63,46.53,49.59,all days
+main model,linear,117.95,50.42,185.7,67.4,all days
+main model,lightgbm,106.85,48.72,168.37,57.81,all days
+main model,last_similar_day,1953.15,1403.24,2242.25,87.1,around the breaks
+with closures,main model,145.27,73.61,229.16,61.29,around the breaks
+main model,linear,358.31,99.63,817.69,61.29,around the breaks
+main model,lightgbm,91.68,-71.82,276.55,51.61,around the breaks
+main model,last_similar_day,1278.0,1029.96,1545.88,85.63,other days
+with closures,main model,2.28,-25.97,34.2,48.5,other days
+main model,linear,95.64,31.2,151.79,67.96,other days
+main model,lightgbm,108.26,45.53,178.51,58.38,other days

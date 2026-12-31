@@ -1,0 +1,36 @@
+group,rule,days,mae_mw,mape_pct,peak_error_mw,peak_time_error_h
+all days,last_week,365,3041.85,9.24,4065.16,2.62
+all days,last_similar_day,365,2296.83,6.93,2898.91,2.32
+all days,linear,365,1098.91,3.38,1400.29,1.75
+all days,lightgbm,365,1262.28,3.8,1688.5,2.15
+all days,linear_then_lightgbm,365,973.28,2.96,1234.59,1.64
+winter,last_week,90,3023.26,8.85,3283.36,3.81
+winter,last_similar_day,90,2150.58,6.31,2183.21,3.09
+spring,last_week,92,3156.6,10.81,3943.03,2.72
+spring,last_similar_day,92,2294.29,7.7,2704.3,2.59
+summer,last_week,92,3935.33,10.64,6025.42,1.71
+summer,last_similar_day,92,2665.52,7.31,3795.27,1.67
+autumn,last_week,91,2040.91,6.6,2980.04,2.26
+autumn,last_similar_day,91,2071.28,6.38,2897.26,1.96
+winter,linear,90,1431.61,4.08,1711.88,2.21
+spring,linear,92,1071.34,3.7,1273.91,1.93
+summer,linear,92,1007.55,2.87,1491.46,1.22
+autumn,linear,91,890.09,2.89,1127.71,1.65
+winter,lightgbm,90,1766.55,4.98,2363.71,3.05
+spring,lightgbm,92,1153.89,3.94,1433.64,2.27
+summer,lightgbm,92,1291.41,3.58,1896.78,1.41
+autumn,lightgbm,91,843.68,2.73,1067.79,1.87
+winter,linear_then_lightgbm,90,1179.49,3.37,1309.93,2.2
+spring,linear_then_lightgbm,92,914.05,3.09,1194.2,1.85
+summer,linear_then_lightgbm,92,1031.16,2.91,1479.06,1.17
+autumn,linear_then_lightgbm,91,770.69,2.46,953.74,1.36
+off,last_week,127,3094.73,10.34,3938.8,2.12
+off,last_similar_day,127,2444.98,8.19,2802.37,1.63
+working,last_week,238,3013.63,8.65,4132.59,2.88
+working,last_similar_day,238,2217.77,6.26,2950.42,2.7
+off,linear,127,1069.48,3.63,1256.25,1.36
+working,linear,238,1114.61,3.25,1477.15,1.96
+off,lightgbm,127,1225.75,4.1,1529.65,1.87
+working,lightgbm,238,1281.77,3.65,1773.26,2.29
+off,linear_then_lightgbm,127,963.43,3.23,1127.65,1.3
+working,linear_then_lightgbm,238,978.53,2.81,1291.65,1.83

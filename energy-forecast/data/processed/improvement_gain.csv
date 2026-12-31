@@ -1,0 +1,7 @@
+version,against,gain_mw,low_95,high_95,days_better_pct
+new limits,first version,69.5,34.4,110.7,57.3
++ last 24 hours,new limits,18.5,-14.4,56.1,54.8
++ weather of compared days,new limits,-16.4,-49.1,14.2,49.0
++ humid heat,new limits,-23.5,-56.3,6.4,49.0
++ all three,new limits,42.5,-3.3,89.0,55.9
++ all three,first version,112.1,58.9,171.9,58.6

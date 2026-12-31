@@ -1,0 +1,16 @@
+group,days,events,method,announced_events,brier,gain,low_95,high_95
+all days,365,42,usual frequency,37.4386,0.0908,0.0,,
+all days,365,42,past errors,41.6319,0.0368,0.0539,0.0254,0.0888
+all days,365,42,normal curve,39.5915,0.0362,0.0546,0.0266,0.0889
+winter,90,3,usual frequency,8.9386,0.0372,0.0,,
+winter,90,3,past errors,4.7033,0.0394,-0.0022,,
+winter,90,3,normal curve,4.1703,0.0381,-0.0009,,
+spring,92,14,usual frequency,9.5,0.1112,0.0,,
+spring,92,14,past errors,17.6044,0.0233,0.0879,,
+spring,92,14,normal curve,17.2331,0.0231,0.0881,,
+summer,92,15,usual frequency,9.5,0.14,0.0,,
+summer,92,15,past errors,9.956,0.0753,0.0647,,
+summer,92,15,normal curve,9.3696,0.0726,0.0673,,
+autumn,91,10,usual frequency,9.5,0.0734,0.0,,
+autumn,91,10,past errors,9.3681,0.009,0.0643,,
+autumn,91,10,normal curve,8.8185,0.0105,0.0628,,

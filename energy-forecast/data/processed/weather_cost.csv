@@ -1,0 +1,3 @@
+target,error_forecast_weather,error_observed_weather,due_to_weather_mw,low_95,high_95,due_to_weather_pct
+demand,915.2,776.1,139.0,81.1,197.8,15.2
+solar,899.2,772.0,127.2,77.1,177.2,14.1

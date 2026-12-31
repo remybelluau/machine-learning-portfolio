@@ -1,0 +1,2 @@
+model,against,gain_mw,low_95,high_95,days_better_pct,mae_mw,rule_mae_mw
+linear,average_of_last_week,1141.57,973.2,1318.36,78.08,1047.17,2188.74

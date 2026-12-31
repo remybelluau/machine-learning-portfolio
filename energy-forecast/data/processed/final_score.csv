@@ -1,0 +1,55 @@
+group,rule,days,mae_mw,mape_pct,peak_error_mw,peak_time_error_h
+all days,main model,365,929.07,2.93,1218.49,1.47
+all days,with closures,365,914.65,2.88,1203.01,1.42
+all days,linear,365,1047.03,3.33,1291.16,1.56
+all days,lightgbm,365,1035.93,3.25,1353.66,1.68
+all days,last_week,365,2632.46,8.16,3471.3,2.92
+all days,last_similar_day,365,2264.41,7.05,2851.63,2.75
+winter,main model,90,1017.15,2.91,1092.84,1.71
+spring,main model,92,664.53,2.33,892.65,0.99
+summer,main model,92,1148.56,3.49,1655.02,1.44
+autumn,main model,91,887.51,2.97,1230.85,1.73
+winter,with closures,90,967.83,2.77,986.24,1.27
+spring,with closures,92,674.91,2.36,885.23,1.26
+summer,with closures,92,1100.11,3.35,1628.28,1.46
+autumn,with closures,91,916.92,3.05,1308.74,1.7
+winter,linear,90,1273.9,3.67,1489.13,1.44
+spring,linear,92,829.63,2.95,922.84,1.53
+summer,linear,92,1159.61,3.54,1560.88,1.57
+autumn,linear,91,928.61,3.17,1195.03,1.7
+winter,lightgbm,90,1218.89,3.5,1484.91,1.42
+spring,lightgbm,92,786.37,2.71,936.48,1.58
+summer,lightgbm,92,1258.3,3.83,1819.95,1.67
+autumn,lightgbm,91,882.46,2.97,1174.2,2.04
+winter,last_week,90,3563.83,10.41,4211.0,4.08
+spring,last_week,92,1835.62,6.46,2218.54,2.86
+summer,last_week,92,3355.19,9.86,4941.4,2.17
+autumn,last_week,91,1786.26,5.94,2520.0,2.6
+winter,last_similar_day,90,2819.28,8.23,3155.09,4.06
+spring,last_similar_day,92,1553.32,5.47,1693.89,2.17
+summer,last_similar_day,92,2876.09,8.42,4095.8,2.09
+autumn,last_similar_day,91,1816.15,6.09,2464.13,2.71
+working,main model,238,958.45,2.88,1335.74,1.54
+off,main model,127,874.01,3.01,998.77,1.33
+working,with closures,238,958.46,2.88,1355.07,1.49
+off,with closures,127,832.55,2.89,918.06,1.29
+working,linear,238,1030.87,3.11,1333.28,1.52
+off,linear,127,1077.31,3.74,1212.21,1.63
+working,lightgbm,238,1104.01,3.33,1515.51,1.75
+off,lightgbm,127,908.34,3.1,1050.36,1.55
+working,last_week,238,2651.74,7.75,3584.95,3.1
+off,last_week,127,2596.35,8.93,3258.32,2.59
+working,last_similar_day,238,2249.91,6.72,2954.37,2.9
+off,last_similar_day,127,2291.59,7.68,2659.11,2.48
+other days,main model,334,895.39,2.82,1183.51,1.43
+around the breaks,main model,31,1291.95,4.03,1595.38,1.84
+other days,with closures,334,893.11,2.82,1187.62,1.39
+around the breaks,with closures,31,1146.68,3.56,1368.9,1.77
+other days,linear,334,991.04,3.16,1212.31,1.48
+around the breaks,linear,31,1650.26,5.16,2140.63,2.4
+other days,lightgbm,334,1003.66,3.16,1321.01,1.66
+around the breaks,lightgbm,31,1383.63,4.28,1705.4,1.89
+other days,last_week,334,2357.52,7.34,3094.83,2.85
+around the breaks,last_week,31,5594.78,17.05,7527.52,3.73
+other days,last_similar_day,334,2173.39,6.81,2715.65,2.6
+around the breaks,last_similar_day,31,3245.09,9.65,4316.74,4.34

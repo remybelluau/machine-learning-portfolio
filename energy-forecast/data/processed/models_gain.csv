@@ -1,0 +1,7 @@
+model,against,gain_mw,low_95,high_95,days_better_pct
+linear,last_similar_day,1197.9,911.1,1540.3,76.4
+lightgbm,last_similar_day,1034.5,749.1,1386.4,72.3
+linear_then_lightgbm,last_similar_day,1323.5,1056.5,1661.6,81.1
+linear_then_lightgbm,linear,125.6,63.4,202.6,63.6
+linear_then_lightgbm,lightgbm,289.0,192.2,400.1,69.3
+lightgbm,linear,-163.4,-281.5,-51.1,43.3

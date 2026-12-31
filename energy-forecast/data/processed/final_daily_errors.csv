@@ -1,0 +1,2191 @@
+day,season,kind,rule,mae_mw,mape_pct,peak_error_mw,peak_time_error_h,dates
+2025-12-01,winter,working,main model,566.33,1.77,634.94,9.0,other days
+2025-12-02,winter,working,main model,385.59,1.24,424.92,0.0,other days
+2025-12-03,winter,working,main model,1669.91,4.63,2938.62,8.0,other days
+2025-12-04,winter,working,main model,1377.59,3.75,1906.74,0.5,other days
+2025-12-05,winter,working,main model,1597.11,4.45,919.42,0.5,other days
+2025-12-06,winter,off,main model,713.46,2.18,800.69,10.0,other days
+2025-12-07,winter,off,main model,329.35,1.09,274.85,0.5,other days
+2025-12-08,winter,working,main model,489.58,1.42,518.29,0.0,other days
+2025-12-09,winter,working,main model,316.42,0.99,152.91,1.5,other days
+2025-12-10,winter,working,main model,852.1,2.44,102.31,0.0,other days
+2025-12-11,winter,working,main model,1017.47,2.9,889.45,0.0,other days
+2025-12-12,winter,working,main model,655.11,1.91,806.46,0.0,other days
+2025-12-13,winter,off,main model,1597.5,4.69,1177.3,0.0,other days
+2025-12-14,winter,off,main model,1948.01,5.51,3344.08,9.0,other days
+2025-12-15,winter,working,main model,322.43,0.94,412.67,0.5,other days
+2025-12-16,winter,working,main model,783.92,2.18,8.73,0.5,other days
+2025-12-17,winter,working,main model,709.86,1.91,1527.5,0.5,other days
+2025-12-18,winter,working,main model,641.69,1.73,719.42,0.5,other days
+2025-12-19,winter,working,main model,347.5,0.97,297.51,0.0,other days
+2025-12-20,winter,off,main model,1656.01,4.87,1388.91,1.5,other days
+2025-12-21,winter,off,main model,665.91,2.22,1101.86,0.0,other days
+2025-12-22,winter,working,main model,1014.25,2.96,1503.39,0.5,other days
+2025-12-23,winter,working,main model,391.16,1.05,378.3,0.5,other days
+2025-12-24,winter,working,main model,603.96,1.53,28.45,0.5,around the breaks
+2025-12-25,winter,working,main model,916.32,2.79,185.53,0.5,around the breaks
+2025-12-26,winter,working,main model,1772.22,5.04,2473.98,1.0,around the breaks
+2025-12-27,winter,off,main model,1842.68,5.22,2001.63,0.0,around the breaks
+2025-12-28,winter,off,main model,1057.59,3.44,613.19,1.0,around the breaks
+2025-12-29,winter,off,main model,748.95,2.5,233.63,0.0,around the breaks
+2025-12-30,winter,off,main model,1433.95,5.05,1958.63,0.0,around the breaks
+2025-12-31,winter,off,main model,672.92,2.45,305.01,2.5,around the breaks
+2026-01-01,winter,off,main model,2061.38,7.94,2457.24,1.5,around the breaks
+2026-01-02,winter,off,main model,1590.64,5.43,1947.12,1.5,around the breaks
+2026-01-03,winter,off,main model,1271.84,4.29,349.48,10.0,around the breaks
+2026-01-04,winter,off,main model,1337.23,4.42,1542.84,0.5,around the breaks
+2026-01-05,winter,working,main model,1484.02,4.12,1231.75,0.5,around the breaks
+2026-01-06,winter,working,main model,431.66,1.31,452.54,10.0,around the breaks
+2026-01-07,winter,working,main model,885.13,2.05,2277.58,0.0,around the breaks
+2026-01-08,winter,working,main model,1312.16,3.34,888.29,10.0,around the breaks
+2026-01-09,winter,working,main model,642.88,1.56,1175.56,0.0,other days
+2026-01-10,winter,off,main model,685.14,2.05,1517.74,0.0,other days
+2026-01-11,winter,off,main model,1141.43,3.79,637.3,0.0,other days
+2026-01-12,winter,off,main model,3111.64,8.75,3875.88,0.5,other days
+2026-01-13,winter,working,main model,1624.6,4.13,2876.19,0.0,other days
+2026-01-14,winter,working,main model,1461.73,3.95,1585.66,9.5,other days
+2026-01-15,winter,working,main model,1292.28,3.41,925.9,0.0,other days
+2026-01-16,winter,working,main model,324.89,0.97,343.14,0.0,other days
+2026-01-17,winter,off,main model,693.2,2.2,185.27,1.0,other days
+2026-01-18,winter,off,main model,1063.4,3.45,1810.32,0.5,other days
+2026-01-19,winter,working,main model,452.75,1.27,435.78,0.5,other days
+2026-01-20,winter,working,main model,1230.55,3.05,1167.46,0.5,other days
+2026-01-21,winter,working,main model,1086.28,2.7,1480.35,9.0,other days
+2026-01-22,winter,working,main model,405.19,0.94,536.17,9.5,other days
+2026-01-23,winter,working,main model,521.79,1.26,837.56,0.0,other days
+2026-01-24,winter,off,main model,296.56,0.8,533.92,0.0,other days
+2026-01-25,winter,off,main model,558.98,1.59,92.21,0.5,other days
+2026-01-26,winter,working,main model,1250.65,2.95,3060.41,9.0,other days
+2026-01-27,winter,working,main model,1078.09,2.75,362.55,0.0,other days
+2026-01-28,winter,working,main model,1207.2,2.93,467.19,0.0,other days
+2026-01-29,winter,working,main model,907.29,2.28,290.66,0.5,other days
+2026-01-30,winter,working,main model,1516.95,3.82,1234.98,0.5,other days
+2026-01-31,winter,off,main model,1227.96,3.39,1043.8,0.0,other days
+2026-02-01,winter,off,main model,875.12,2.61,407.28,0.5,other days
+2026-02-02,winter,working,main model,2071.75,5.36,2824.1,0.0,other days
+2026-02-03,winter,working,main model,1471.52,3.7,1720.09,0.5,other days
+2026-02-04,winter,working,main model,1487.49,3.82,2273.86,0.5,other days
+2026-02-05,winter,working,main model,616.21,1.65,1165.2,0.5,other days
+2026-02-06,winter,working,main model,746.2,2.02,506.82,0.0,other days
+2026-02-07,winter,off,main model,791.31,2.12,1300.46,0.0,other days
+2026-02-08,winter,off,main model,2792.1,6.79,2093.7,0.5,other days
+2026-02-09,winter,working,main model,2571.88,6.0,967.3,0.0,other days
+2026-02-10,winter,working,main model,638.01,1.55,1312.63,0.5,other days
+2026-02-11,winter,off,main model,1032.07,2.74,1830.98,8.0,other days
+2026-02-12,winter,working,main model,1028.39,2.83,1442.38,0.5,other days
+2026-02-13,winter,working,main model,526.03,1.34,1538.92,0.5,other days
+2026-02-14,winter,off,main model,377.82,1.17,811.37,0.0,other days
+2026-02-15,winter,off,main model,763.95,2.68,1009.98,0.0,other days
+2026-02-16,winter,working,main model,975.11,2.91,1751.98,0.5,other days
+2026-02-17,winter,working,main model,391.53,1.11,200.66,0.5,other days
+2026-02-18,winter,working,main model,1511.34,4.15,1483.67,0.5,other days
+2026-02-19,winter,working,main model,258.38,0.72,57.3,0.0,other days
+2026-02-20,winter,working,main model,596.4,1.56,440.57,0.0,other days
+2026-02-21,winter,off,main model,586.72,1.92,163.92,0.5,other days
+2026-02-22,winter,off,main model,582.73,2.06,33.79,10.5,other days
+2026-02-23,winter,off,main model,641.41,2.28,1033.93,2.0,other days
+2026-02-24,winter,working,main model,413.93,1.28,8.46,1.0,other days
+2026-02-25,winter,working,main model,341.71,1.05,432.94,0.5,other days
+2026-02-26,winter,working,main model,1203.39,3.52,653.82,0.5,other days
+2026-02-27,winter,working,main model,1503.06,4.66,1628.46,0.5,other days
+2026-02-28,winter,off,main model,1495.63,5.58,1608.94,0.5,other days
+2026-03-01,spring,off,main model,352.85,1.35,569.71,0.5,other days
+2026-03-02,spring,working,main model,402.13,1.21,751.65,0.0,other days
+2026-03-03,spring,working,main model,683.32,1.89,454.56,1.0,other days
+2026-03-04,spring,working,main model,1197.79,3.65,1028.08,0.5,other days
+2026-03-05,spring,working,main model,1148.91,3.39,1962.25,0.0,other days
+2026-03-06,spring,working,main model,1128.91,3.34,2407.15,0.0,other days
+2026-03-07,spring,off,main model,622.38,2.22,569.33,0.5,other days
+2026-03-08,spring,off,main model,392.71,1.38,118.37,0.5,other days
+2026-03-09,spring,working,main model,463.45,1.46,241.24,0.0,other days
+2026-03-10,spring,working,main model,796.0,1.99,1719.48,0.0,other days
+2026-03-11,spring,working,main model,699.03,2.02,233.72,0.5,other days
+2026-03-12,spring,working,main model,2449.67,7.13,3169.92,9.5,other days
+2026-03-13,spring,working,main model,514.2,1.41,739.0,0.5,other days
+2026-03-14,spring,off,main model,1064.39,3.58,1429.23,0.0,other days
+2026-03-15,spring,off,main model,788.65,2.84,852.72,0.5,other days
+2026-03-16,spring,working,main model,671.67,2.2,1287.48,1.0,other days
+2026-03-17,spring,working,main model,295.1,0.9,61.29,0.0,other days
+2026-03-18,spring,working,main model,1614.36,5.06,1949.34,2.0,other days
+2026-03-19,spring,working,main model,832.39,2.82,1650.55,0.5,other days
+2026-03-20,spring,off,main model,1321.96,4.13,2576.35,0.5,other days
+2026-03-21,spring,off,main model,1105.37,3.96,1066.26,0.0,other days
+2026-03-22,spring,off,main model,392.46,1.41,641.9,0.0,other days
+2026-03-23,spring,working,main model,672.23,2.24,868.31,0.0,other days
+2026-03-24,spring,working,main model,517.44,1.7,1058.05,0.0,other days
+2026-03-25,spring,working,main model,1180.47,3.58,1730.63,0.5,other days
+2026-03-26,spring,working,main model,747.66,2.26,572.72,0.5,other days
+2026-03-27,spring,working,main model,577.44,1.93,407.8,0.5,other days
+2026-03-28,spring,off,main model,322.63,1.24,183.22,0.5,other days
+2026-03-29,spring,off,main model,538.7,2.25,536.53,0.0,other days
+2026-03-30,spring,working,main model,696.75,2.52,1362.8,8.0,other days
+2026-03-31,spring,working,main model,531.97,1.85,493.48,4.0,other days
+2026-04-01,spring,working,main model,944.33,3.24,164.05,0.0,other days
+2026-04-02,spring,working,main model,1105.67,3.71,1287.32,0.0,other days
+2026-04-03,spring,working,main model,351.44,1.23,421.71,0.5,other days
+2026-04-04,spring,off,main model,1426.39,5.16,1557.59,0.5,other days
+2026-04-05,spring,off,main model,616.83,2.63,331.88,0.0,other days
+2026-04-06,spring,working,main model,420.29,1.54,754.52,0.5,other days
+2026-04-07,spring,working,main model,654.57,2.35,592.9,0.5,other days
+2026-04-08,spring,working,main model,378.53,1.33,652.52,0.5,other days
+2026-04-09,spring,working,main model,483.66,1.72,567.5,6.5,other days
+2026-04-10,spring,working,main model,410.29,1.42,216.83,0.5,other days
+2026-04-11,spring,off,main model,406.3,1.64,513.19,7.0,other days
+2026-04-12,spring,off,main model,492.57,2.06,449.34,0.5,other days
+2026-04-13,spring,working,main model,686.52,2.65,841.47,2.0,other days
+2026-04-14,spring,working,main model,334.82,1.18,571.6,0.5,other days
+2026-04-15,spring,working,main model,421.41,1.48,42.05,7.5,other days
+2026-04-16,spring,working,main model,458.69,1.63,450.8,0.5,other days
+2026-04-17,spring,working,main model,803.72,3.02,77.43,0.5,other days
+2026-04-18,spring,off,main model,284.54,1.14,442.85,0.0,other days
+2026-04-19,spring,off,main model,294.06,1.25,408.14,0.0,other days
+2026-04-20,spring,working,main model,574.66,2.0,1231.42,0.5,other days
+2026-04-21,spring,working,main model,719.96,2.58,901.11,0.5,other days
+2026-04-22,spring,working,main model,436.6,1.62,883.98,0.0,other days
+2026-04-23,spring,working,main model,356.68,1.26,24.85,0.0,other days
+2026-04-24,spring,working,main model,499.61,1.84,773.92,1.0,other days
+2026-04-25,spring,off,main model,318.0,1.31,24.45,0.5,other days
+2026-04-26,spring,off,main model,437.67,1.86,181.3,0.0,other days
+2026-04-27,spring,working,main model,297.76,1.09,369.24,0.0,other days
+2026-04-28,spring,working,main model,441.06,1.61,563.76,0.0,other days
+2026-04-29,spring,off,main model,641.7,2.62,238.67,0.0,other days
+2026-04-30,spring,working,main model,469.91,1.83,302.1,0.5,other days
+2026-05-01,spring,working,main model,678.29,2.52,973.17,1.0,other days
+2026-05-02,spring,off,main model,500.27,2.17,374.88,0.0,other days
+2026-05-03,spring,off,main model,375.02,1.71,249.2,0.5,other days
+2026-05-04,spring,off,main model,524.08,2.25,655.83,0.0,other days
+2026-05-05,spring,off,main model,784.91,3.52,865.43,0.0,other days
+2026-05-06,spring,off,main model,1003.13,4.33,1375.8,0.5,other days
+2026-05-07,spring,working,main model,747.23,2.77,1018.39,4.5,other days
+2026-05-08,spring,working,main model,1197.13,4.3,2065.04,0.5,other days
+2026-05-09,spring,off,main model,815.4,3.32,895.44,0.5,other days
+2026-05-10,spring,off,main model,705.25,3.03,141.37,0.5,other days
+2026-05-11,spring,working,main model,426.69,1.52,462.35,0.5,other days
+2026-05-12,spring,working,main model,460.36,1.57,1086.37,0.5,other days
+2026-05-13,spring,working,main model,399.81,1.36,857.87,1.0,other days
+2026-05-14,spring,working,main model,310.51,1.04,463.35,0.5,other days
+2026-05-15,spring,working,main model,333.9,1.19,439.65,0.5,other days
+2026-05-16,spring,off,main model,242.44,1.01,244.02,0.5,other days
+2026-05-17,spring,off,main model,1191.01,4.6,1807.72,3.0,other days
+2026-05-18,spring,working,main model,933.55,2.85,3331.1,0.5,other days
+2026-05-19,spring,working,main model,610.28,1.9,1991.36,0.5,other days
+2026-05-20,spring,working,main model,1033.59,3.07,2169.35,3.0,other days
+2026-05-21,spring,working,main model,631.11,2.18,772.38,0.0,other days
+2026-05-22,spring,working,main model,920.95,3.35,1408.24,0.5,other days
+2026-05-23,spring,off,main model,579.47,2.43,25.82,0.5,other days
+2026-05-24,spring,off,main model,461.81,1.95,748.55,0.5,other days
+2026-05-25,spring,working,main model,384.63,1.29,1308.33,3.0,other days
+2026-05-26,spring,working,main model,308.58,1.06,642.4,0.5,other days
+2026-05-27,spring,working,main model,506.07,1.62,1467.77,2.0,other days
+2026-05-28,spring,working,main model,658.84,2.05,218.73,2.0,other days
+2026-05-29,spring,working,main model,859.39,2.58,2370.75,0.0,other days
+2026-05-30,spring,off,main model,1216.22,4.78,2259.91,0.0,other days
+2026-05-31,spring,off,main model,446.08,1.67,901.63,0.5,other days
+2026-06-01,summer,working,main model,684.76,2.14,1784.46,0.5,other days
+2026-06-02,summer,working,main model,1026.72,3.42,1451.78,0.5,other days
+2026-06-03,summer,working,main model,1673.17,5.72,2501.37,4.5,other days
+2026-06-04,summer,working,main model,1242.77,4.51,941.62,0.0,other days
+2026-06-05,summer,working,main model,711.41,2.62,1016.93,3.5,other days
+2026-06-06,summer,off,main model,493.67,2.03,780.97,0.5,other days
+2026-06-07,summer,off,main model,379.66,1.64,50.27,0.5,other days
+2026-06-08,summer,working,main model,855.06,2.87,1926.69,1.0,other days
+2026-06-09,summer,working,main model,1788.63,5.98,3494.06,1.5,other days
+2026-06-10,summer,working,main model,1479.43,5.22,2443.24,4.0,other days
+2026-06-11,summer,working,main model,1135.77,4.12,1444.06,1.0,other days
+2026-06-12,summer,working,main model,636.92,2.05,1841.11,2.0,other days
+2026-06-13,summer,off,main model,530.05,1.96,293.44,5.5,other days
+2026-06-14,summer,off,main model,397.2,1.57,137.76,0.5,other days
+2026-06-15,summer,working,main model,1543.28,5.27,2419.32,2.5,other days
+2026-06-16,summer,working,main model,1377.68,4.79,1696.98,0.0,other days
+2026-06-17,summer,working,main model,327.59,1.11,533.52,2.0,other days
+2026-06-18,summer,working,main model,779.13,2.49,976.87,1.0,other days
+2026-06-19,summer,working,main model,677.7,2.07,1369.09,0.5,other days
+2026-06-20,summer,off,main model,406.44,1.6,519.52,0.5,other days
+2026-06-21,summer,off,main model,710.52,2.69,682.72,1.0,other days
+2026-06-22,summer,working,main model,827.59,2.76,2634.02,2.0,other days
+2026-06-23,summer,working,main model,1632.57,5.59,2337.97,3.0,other days
+2026-06-24,summer,working,main model,654.38,2.36,667.06,0.5,other days
+2026-06-25,summer,working,main model,622.73,2.08,1248.64,3.5,other days
+2026-06-26,summer,working,main model,2028.38,6.34,5100.51,0.5,other days
+2026-06-27,summer,off,main model,1293.45,4.81,1848.18,1.5,other days
+2026-06-28,summer,off,main model,919.99,3.52,872.81,0.5,other days
+2026-06-29,summer,working,main model,1452.51,4.71,1820.23,1.5,other days
+2026-06-30,summer,working,main model,1685.93,4.93,2959.73,1.5,other days
+2026-07-01,summer,working,main model,650.47,2.04,25.12,1.5,other days
+2026-07-02,summer,working,main model,1077.1,3.4,1232.59,7.0,other days
+2026-07-03,summer,working,main model,1035.05,3.2,2221.75,0.5,other days
+2026-07-04,summer,off,main model,480.68,1.79,55.41,6.0,other days
+2026-07-05,summer,off,main model,362.58,1.43,393.44,0.5,other days
+2026-07-06,summer,working,main model,329.38,1.1,307.82,2.0,other days
+2026-07-07,summer,working,main model,1015.42,3.2,1675.47,3.5,other days
+2026-07-08,summer,working,main model,616.79,1.78,833.51,0.0,other days
+2026-07-09,summer,working,main model,778.05,2.3,896.43,0.5,other days
+2026-07-10,summer,working,main model,458.99,1.3,235.1,0.0,other days
+2026-07-11,summer,off,main model,473.24,1.46,1077.98,0.0,other days
+2026-07-12,summer,off,main model,1046.47,3.37,258.67,0.0,other days
+2026-07-13,summer,working,main model,798.94,2.23,64.12,4.5,other days
+2026-07-14,summer,working,main model,653.55,1.79,1119.95,0.0,other days
+2026-07-15,summer,working,main model,288.42,0.71,583.64,0.0,other days
+2026-07-16,summer,working,main model,1387.57,3.33,1911.29,0.5,other days
+2026-07-17,summer,working,main model,971.75,2.53,1921.23,0.0,other days
+2026-07-18,summer,off,main model,2316.1,6.79,3670.84,0.5,other days
+2026-07-19,summer,off,main model,430.45,1.36,87.65,3.0,other days
+2026-07-20,summer,off,main model,1058.9,2.77,1285.4,1.5,other days
+2026-07-21,summer,working,main model,937.78,2.24,190.06,0.0,other days
+2026-07-22,summer,working,main model,911.31,2.03,928.76,0.5,other days
+2026-07-23,summer,working,main model,1177.38,2.48,1908.65,1.5,other days
+2026-07-24,summer,working,main model,1215.18,3.0,1745.77,0.5,other days
+2026-07-25,summer,off,main model,1172.37,2.83,2485.88,1.0,other days
+2026-07-26,summer,off,main model,1214.43,3.46,35.06,2.0,other days
+2026-07-27,summer,working,main model,1091.26,2.97,1698.11,2.0,other days
+2026-07-28,summer,working,main model,1529.02,4.06,3141.23,0.0,other days
+2026-07-29,summer,working,main model,578.35,1.59,185.84,0.5,other days
+2026-07-30,summer,working,main model,928.03,2.15,1742.14,2.0,other days
+2026-07-31,summer,working,main model,1345.14,3.21,2239.81,2.5,other days
+2026-08-01,summer,off,main model,844.51,2.04,2239.94,0.0,other days
+2026-08-02,summer,off,main model,810.63,2.26,736.75,0.5,other days
+2026-08-03,summer,working,main model,3143.91,9.02,5805.72,1.0,other days
+2026-08-04,summer,working,main model,1811.61,5.14,4260.1,0.0,other days
+2026-08-05,summer,working,main model,1743.92,4.62,3122.17,2.5,other days
+2026-08-06,summer,working,main model,1603.24,3.93,2743.51,2.5,around the breaks
+2026-08-07,summer,working,main model,470.29,1.18,192.14,2.0,around the breaks
+2026-08-08,summer,off,main model,828.91,2.38,1044.93,2.0,around the breaks
+2026-08-09,summer,off,main model,1843.53,5.91,3208.39,2.5,around the breaks
+2026-08-10,summer,working,main model,2051.97,5.98,4228.95,2.0,around the breaks
+2026-08-11,summer,off,main model,2960.45,10.46,5331.73,0.0,around the breaks
+2026-08-12,summer,working,main model,1700.05,5.88,2175.94,2.0,around the breaks
+2026-08-13,summer,off,main model,1012.22,3.46,984.39,0.0,around the breaks
+2026-08-14,summer,off,main model,921.37,3.26,192.97,1.0,around the breaks
+2026-08-15,summer,off,main model,1115.48,3.8,2566.95,2.0,around the breaks
+2026-08-16,summer,off,main model,1619.71,5.96,1420.2,0.0,around the breaks
+2026-08-17,summer,working,main model,668.69,2.36,27.14,0.5,around the breaks
+2026-08-18,summer,working,main model,1277.92,3.25,2266.65,0.5,around the breaks
+2026-08-19,summer,working,main model,1395.59,3.43,1977.03,0.5,around the breaks
+2026-08-20,summer,working,main model,1158.28,2.79,2148.82,0.0,around the breaks
+2026-08-21,summer,working,main model,709.83,1.81,573.41,0.5,other days
+2026-08-22,summer,off,main model,414.71,1.24,512.08,0.0,other days
+2026-08-23,summer,off,main model,1172.01,3.66,1142.82,4.0,other days
+2026-08-24,summer,working,main model,1082.53,2.44,2006.4,1.0,other days
+2026-08-25,summer,working,main model,323.69,0.74,541.37,0.0,other days
+2026-08-26,summer,working,main model,782.41,1.86,152.48,1.5,other days
+2026-08-27,summer,working,main model,5292.35,14.01,6139.67,1.5,other days
+2026-08-28,summer,working,main model,2803.93,8.13,3214.32,2.0,other days
+2026-08-29,summer,off,main model,830.17,2.98,275.56,7.5,other days
+2026-08-30,summer,off,main model,2642.29,9.81,3163.35,0.5,other days
+2026-08-31,summer,working,main model,2326.0,6.76,3912.03,1.0,other days
+2026-09-01,autumn,working,main model,1805.31,5.07,4305.14,0.5,other days
+2026-09-02,autumn,working,main model,957.23,2.44,2183.8,1.0,other days
+2026-09-03,autumn,working,main model,2794.52,7.79,3758.24,0.0,other days
+2026-09-04,autumn,working,main model,2198.35,6.92,2260.34,0.5,other days
+2026-09-05,autumn,off,main model,1719.97,6.12,2588.82,5.0,other days
+2026-09-06,autumn,off,main model,792.61,2.97,1158.45,0.5,other days
+2026-09-07,autumn,working,main model,4206.13,13.03,6824.27,4.0,other days
+2026-09-08,autumn,working,main model,3211.5,9.34,5799.49,2.5,other days
+2026-09-09,autumn,working,main model,1462.92,4.02,2782.23,2.5,other days
+2026-09-10,autumn,working,main model,2726.99,9.02,4056.36,1.0,other days
+2026-09-11,autumn,working,main model,1260.23,4.09,2344.32,3.0,other days
+2026-09-12,autumn,off,main model,814.0,2.96,803.89,0.0,other days
+2026-09-13,autumn,off,main model,1658.12,6.03,2409.11,0.5,other days
+2026-09-14,autumn,working,main model,1070.53,3.5,561.22,0.0,other days
+2026-09-15,autumn,working,main model,479.85,1.42,954.34,1.0,other days
+2026-09-16,autumn,working,main model,1969.81,6.19,3188.21,0.5,other days
+2026-09-17,autumn,working,main model,398.3,1.33,38.24,0.0,other days
+2026-09-18,autumn,working,main model,380.88,1.31,174.87,0.0,other days
+2026-09-19,autumn,off,main model,831.87,3.13,876.56,0.5,other days
+2026-09-20,autumn,off,main model,644.13,2.43,1294.56,0.5,other days
+2026-09-21,autumn,off,main model,821.58,3.08,927.97,1.0,other days
+2026-09-22,autumn,off,main model,1593.79,5.27,1999.26,2.0,other days
+2026-09-23,autumn,off,main model,724.81,2.85,106.72,0.5,other days
+2026-09-24,autumn,working,main model,410.66,1.39,90.91,1.5,other days
+2026-09-25,autumn,working,main model,1441.47,4.37,3976.55,2.0,other days
+2026-09-26,autumn,off,main model,251.47,1.01,53.22,0.0,other days
+2026-09-27,autumn,off,main model,1004.09,4.12,1245.03,0.5,other days
+2026-09-28,autumn,working,main model,566.89,1.87,410.48,1.5,other days
+2026-09-29,autumn,working,main model,1062.65,3.49,1497.89,6.5,other days
+2026-09-30,autumn,working,main model,1796.77,6.25,2758.92,6.5,other days
+2026-10-01,autumn,working,main model,654.43,1.97,1021.35,0.0,other days
+2026-10-02,autumn,working,main model,201.15,0.7,99.72,6.5,other days
+2026-10-03,autumn,off,main model,363.9,1.45,532.93,6.0,other days
+2026-10-04,autumn,off,main model,356.57,1.48,234.67,0.0,other days
+2026-10-05,autumn,working,main model,265.71,1.01,307.36,0.5,other days
+2026-10-06,autumn,working,main model,263.09,0.89,672.71,1.0,other days
+2026-10-07,autumn,working,main model,362.7,1.24,94.94,0.5,other days
+2026-10-08,autumn,working,main model,466.82,1.78,149.64,4.5,other days
+2026-10-09,autumn,working,main model,390.45,1.4,406.83,3.0,other days
+2026-10-10,autumn,off,main model,401.7,1.65,138.48,7.0,other days
+2026-10-11,autumn,off,main model,720.51,2.85,1479.38,1.0,other days
+2026-10-12,autumn,off,main model,628.82,2.31,576.62,0.5,other days
+2026-10-13,autumn,working,main model,691.35,2.36,1620.46,3.0,other days
+2026-10-14,autumn,working,main model,1417.6,4.5,4411.68,1.0,other days
+2026-10-15,autumn,working,main model,748.02,2.68,1171.82,0.0,other days
+2026-10-16,autumn,working,main model,326.55,1.09,890.04,0.0,other days
+2026-10-17,autumn,off,main model,310.98,1.23,624.5,6.0,other days
+2026-10-18,autumn,off,main model,395.93,1.67,305.07,0.5,other days
+2026-10-19,autumn,working,main model,1057.58,3.61,723.56,2.5,other days
+2026-10-20,autumn,working,main model,264.23,0.91,5.28,1.0,other days
+2026-10-21,autumn,working,main model,892.88,2.91,1569.56,1.5,other days
+2026-10-22,autumn,working,main model,700.59,2.58,1087.17,0.5,other days
+2026-10-23,autumn,working,main model,740.69,2.91,992.08,0.5,other days
+2026-10-24,autumn,off,main model,504.18,1.99,567.7,0.5,other days
+2026-10-25,autumn,off,main model,427.28,1.67,123.0,0.5,other days
+2026-10-26,autumn,working,main model,358.61,1.23,748.54,0.0,other days
+2026-10-27,autumn,working,main model,901.38,3.03,1373.11,6.0,other days
+2026-10-28,autumn,working,main model,1098.01,3.99,1742.64,0.5,other days
+2026-10-29,autumn,working,main model,530.04,1.78,1426.23,0.5,other days
+2026-10-30,autumn,working,main model,503.87,1.73,456.29,6.0,other days
+2026-10-31,autumn,off,main model,270.31,1.1,502.98,6.5,other days
+2026-11-01,autumn,off,main model,360.9,1.49,58.56,0.0,other days
+2026-11-02,autumn,working,main model,841.79,2.91,797.02,0.0,other days
+2026-11-03,autumn,off,main model,1322.15,4.96,1354.73,0.0,other days
+2026-11-04,autumn,working,main model,681.05,2.39,548.89,0.0,other days
+2026-11-05,autumn,working,main model,710.36,2.55,717.17,0.5,other days
+2026-11-06,autumn,working,main model,846.49,2.91,1328.59,0.5,other days
+2026-11-07,autumn,off,main model,697.46,2.82,1047.97,0.5,other days
+2026-11-08,autumn,off,main model,399.93,1.64,219.08,0.0,other days
+2026-11-09,autumn,working,main model,700.65,2.14,1023.94,0.0,other days
+2026-11-10,autumn,working,main model,1095.21,3.4,1182.77,0.0,other days
+2026-11-11,autumn,working,main model,943.46,2.92,1415.08,8.0,other days
+2026-11-12,autumn,working,main model,1382.75,4.47,1195.82,0.5,other days
+2026-11-13,autumn,working,main model,990.91,3.37,633.62,0.5,other days
+2026-11-14,autumn,off,main model,421.05,1.61,502.84,0.0,other days
+2026-11-15,autumn,off,main model,522.54,1.92,50.19,0.0,other days
+2026-11-16,autumn,working,main model,545.5,2.0,490.61,0.5,other days
+2026-11-17,autumn,working,main model,788.21,2.34,841.09,0.5,other days
+2026-11-18,autumn,working,main model,708.73,2.43,839.56,6.0,other days
+2026-11-19,autumn,working,main model,1336.32,4.6,1696.23,0.0,other days
+2026-11-20,autumn,working,main model,294.32,0.99,363.64,0.5,other days
+2026-11-21,autumn,off,main model,433.18,1.46,949.99,0.5,other days
+2026-11-22,autumn,off,main model,394.39,1.39,586.2,1.0,other days
+2026-11-23,autumn,off,main model,438.98,1.47,427.16,0.0,other days
+2026-11-24,autumn,working,main model,1154.97,3.37,303.07,7.0,other days
+2026-11-25,autumn,working,main model,660.0,1.98,1063.5,0.5,other days
+2026-11-26,autumn,working,main model,422.13,1.27,865.33,8.5,other days
+2026-11-27,autumn,working,main model,984.76,3.13,539.22,8.0,other days
+2026-11-28,autumn,off,main model,1296.49,4.33,2316.17,0.5,other days
+2026-11-29,autumn,off,main model,464.18,1.68,701.93,0.5,other days
+2026-11-30,autumn,working,main model,651.36,1.95,461.93,0.0,other days
+2025-12-01,winter,working,with closures,711.43,2.26,1245.61,0.5,other days
+2025-12-02,winter,working,with closures,516.66,1.59,244.21,0.5,other days
+2025-12-03,winter,working,with closures,2124.14,6.05,3398.56,8.0,other days
+2025-12-04,winter,working,with closures,1165.96,3.21,1384.82,0.5,other days
+2025-12-05,winter,working,with closures,1376.48,3.76,1066.09,0.0,other days
+2025-12-06,winter,off,with closures,771.8,2.31,104.21,10.0,other days
+2025-12-07,winter,off,with closures,519.74,1.71,760.77,0.5,other days
+2025-12-08,winter,working,with closures,389.28,1.1,130.12,0.5,other days
+2025-12-09,winter,working,with closures,269.49,0.86,8.52,0.5,other days
+2025-12-10,winter,working,with closures,1442.13,4.11,578.34,0.5,other days
+2025-12-11,winter,working,with closures,1277.61,3.55,991.66,0.0,other days
+2025-12-12,winter,working,with closures,551.01,1.5,1747.74,0.0,other days
+2025-12-13,winter,off,with closures,1118.28,3.32,202.41,0.0,other days
+2025-12-14,winter,off,with closures,1522.3,4.3,2901.33,0.5,other days
+2025-12-15,winter,working,with closures,508.7,1.48,323.43,0.5,other days
+2025-12-16,winter,working,with closures,728.69,2.03,377.95,0.5,other days
+2025-12-17,winter,working,with closures,676.53,1.89,666.46,0.5,other days
+2025-12-18,winter,working,with closures,763.63,2.06,987.28,0.0,other days
+2025-12-19,winter,working,with closures,306.51,0.82,226.99,0.0,other days
+2025-12-20,winter,off,with closures,1964.12,5.81,1616.19,1.5,other days
+2025-12-21,winter,off,with closures,741.52,2.48,838.71,0.5,other days
+2025-12-22,winter,working,with closures,812.78,2.42,702.5,0.5,other days
+2025-12-23,winter,working,with closures,579.38,1.65,739.74,0.0,other days
+2025-12-24,winter,working,with closures,955.76,2.66,755.06,0.0,around the breaks
+2025-12-25,winter,working,with closures,881.58,2.68,262.31,0.5,around the breaks
+2025-12-26,winter,working,with closures,1096.15,3.09,1839.85,1.0,around the breaks
+2025-12-27,winter,off,with closures,1870.46,5.41,1448.04,0.0,around the breaks
+2025-12-28,winter,off,with closures,1074.47,3.45,447.49,1.0,around the breaks
+2025-12-29,winter,off,with closures,649.46,2.16,100.56,0.5,around the breaks
+2025-12-30,winter,off,with closures,708.29,2.48,914.3,0.5,around the breaks
+2025-12-31,winter,off,with closures,809.53,2.9,827.87,0.5,around the breaks
+2026-01-01,winter,off,with closures,1935.2,7.48,1947.67,1.5,around the breaks
+2026-01-02,winter,off,with closures,1354.71,4.65,343.98,1.5,around the breaks
+2026-01-03,winter,off,with closures,1303.88,4.3,821.47,10.0,around the breaks
+2026-01-04,winter,off,with closures,706.33,2.32,1051.78,0.5,around the breaks
+2026-01-05,winter,working,with closures,558.57,1.58,167.71,0.5,around the breaks
+2026-01-06,winter,working,with closures,973.15,2.76,955.69,9.0,around the breaks
+2026-01-07,winter,working,with closures,866.03,2.0,2550.91,0.0,around the breaks
+2026-01-08,winter,working,with closures,1369.7,3.51,902.95,10.0,around the breaks
+2026-01-09,winter,working,with closures,811.42,2.05,1705.37,0.5,other days
+2026-01-10,winter,off,with closures,791.65,2.37,1587.66,0.0,other days
+2026-01-11,winter,off,with closures,1188.16,3.95,390.84,0.0,other days
+2026-01-12,winter,off,with closures,1044.65,2.87,1500.02,0.0,other days
+2026-01-13,winter,working,with closures,902.14,2.22,2091.2,0.0,other days
+2026-01-14,winter,working,with closures,1160.66,3.19,1414.19,0.0,other days
+2026-01-15,winter,working,with closures,1221.87,3.18,754.77,0.5,other days
+2026-01-16,winter,working,with closures,453.5,1.37,142.41,0.0,other days
+2026-01-17,winter,off,with closures,793.54,2.55,202.37,1.0,other days
+2026-01-18,winter,off,with closures,1268.16,4.1,1764.25,0.5,other days
+2026-01-19,winter,working,with closures,556.72,1.64,732.01,0.0,other days
+2026-01-20,winter,working,with closures,1412.08,3.57,862.73,0.5,other days
+2026-01-21,winter,working,with closures,1154.11,2.95,1728.05,9.5,other days
+2026-01-22,winter,working,with closures,550.37,1.31,314.91,9.5,other days
+2026-01-23,winter,working,with closures,1015.26,2.47,1012.2,0.0,other days
+2026-01-24,winter,off,with closures,282.37,0.77,359.35,0.0,other days
+2026-01-25,winter,off,with closures,427.91,1.17,92.14,0.5,other days
+2026-01-26,winter,working,with closures,1659.03,3.93,3662.53,0.5,other days
+2026-01-27,winter,working,with closures,905.84,2.31,796.12,0.0,other days
+2026-01-28,winter,working,with closures,1519.49,3.69,994.66,0.5,other days
+2026-01-29,winter,working,with closures,601.21,1.44,383.12,0.5,other days
+2026-01-30,winter,working,with closures,1159.95,2.87,806.25,0.5,other days
+2026-01-31,winter,off,with closures,576.73,1.59,270.82,0.0,other days
+2026-02-01,winter,off,with closures,683.54,2.02,484.78,0.5,other days
+2026-02-02,winter,working,with closures,1853.43,4.74,2440.69,0.0,other days
+2026-02-03,winter,working,with closures,1052.56,2.66,1262.53,0.5,other days
+2026-02-04,winter,working,with closures,1225.29,3.18,1932.64,0.0,other days
+2026-02-05,winter,working,with closures,396.5,1.09,492.27,1.0,other days
+2026-02-06,winter,working,with closures,826.25,2.27,751.53,0.0,other days
+2026-02-07,winter,off,with closures,706.31,1.86,1543.56,0.0,other days
+2026-02-08,winter,off,with closures,2546.3,6.15,1711.06,0.0,other days
+2026-02-09,winter,working,with closures,2071.66,4.93,104.43,0.0,other days
+2026-02-10,winter,working,with closures,750.07,1.84,1341.23,0.5,other days
+2026-02-11,winter,off,with closures,1059.47,2.82,1639.01,8.0,other days
+2026-02-12,winter,working,with closures,1067.27,2.92,974.47,0.0,other days
+2026-02-13,winter,working,with closures,1074.39,2.8,2082.68,0.0,other days
+2026-02-14,winter,off,with closures,580.94,1.81,534.56,0.5,other days
+2026-02-15,winter,off,with closures,723.15,2.52,1166.04,0.0,other days
+2026-02-16,winter,working,with closures,931.77,2.75,1528.41,0.5,other days
+2026-02-17,winter,working,with closures,562.54,1.57,134.18,0.5,other days
+2026-02-18,winter,working,with closures,1560.54,4.25,1653.11,0.0,other days
+2026-02-19,winter,working,with closures,370.41,1.0,165.61,0.0,other days
+2026-02-20,winter,working,with closures,681.95,1.77,131.4,0.0,other days
+2026-02-21,winter,off,with closures,543.62,1.77,84.97,0.5,other days
+2026-02-22,winter,off,with closures,688.67,2.42,713.27,10.5,other days
+2026-02-23,winter,off,with closures,499.91,1.8,444.61,2.0,other days
+2026-02-24,winter,working,with closures,581.87,1.85,427.08,1.0,other days
+2026-02-25,winter,working,with closures,437.72,1.4,758.54,0.5,other days
+2026-02-26,winter,working,with closures,964.7,2.81,57.4,0.0,other days
+2026-02-27,winter,working,with closures,1255.35,3.89,1697.09,0.0,other days
+2026-02-28,winter,off,with closures,2000.26,7.45,2355.09,0.5,other days
+2026-03-01,spring,off,with closures,843.58,3.24,1358.52,0.5,other days
+2026-03-02,spring,working,with closures,325.22,1.04,389.04,9.0,other days
+2026-03-03,spring,working,with closures,1194.22,3.4,740.7,1.0,other days
+2026-03-04,spring,working,with closures,1153.91,3.56,835.43,0.5,other days
+2026-03-05,spring,working,with closures,1081.53,3.19,1874.58,0.0,other days
+2026-03-06,spring,working,with closures,1067.7,3.17,2647.6,0.0,other days
+2026-03-07,spring,off,with closures,907.03,3.19,1271.68,0.5,other days
+2026-03-08,spring,off,with closures,487.36,1.73,158.03,0.5,other days
+2026-03-09,spring,working,with closures,642.63,1.88,181.22,0.5,other days
+2026-03-10,spring,working,with closures,693.23,1.77,2055.0,0.0,other days
+2026-03-11,spring,working,with closures,622.58,1.81,133.33,0.5,other days
+2026-03-12,spring,working,with closures,2470.05,7.19,3221.67,9.0,other days
+2026-03-13,spring,working,with closures,614.3,1.69,1189.99,0.5,other days
+2026-03-14,spring,off,with closures,1317.56,4.46,1566.96,0.0,other days
+2026-03-15,spring,off,with closures,701.91,2.56,465.98,0.5,other days
+2026-03-16,spring,working,with closures,664.0,2.12,1466.43,1.0,other days
+2026-03-17,spring,working,with closures,257.12,0.8,101.98,0.0,other days
+2026-03-18,spring,working,with closures,1518.23,4.76,1866.51,2.0,other days
+2026-03-19,spring,working,with closures,1339.2,4.44,2306.61,0.5,other days
+2026-03-20,spring,off,with closures,1064.15,3.33,2278.49,0.5,other days
+2026-03-21,spring,off,with closures,569.24,2.1,127.55,0.0,other days
+2026-03-22,spring,off,with closures,461.56,1.69,517.03,0.0,other days
+2026-03-23,spring,working,with closures,976.32,3.19,1242.78,0.0,other days
+2026-03-24,spring,working,with closures,667.38,2.19,1204.09,0.0,other days
+2026-03-25,spring,working,with closures,1069.4,3.22,1443.87,0.5,other days
+2026-03-26,spring,working,with closures,777.67,2.33,1262.52,0.5,other days
+2026-03-27,spring,working,with closures,560.07,1.88,556.39,8.5,other days
+2026-03-28,spring,off,with closures,260.77,1.01,45.99,0.0,other days
+2026-03-29,spring,off,with closures,474.35,1.99,332.91,0.5,other days
+2026-03-30,spring,working,with closures,579.46,2.09,1093.45,8.0,other days
+2026-03-31,spring,working,with closures,605.89,2.08,357.87,4.0,other days
+2026-04-01,spring,working,with closures,801.59,2.8,121.22,0.0,other days
+2026-04-02,spring,working,with closures,934.41,3.11,1131.23,0.0,other days
+2026-04-03,spring,working,with closures,415.41,1.46,254.12,0.5,other days
+2026-04-04,spring,off,with closures,1139.37,4.13,1050.73,0.5,other days
+2026-04-05,spring,off,with closures,684.57,2.92,367.41,0.0,other days
+2026-04-06,spring,working,with closures,459.34,1.67,792.77,0.5,other days
+2026-04-07,spring,working,with closures,617.89,2.24,445.08,1.0,other days
+2026-04-08,spring,working,with closures,332.02,1.19,390.4,0.5,other days
+2026-04-09,spring,working,with closures,523.49,1.88,629.61,6.5,other days
+2026-04-10,spring,working,with closures,403.7,1.4,181.66,0.5,other days
+2026-04-11,spring,off,with closures,395.65,1.6,492.26,7.0,other days
+2026-04-12,spring,off,with closures,570.18,2.39,572.55,0.5,other days
+2026-04-13,spring,working,with closures,706.23,2.67,1080.29,0.5,other days
+2026-04-14,spring,working,with closures,302.4,1.08,458.34,0.5,other days
+2026-04-15,spring,working,with closures,439.7,1.54,101.44,7.5,other days
+2026-04-16,spring,working,with closures,418.94,1.49,353.24,0.5,other days
+2026-04-17,spring,working,with closures,760.47,2.79,294.42,0.5,other days
+2026-04-18,spring,off,with closures,270.77,1.09,160.62,0.0,other days
+2026-04-19,spring,off,with closures,300.02,1.29,293.5,0.5,other days
+2026-04-20,spring,working,with closures,713.71,2.54,1295.87,0.5,other days
+2026-04-21,spring,working,with closures,689.12,2.46,799.16,0.5,other days
+2026-04-22,spring,working,with closures,642.28,2.38,1106.74,0.0,other days
+2026-04-23,spring,working,with closures,431.23,1.54,232.5,0.0,other days
+2026-04-24,spring,working,with closures,462.95,1.73,886.88,1.0,other days
+2026-04-25,spring,off,with closures,309.81,1.27,48.48,0.0,other days
+2026-04-26,spring,off,with closures,588.86,2.49,450.95,0.0,other days
+2026-04-27,spring,working,with closures,310.61,1.14,141.45,1.5,other days
+2026-04-28,spring,working,with closures,759.24,2.86,91.57,0.0,other days
+2026-04-29,spring,off,with closures,521.26,2.15,69.51,0.5,other days
+2026-04-30,spring,working,with closures,572.19,2.17,31.07,0.0,other days
+2026-05-01,spring,working,with closures,685.49,2.54,1037.63,3.5,other days
+2026-05-02,spring,off,with closures,470.73,2.03,70.4,0.0,other days
+2026-05-03,spring,off,with closures,719.18,3.29,769.86,0.0,other days
+2026-05-04,spring,off,with closures,549.71,2.36,482.38,0.0,other days
+2026-05-05,spring,off,with closures,554.21,2.65,137.82,0.0,other days
+2026-05-06,spring,off,with closures,513.69,2.21,510.81,0.5,other days
+2026-05-07,spring,working,with closures,384.52,1.41,706.28,7.0,other days
+2026-05-08,spring,working,with closures,1323.66,4.77,2172.4,0.5,other days
+2026-05-09,spring,off,with closures,712.6,2.88,1157.28,0.5,other days
+2026-05-10,spring,off,with closures,672.93,2.9,193.96,0.0,other days
+2026-05-11,spring,working,with closures,431.27,1.48,904.35,0.5,other days
+2026-05-12,spring,working,with closures,666.91,2.34,1247.53,0.5,other days
+2026-05-13,spring,working,with closures,625.86,2.1,1464.09,3.0,other days
+2026-05-14,spring,working,with closures,324.61,1.07,311.83,0.5,other days
+2026-05-15,spring,working,with closures,329.47,1.19,303.14,1.5,other days
+2026-05-16,spring,off,with closures,284.81,1.16,389.65,0.5,other days
+2026-05-17,spring,off,with closures,1090.88,4.24,1695.09,6.0,other days
+2026-05-18,spring,working,with closures,838.15,2.68,2628.29,1.0,other days
+2026-05-19,spring,working,with closures,711.06,2.4,1584.92,0.0,other days
+2026-05-20,spring,working,with closures,1249.58,3.76,2378.08,3.0,other days
+2026-05-21,spring,working,with closures,599.08,2.13,650.68,0.5,other days
+2026-05-22,spring,working,with closures,517.73,1.85,1039.44,0.5,other days
+2026-05-23,spring,off,with closures,536.67,2.24,220.92,0.0,other days
+2026-05-24,spring,off,with closures,453.72,1.92,667.06,0.5,other days
+2026-05-25,spring,working,with closures,382.01,1.29,1278.16,0.5,other days
+2026-05-26,spring,working,with closures,335.12,1.16,929.49,0.5,other days
+2026-05-27,spring,working,with closures,564.12,1.81,1678.68,1.5,other days
+2026-05-28,spring,working,with closures,557.27,1.72,209.84,2.0,other days
+2026-05-29,spring,working,with closures,960.91,2.86,2934.4,0.0,other days
+2026-05-30,spring,off,with closures,1094.56,4.22,2250.16,0.0,other days
+2026-05-31,spring,off,with closures,506.0,1.88,817.53,0.5,other days
+2026-06-01,summer,working,with closures,594.58,1.83,1688.84,1.0,other days
+2026-06-02,summer,working,with closures,863.65,2.93,1190.49,0.5,other days
+2026-06-03,summer,working,with closures,1497.07,5.13,2226.49,4.5,other days
+2026-06-04,summer,working,with closures,1394.74,5.01,1733.15,0.0,other days
+2026-06-05,summer,working,with closures,849.71,3.07,1520.58,3.5,other days
+2026-06-06,summer,off,with closures,539.66,2.21,953.56,0.5,other days
+2026-06-07,summer,off,with closures,403.35,1.75,68.17,0.5,other days
+2026-06-08,summer,working,with closures,851.01,2.95,1983.93,1.0,other days
+2026-06-09,summer,working,with closures,1587.4,5.26,3267.09,1.5,other days
+2026-06-10,summer,working,with closures,1738.41,6.15,2639.57,4.0,other days
+2026-06-11,summer,working,with closures,1295.37,4.74,1183.18,0.5,other days
+2026-06-12,summer,working,with closures,725.64,2.39,2153.34,2.0,other days
+2026-06-13,summer,off,with closures,586.79,2.12,387.9,5.5,other days
+2026-06-14,summer,off,with closures,455.96,1.8,213.28,0.0,other days
+2026-06-15,summer,working,with closures,1308.68,4.52,2093.63,3.0,other days
+2026-06-16,summer,working,with closures,1147.52,4.04,1431.88,0.0,other days
+2026-06-17,summer,working,with closures,390.85,1.33,417.58,2.0,other days
+2026-06-18,summer,working,with closures,753.46,2.52,919.73,1.5,other days
+2026-06-19,summer,working,with closures,432.92,1.4,801.89,0.5,other days
+2026-06-20,summer,off,with closures,424.93,1.68,497.48,0.5,other days
+2026-06-21,summer,off,with closures,596.46,2.29,344.22,1.0,other days
+2026-06-22,summer,working,with closures,789.01,2.53,2659.22,2.0,other days
+2026-06-23,summer,working,with closures,1555.74,5.28,2376.04,2.5,other days
+2026-06-24,summer,working,with closures,718.77,2.51,911.05,0.0,other days
+2026-06-25,summer,working,with closures,584.97,1.9,1230.77,3.5,other days
+2026-06-26,summer,working,with closures,2199.22,6.98,5071.14,0.5,other days
+2026-06-27,summer,off,with closures,1268.83,4.74,1790.4,7.5,other days
+2026-06-28,summer,off,with closures,1345.94,5.19,1893.14,0.5,other days
+2026-06-29,summer,working,with closures,1624.21,5.25,1995.56,1.5,other days
+2026-06-30,summer,working,with closures,1779.65,5.28,2792.31,0.5,other days
+2026-07-01,summer,working,with closures,492.3,1.59,332.29,2.0,other days
+2026-07-02,summer,working,with closures,759.41,2.41,933.98,6.5,other days
+2026-07-03,summer,working,with closures,769.54,2.43,1589.01,1.0,other days
+2026-07-04,summer,off,with closures,516.52,1.95,314.2,5.5,other days
+2026-07-05,summer,off,with closures,265.05,1.03,312.44,0.0,other days
+2026-07-06,summer,working,with closures,342.27,1.12,88.49,2.0,other days
+2026-07-07,summer,working,with closures,1303.76,4.18,1888.04,3.5,other days
+2026-07-08,summer,working,with closures,544.78,1.55,912.03,2.0,other days
+2026-07-09,summer,working,with closures,364.1,1.07,570.5,0.5,other days
+2026-07-10,summer,working,with closures,515.33,1.45,227.84,0.0,other days
+2026-07-11,summer,off,with closures,534.94,1.76,565.6,0.0,other days
+2026-07-12,summer,off,with closures,859.94,2.8,218.23,0.0,other days
+2026-07-13,summer,working,with closures,975.12,2.79,1007.52,4.5,other days
+2026-07-14,summer,working,with closures,1346.73,3.58,2049.54,0.0,other days
+2026-07-15,summer,working,with closures,311.74,0.77,709.6,0.5,other days
+2026-07-16,summer,working,with closures,881.95,1.98,1708.98,0.5,other days
+2026-07-17,summer,working,with closures,984.46,2.51,1922.37,0.0,other days
+2026-07-18,summer,off,with closures,1779.23,5.19,2973.67,1.5,other days
+2026-07-19,summer,off,with closures,432.97,1.37,177.73,3.0,other days
+2026-07-20,summer,off,with closures,1317.66,3.46,1506.41,0.5,other days
+2026-07-21,summer,working,with closures,519.7,1.3,326.22,0.5,other days
+2026-07-22,summer,working,with closures,863.07,1.9,767.15,1.0,other days
+2026-07-23,summer,working,with closures,1614.36,3.57,2227.58,1.5,other days
+2026-07-24,summer,working,with closures,978.11,2.48,929.19,1.0,other days
+2026-07-25,summer,off,with closures,1228.58,3.06,2290.55,0.5,other days
+2026-07-26,summer,off,with closures,1262.31,3.65,919.32,2.0,other days
+2026-07-27,summer,working,with closures,716.11,1.86,1523.02,2.0,other days
+2026-07-28,summer,working,with closures,1402.37,3.73,3616.9,0.0,other days
+2026-07-29,summer,working,with closures,541.28,1.35,215.24,1.0,other days
+2026-07-30,summer,working,with closures,1248.23,3.02,2133.11,2.0,other days
+2026-07-31,summer,working,with closures,1348.18,3.3,2049.19,2.5,other days
+2026-08-01,summer,off,with closures,1160.21,2.87,3104.37,0.0,other days
+2026-08-02,summer,off,with closures,917.73,2.48,1181.11,0.5,other days
+2026-08-03,summer,working,with closures,2882.55,8.32,5591.75,1.0,other days
+2026-08-04,summer,working,with closures,1742.82,4.83,4601.37,0.0,other days
+2026-08-05,summer,working,with closures,1246.8,3.14,2782.89,1.5,other days
+2026-08-06,summer,working,with closures,1562.86,3.82,3072.97,3.0,around the breaks
+2026-08-07,summer,working,with closures,518.51,1.42,571.04,2.0,around the breaks
+2026-08-08,summer,off,with closures,348.18,1.03,14.33,2.0,around the breaks
+2026-08-09,summer,off,with closures,1330.39,4.07,1904.62,2.0,around the breaks
+2026-08-10,summer,working,with closures,1903.72,5.42,4288.78,2.0,around the breaks
+2026-08-11,summer,off,with closures,3029.93,10.7,5372.47,1.5,around the breaks
+2026-08-12,summer,working,with closures,1050.68,3.64,330.18,1.0,around the breaks
+2026-08-13,summer,off,with closures,995.73,3.44,1004.02,1.5,around the breaks
+2026-08-14,summer,off,with closures,994.86,3.25,807.5,1.0,around the breaks
+2026-08-15,summer,off,with closures,1078.99,3.73,2225.82,1.5,around the breaks
+2026-08-16,summer,off,with closures,1523.79,5.52,1527.61,0.0,around the breaks
+2026-08-17,summer,working,with closures,786.96,2.23,1530.1,0.0,around the breaks
+2026-08-18,summer,working,with closures,2120.67,5.63,3238.71,0.5,around the breaks
+2026-08-19,summer,working,with closures,773.88,1.99,894.39,0.0,around the breaks
+2026-08-20,summer,working,with closures,414.51,1.12,315.76,0.0,around the breaks
+2026-08-21,summer,working,with closures,559.13,1.45,376.34,0.5,other days
+2026-08-22,summer,off,with closures,323.6,0.96,253.58,0.5,other days
+2026-08-23,summer,off,with closures,1162.56,3.63,1329.54,5.0,other days
+2026-08-24,summer,working,with closures,503.48,1.15,874.31,0.0,other days
+2026-08-25,summer,working,with closures,518.82,1.16,1025.27,0.5,other days
+2026-08-26,summer,working,with closures,819.65,1.93,39.85,1.5,other days
+2026-08-27,summer,working,with closures,5058.36,13.38,5700.31,1.5,other days
+2026-08-28,summer,working,with closures,2836.4,8.21,3127.97,2.0,other days
+2026-08-29,summer,off,with closures,756.52,2.69,237.96,0.5,other days
+2026-08-30,summer,off,with closures,2528.14,9.38,2854.23,0.5,other days
+2026-08-31,summer,working,with closures,2435.22,7.04,4180.77,1.0,other days
+2026-09-01,autumn,working,with closures,1888.41,5.26,4676.5,0.0,other days
+2026-09-02,autumn,working,with closures,1116.36,2.85,2454.94,1.0,other days
+2026-09-03,autumn,working,with closures,2715.8,7.59,3223.15,0.0,other days
+2026-09-04,autumn,working,with closures,2102.41,6.6,2287.35,1.0,other days
+2026-09-05,autumn,off,with closures,1218.2,4.23,2263.09,5.0,other days
+2026-09-06,autumn,off,with closures,728.0,2.78,947.2,0.0,other days
+2026-09-07,autumn,working,with closures,4243.07,13.03,6741.93,4.0,other days
+2026-09-08,autumn,working,with closures,3632.57,10.5,6605.92,2.5,other days
+2026-09-09,autumn,working,with closures,2186.93,5.95,4150.9,3.0,other days
+2026-09-10,autumn,working,with closures,3094.79,10.28,4670.06,1.0,other days
+2026-09-11,autumn,working,with closures,2008.98,6.64,3337.44,0.5,other days
+2026-09-12,autumn,off,with closures,812.46,2.96,849.52,0.0,other days
+2026-09-13,autumn,off,with closures,1705.0,6.23,2668.79,1.5,other days
+2026-09-14,autumn,working,with closures,1407.54,4.22,1594.07,0.0,other days
+2026-09-15,autumn,working,with closures,550.16,1.64,1227.12,0.5,other days
+2026-09-16,autumn,working,with closures,1543.88,4.86,2715.92,0.5,other days
+2026-09-17,autumn,working,with closures,495.09,1.67,379.99,1.5,other days
+2026-09-18,autumn,working,with closures,460.45,1.58,591.14,0.5,other days
+2026-09-19,autumn,off,with closures,778.12,2.95,499.17,0.5,other days
+2026-09-20,autumn,off,with closures,569.91,2.17,797.26,0.5,other days
+2026-09-21,autumn,off,with closures,1293.78,4.62,1944.75,1.0,other days
+2026-09-22,autumn,off,with closures,1213.52,4.45,567.72,2.0,other days
+2026-09-23,autumn,off,with closures,727.24,2.66,1317.76,0.5,other days
+2026-09-24,autumn,working,with closures,1001.51,3.56,766.13,1.5,other days
+2026-09-25,autumn,working,with closures,1145.46,3.32,3888.82,2.0,other days
+2026-09-26,autumn,off,with closures,308.04,1.24,61.7,0.0,other days
+2026-09-27,autumn,off,with closures,893.3,3.67,1108.9,0.5,other days
+2026-09-28,autumn,working,with closures,648.29,2.16,472.7,1.5,other days
+2026-09-29,autumn,working,with closures,1146.07,3.77,1613.57,7.0,other days
+2026-09-30,autumn,working,with closures,1601.07,5.58,2307.46,6.5,other days
+2026-10-01,autumn,working,with closures,788.15,2.41,1336.96,1.0,other days
+2026-10-02,autumn,working,with closures,533.33,1.91,344.13,5.5,other days
+2026-10-03,autumn,off,with closures,496.0,1.89,799.29,6.0,other days
+2026-10-04,autumn,off,with closures,395.35,1.67,60.62,0.0,other days
+2026-10-05,autumn,working,with closures,291.8,1.18,28.93,0.5,other days
+2026-10-06,autumn,working,with closures,308.54,1.07,732.91,1.0,other days
+2026-10-07,autumn,working,with closures,383.16,1.41,134.89,0.5,other days
+2026-10-08,autumn,working,with closures,385.71,1.45,150.16,4.5,other days
+2026-10-09,autumn,working,with closures,375.59,1.28,654.32,2.5,other days
+2026-10-10,autumn,off,with closures,325.94,1.32,204.04,7.0,other days
+2026-10-11,autumn,off,with closures,377.56,1.56,579.41,1.0,other days
+2026-10-12,autumn,off,with closures,714.55,2.58,905.83,0.5,other days
+2026-10-13,autumn,working,with closures,822.06,2.76,1644.5,3.0,other days
+2026-10-14,autumn,working,with closures,1529.12,4.89,4510.12,1.0,other days
+2026-10-15,autumn,working,with closures,518.03,1.86,745.67,0.5,other days
+2026-10-16,autumn,working,with closures,328.25,1.1,1046.24,0.0,other days
+2026-10-17,autumn,off,with closures,361.29,1.42,544.45,6.5,other days
+2026-10-18,autumn,off,with closures,395.46,1.7,336.69,0.0,other days
+2026-10-19,autumn,working,with closures,1190.33,3.97,1384.72,1.5,other days
+2026-10-20,autumn,working,with closures,292.64,1.01,223.84,1.0,other days
+2026-10-21,autumn,working,with closures,1032.06,3.32,2104.23,1.5,other days
+2026-10-22,autumn,working,with closures,586.78,2.15,1143.59,1.5,other days
+2026-10-23,autumn,working,with closures,523.19,2.09,276.0,0.5,other days
+2026-10-24,autumn,off,with closures,550.5,2.15,678.11,0.5,other days
+2026-10-25,autumn,off,with closures,426.79,1.71,44.42,0.5,other days
+2026-10-26,autumn,working,with closures,383.77,1.29,977.57,0.0,other days
+2026-10-27,autumn,working,with closures,878.8,2.95,1194.14,6.0,other days
+2026-10-28,autumn,working,with closures,1055.29,3.82,1751.37,0.0,other days
+2026-10-29,autumn,working,with closures,542.02,1.8,1488.71,0.5,other days
+2026-10-30,autumn,working,with closures,372.93,1.25,175.14,1.0,other days
+2026-10-31,autumn,off,with closures,195.12,0.79,469.51,7.0,other days
+2026-11-01,autumn,off,with closures,441.77,1.81,182.6,0.0,other days
+2026-11-02,autumn,working,with closures,685.2,2.3,903.9,0.5,other days
+2026-11-03,autumn,off,with closures,1412.13,5.26,1443.37,0.0,other days
+2026-11-04,autumn,working,with closures,401.5,1.39,193.44,0.5,other days
+2026-11-05,autumn,working,with closures,519.22,1.87,596.98,0.5,other days
+2026-11-06,autumn,working,with closures,706.69,2.41,1265.98,0.5,other days
+2026-11-07,autumn,off,with closures,496.66,2.01,922.19,0.5,other days
+2026-11-08,autumn,off,with closures,510.0,2.1,134.66,0.0,other days
+2026-11-09,autumn,working,with closures,676.64,2.11,899.59,0.0,other days
+2026-11-10,autumn,working,with closures,1160.89,3.62,1155.52,0.0,other days
+2026-11-11,autumn,working,with closures,837.69,2.62,995.99,8.0,other days
+2026-11-12,autumn,working,with closures,1261.74,4.07,1049.47,0.5,other days
+2026-11-13,autumn,working,with closures,963.18,3.25,694.36,0.5,other days
+2026-11-14,autumn,off,with closures,295.92,1.14,421.7,0.0,other days
+2026-11-15,autumn,off,with closures,725.31,2.65,268.01,0.5,other days
+2026-11-16,autumn,working,with closures,538.48,2.0,210.24,0.5,other days
+2026-11-17,autumn,working,with closures,857.87,2.58,803.58,0.5,other days
+2026-11-18,autumn,working,with closures,714.72,2.47,914.2,6.0,other days
+2026-11-19,autumn,working,with closures,1355.66,4.67,1793.68,0.0,other days
+2026-11-20,autumn,working,with closures,313.02,1.05,274.44,0.5,other days
+2026-11-21,autumn,off,with closures,599.53,2.03,1169.87,0.5,other days
+2026-11-22,autumn,off,with closures,645.48,2.27,1118.46,1.0,other days
+2026-11-23,autumn,off,with closures,918.92,3.06,958.3,0.0,other days
+2026-11-24,autumn,working,with closures,1149.24,3.35,662.55,7.5,other days
+2026-11-25,autumn,working,with closures,914.92,2.68,1707.67,0.5,other days
+2026-11-26,autumn,working,with closures,393.45,1.19,328.72,8.0,other days
+2026-11-27,autumn,working,with closures,705.91,2.22,372.2,8.0,other days
+2026-11-28,autumn,off,with closures,1251.25,4.17,1992.29,0.5,other days
+2026-11-29,autumn,off,with closures,497.89,1.75,927.0,0.5,other days
+2026-11-30,autumn,working,with closures,892.64,2.59,1332.75,0.5,other days
+2025-12-01,winter,working,linear,805.21,2.46,1476.34,0.0,other days
+2025-12-02,winter,working,linear,580.63,1.84,598.26,0.5,other days
+2025-12-03,winter,working,linear,1440.28,4.1,1943.97,0.5,other days
+2025-12-04,winter,working,linear,2127.19,5.96,2760.21,1.0,other days
+2025-12-05,winter,working,linear,2549.3,7.11,2414.86,0.5,other days
+2025-12-06,winter,off,linear,1265.25,3.89,1340.67,0.0,other days
+2025-12-07,winter,off,linear,448.94,1.52,23.5,0.5,other days
+2025-12-08,winter,working,linear,736.85,2.09,1133.09,0.0,other days
+2025-12-09,winter,working,linear,411.46,1.3,64.07,8.0,other days
+2025-12-10,winter,working,linear,1142.51,3.28,720.97,0.0,other days
+2025-12-11,winter,working,linear,886.46,2.49,1646.34,0.0,other days
+2025-12-12,winter,working,linear,1154.1,3.08,1407.49,0.0,other days
+2025-12-13,winter,off,linear,2516.02,7.38,2176.49,0.0,other days
+2025-12-14,winter,off,linear,1863.4,5.3,2526.74,8.5,other days
+2025-12-15,winter,working,linear,751.47,2.05,702.22,0.5,other days
+2025-12-16,winter,working,linear,931.49,2.59,517.56,0.5,other days
+2025-12-17,winter,working,linear,1046.54,2.85,751.77,0.5,other days
+2025-12-18,winter,working,linear,900.17,2.53,941.56,0.0,other days
+2025-12-19,winter,working,linear,581.53,1.6,1488.29,0.0,other days
+2025-12-20,winter,off,linear,1367.51,4.03,1329.04,1.0,other days
+2025-12-21,winter,off,linear,823.43,2.75,1505.33,0.5,other days
+2025-12-22,winter,working,linear,539.48,1.6,322.48,0.0,other days
+2025-12-23,winter,working,linear,1256.51,3.53,1312.41,0.0,other days
+2025-12-24,winter,working,linear,1081.8,2.63,2580.39,0.0,around the breaks
+2025-12-25,winter,working,linear,877.1,2.65,63.98,0.5,around the breaks
+2025-12-26,winter,working,linear,1490.37,4.47,1246.9,1.0,around the breaks
+2025-12-27,winter,off,linear,2307.26,6.6,2302.47,0.0,around the breaks
+2025-12-28,winter,off,linear,1334.92,4.36,676.61,1.0,around the breaks
+2025-12-29,winter,off,linear,2561.11,8.32,2802.66,10.0,around the breaks
+2025-12-30,winter,off,linear,3216.88,11.25,3965.16,10.5,around the breaks
+2025-12-31,winter,off,linear,3236.22,11.65,3901.25,0.5,around the breaks
+2026-01-01,winter,off,linear,2816.15,10.67,4137.04,1.5,around the breaks
+2026-01-02,winter,off,linear,2619.16,9.01,3305.61,1.5,around the breaks
+2026-01-03,winter,off,linear,1237.24,4.18,912.78,10.0,around the breaks
+2026-01-04,winter,off,linear,1357.17,4.45,1665.97,0.5,around the breaks
+2026-01-05,winter,working,linear,1029.49,2.8,512.86,0.5,around the breaks
+2026-01-06,winter,working,linear,559.18,1.52,108.36,10.0,around the breaks
+2026-01-07,winter,working,linear,1912.51,4.59,4361.77,0.0,around the breaks
+2026-01-08,winter,working,linear,2370.14,5.98,1722.89,9.5,around the breaks
+2026-01-09,winter,working,linear,1191.29,3.09,2022.93,0.5,other days
+2026-01-10,winter,off,linear,594.9,1.77,755.0,0.0,other days
+2026-01-11,winter,off,linear,1715.33,5.48,1707.25,0.0,other days
+2026-01-12,winter,off,linear,3789.57,10.78,4318.37,0.0,other days
+2026-01-13,winter,working,linear,2187.35,5.65,4050.59,0.0,other days
+2026-01-14,winter,working,linear,821.47,2.27,617.65,0.0,other days
+2026-01-15,winter,working,linear,2081.99,5.48,2828.2,0.0,other days
+2026-01-16,winter,working,linear,276.63,0.79,556.55,0.0,other days
+2026-01-17,winter,off,linear,404.77,1.28,665.98,0.5,other days
+2026-01-18,winter,off,linear,671.1,2.15,1164.24,0.0,other days
+2026-01-19,winter,working,linear,559.09,1.49,2174.51,0.0,other days
+2026-01-20,winter,working,linear,2129.78,5.21,2804.43,0.5,other days
+2026-01-21,winter,working,linear,2046.55,5.17,3100.81,9.0,other days
+2026-01-22,winter,working,linear,1285.45,3.08,1751.26,9.5,other days
+2026-01-23,winter,working,linear,1332.03,3.3,1781.36,0.5,other days
+2026-01-24,winter,off,linear,438.06,1.23,365.96,0.0,other days
+2026-01-25,winter,off,linear,717.71,1.95,1034.34,0.5,other days
+2026-01-26,winter,working,linear,2358.5,5.69,4432.57,0.5,other days
+2026-01-27,winter,working,linear,1037.69,2.57,1090.06,0.0,other days
+2026-01-28,winter,working,linear,1344.55,3.24,781.57,0.0,other days
+2026-01-29,winter,working,linear,927.12,2.31,256.13,0.5,other days
+2026-01-30,winter,working,linear,1230.31,3.08,1294.31,0.5,other days
+2026-01-31,winter,off,linear,687.38,1.96,191.01,0.0,other days
+2026-02-01,winter,off,linear,849.38,2.57,190.53,0.5,other days
+2026-02-02,winter,working,linear,705.32,1.78,766.13,0.0,other days
+2026-02-03,winter,working,linear,1081.99,2.74,721.79,0.0,other days
+2026-02-04,winter,working,linear,871.95,2.21,1312.56,0.5,other days
+2026-02-05,winter,working,linear,294.03,0.79,336.15,0.5,other days
+2026-02-06,winter,working,linear,650.04,1.74,664.43,0.0,other days
+2026-02-07,winter,off,linear,664.31,1.7,851.27,0.0,other days
+2026-02-08,winter,off,linear,2841.33,6.94,2272.34,0.5,other days
+2026-02-09,winter,working,linear,2217.2,5.32,898.89,0.0,other days
+2026-02-10,winter,working,linear,475.42,1.16,190.34,0.5,other days
+2026-02-11,winter,off,linear,1043.6,2.69,1464.68,8.0,other days
+2026-02-12,winter,working,linear,1396.47,3.81,2461.62,0.0,other days
+2026-02-13,winter,working,linear,852.32,2.25,2151.67,0.0,other days
+2026-02-14,winter,off,linear,407.53,1.25,1139.21,0.0,other days
+2026-02-15,winter,off,linear,1001.44,3.5,1353.73,0.0,other days
+2026-02-16,winter,working,linear,635.15,1.87,929.89,0.5,other days
+2026-02-17,winter,working,linear,433.47,1.17,542.4,0.5,other days
+2026-02-18,winter,working,linear,2124.91,5.8,2057.13,0.5,other days
+2026-02-19,winter,working,linear,440.22,1.21,354.06,0.0,other days
+2026-02-20,winter,working,linear,881.91,2.34,1093.29,0.0,other days
+2026-02-21,winter,off,linear,987.09,3.15,947.11,0.5,other days
+2026-02-22,winter,off,linear,643.24,2.23,762.49,10.5,other days
+2026-02-23,winter,off,linear,869.56,3.19,721.04,2.5,other days
+2026-02-24,winter,working,linear,1113.83,3.41,1134.13,0.5,other days
+2026-02-25,winter,working,linear,1694.44,4.95,1600.66,0.5,other days
+2026-02-26,winter,working,linear,1376.1,4.07,974.1,0.5,other days
+2026-02-27,winter,working,linear,841.69,2.62,1078.87,0.0,other days
+2026-02-28,winter,off,linear,1296.46,4.8,1935.99,0.5,other days
+2026-03-01,spring,off,linear,788.06,3.04,1229.78,0.5,other days
+2026-03-02,spring,working,linear,332.98,1.15,40.35,9.0,other days
+2026-03-03,spring,working,linear,1388.39,3.81,1451.94,0.5,other days
+2026-03-04,spring,working,linear,1252.75,3.86,371.39,0.5,other days
+2026-03-05,spring,working,linear,1496.71,4.41,2571.96,0.0,other days
+2026-03-06,spring,working,linear,886.68,2.63,1823.23,0.0,other days
+2026-03-07,spring,off,linear,650.08,2.29,647.99,0.5,other days
+2026-03-08,spring,off,linear,514.07,1.84,109.99,0.5,other days
+2026-03-09,spring,working,linear,603.22,1.75,34.87,0.0,other days
+2026-03-10,spring,working,linear,715.31,1.83,2072.04,0.5,other days
+2026-03-11,spring,working,linear,1069.17,3.06,1089.12,0.5,other days
+2026-03-12,spring,working,linear,2771.91,8.02,3983.9,9.5,other days
+2026-03-13,spring,working,linear,913.31,2.46,75.39,0.0,other days
+2026-03-14,spring,off,linear,1101.45,3.67,1800.36,0.0,other days
+2026-03-15,spring,off,linear,843.73,3.07,347.51,0.5,other days
+2026-03-16,spring,working,linear,892.96,2.81,1350.56,0.0,other days
+2026-03-17,spring,working,linear,532.6,1.69,293.68,0.5,other days
+2026-03-18,spring,working,linear,1661.34,5.29,2218.79,0.0,other days
+2026-03-19,spring,working,linear,507.98,1.64,792.38,0.5,other days
+2026-03-20,spring,off,linear,1642.56,5.17,2989.56,0.5,other days
+2026-03-21,spring,off,linear,996.67,3.63,326.96,0.0,other days
+2026-03-22,spring,off,linear,575.17,2.18,241.12,0.5,other days
+2026-03-23,spring,working,linear,1524.48,5.05,1489.47,0.0,other days
+2026-03-24,spring,working,linear,1046.78,3.44,1705.98,0.0,other days
+2026-03-25,spring,working,linear,1402.98,4.38,1354.08,0.5,other days
+2026-03-26,spring,working,linear,578.1,1.83,141.12,0.0,other days
+2026-03-27,spring,working,linear,928.59,3.12,338.62,8.5,other days
+2026-03-28,spring,off,linear,518.11,2.03,514.2,0.5,other days
+2026-03-29,spring,off,linear,845.34,3.57,960.97,0.5,other days
+2026-03-30,spring,working,linear,1126.32,4.1,1871.95,9.0,other days
+2026-03-31,spring,working,linear,411.27,1.42,201.37,4.0,other days
+2026-04-01,spring,working,linear,741.97,2.59,196.97,0.0,other days
+2026-04-02,spring,working,linear,548.47,1.89,80.42,0.0,other days
+2026-04-03,spring,working,linear,672.48,2.38,260.25,1.5,other days
+2026-04-04,spring,off,linear,1746.05,6.26,1903.83,0.5,other days
+2026-04-05,spring,off,linear,884.84,3.79,86.42,0.0,other days
+2026-04-06,spring,working,linear,600.13,2.21,453.07,0.5,other days
+2026-04-07,spring,working,linear,746.95,2.79,648.12,1.0,other days
+2026-04-08,spring,working,linear,574.36,2.02,232.56,8.5,other days
+2026-04-09,spring,working,linear,623.92,2.24,268.34,7.0,other days
+2026-04-10,spring,working,linear,545.84,1.95,596.36,0.5,other days
+2026-04-11,spring,off,linear,799.7,3.28,615.99,7.0,other days
+2026-04-12,spring,off,linear,935.58,3.98,678.38,1.0,other days
+2026-04-13,spring,working,linear,536.22,1.93,695.07,2.0,other days
+2026-04-14,spring,working,linear,392.41,1.43,357.81,0.5,other days
+2026-04-15,spring,working,linear,542.52,1.98,571.58,7.5,other days
+2026-04-16,spring,working,linear,660.04,2.5,159.25,0.5,other days
+2026-04-17,spring,working,linear,1086.65,4.18,178.89,1.5,other days
+2026-04-18,spring,off,linear,557.93,2.25,933.88,0.0,other days
+2026-04-19,spring,off,linear,742.05,3.09,372.08,0.0,other days
+2026-04-20,spring,working,linear,364.47,1.4,103.91,0.5,other days
+2026-04-21,spring,working,linear,1085.9,4.05,1384.99,0.0,other days
+2026-04-22,spring,working,linear,555.68,2.06,1082.63,0.0,other days
+2026-04-23,spring,working,linear,500.43,1.86,121.27,0.0,other days
+2026-04-24,spring,working,linear,707.1,2.61,1223.17,1.0,other days
+2026-04-25,spring,off,linear,834.26,3.47,115.08,0.5,other days
+2026-04-26,spring,off,linear,975.48,4.24,645.53,0.0,other days
+2026-04-27,spring,working,linear,546.02,1.95,973.41,1.5,other days
+2026-04-28,spring,working,linear,598.38,2.26,63.45,0.0,other days
+2026-04-29,spring,off,linear,792.95,3.29,122.53,0.5,other days
+2026-04-30,spring,working,linear,1108.53,4.24,553.69,7.5,other days
+2026-05-01,spring,working,linear,1047.94,4.0,306.05,0.0,other days
+2026-05-02,spring,off,linear,559.83,2.58,107.41,0.0,other days
+2026-05-03,spring,off,linear,638.51,2.93,512.94,0.5,other days
+2026-05-04,spring,off,linear,640.44,2.89,696.55,0.0,other days
+2026-05-05,spring,off,linear,881.66,4.03,1067.55,0.0,other days
+2026-05-06,spring,off,linear,777.69,3.33,1003.05,0.0,other days
+2026-05-07,spring,working,linear,574.28,2.3,654.87,2.0,other days
+2026-05-08,spring,working,linear,990.43,3.63,1613.54,0.5,other days
+2026-05-09,spring,off,linear,1295.13,5.31,1541.79,0.5,other days
+2026-05-10,spring,off,linear,1028.36,4.38,345.55,0.0,other days
+2026-05-11,spring,working,linear,413.19,1.48,203.12,0.5,other days
+2026-05-12,spring,working,linear,390.12,1.36,919.07,0.5,other days
+2026-05-13,spring,working,linear,511.49,1.74,883.93,1.0,other days
+2026-05-14,spring,working,linear,456.61,1.59,830.1,0.5,other days
+2026-05-15,spring,working,linear,507.46,1.82,626.89,2.0,other days
+2026-05-16,spring,off,linear,739.35,2.96,782.86,7.0,other days
+2026-05-17,spring,off,linear,1299.84,5.11,2030.15,6.0,other days
+2026-05-18,spring,working,linear,1073.21,3.22,3926.55,1.0,other days
+2026-05-19,spring,working,linear,792.89,2.46,2600.27,0.5,other days
+2026-05-20,spring,working,linear,1314.84,4.04,2116.79,3.0,other days
+2026-05-21,spring,working,linear,821.96,2.9,675.64,4.5,other days
+2026-05-22,spring,working,linear,1508.08,5.37,2158.2,0.5,other days
+2026-05-23,spring,off,linear,620.81,2.67,3.99,0.5,other days
+2026-05-24,spring,off,linear,470.63,2.04,704.87,0.5,other days
+2026-05-25,spring,working,linear,444.92,1.57,928.67,3.0,other days
+2026-05-26,spring,working,linear,315.81,1.1,25.47,0.5,other days
+2026-05-27,spring,working,linear,634.69,2.02,1956.46,1.0,other days
+2026-05-28,spring,working,linear,817.42,2.57,46.53,2.0,other days
+2026-05-29,spring,working,linear,846.27,2.51,2671.48,0.0,other days
+2026-05-30,spring,off,linear,750.9,2.85,2217.02,0.0,other days
+2026-05-31,spring,off,linear,634.52,2.36,624.39,4.0,other days
+2026-06-01,summer,working,linear,781.83,2.52,1338.0,0.5,other days
+2026-06-02,summer,working,linear,697.93,2.41,478.03,2.5,other days
+2026-06-03,summer,working,linear,2314.63,7.87,3786.81,4.5,other days
+2026-06-04,summer,working,linear,1715.89,6.24,1461.73,3.0,other days
+2026-06-05,summer,working,linear,1323.48,4.87,1885.15,3.5,other days
+2026-06-06,summer,off,linear,610.72,2.55,1463.36,0.5,other days
+2026-06-07,summer,off,linear,511.59,2.21,471.66,0.5,other days
+2026-06-08,summer,working,linear,762.11,2.62,1554.11,1.0,other days
+2026-06-09,summer,working,linear,1422.04,4.75,2876.14,1.5,other days
+2026-06-10,summer,working,linear,1492.13,5.19,2118.98,4.5,other days
+2026-06-11,summer,working,linear,840.28,3.2,151.73,2.5,other days
+2026-06-12,summer,working,linear,683.98,2.17,2743.85,0.5,other days
+2026-06-13,summer,off,linear,806.92,2.96,698.57,5.5,other days
+2026-06-14,summer,off,linear,503.1,2.06,60.05,0.0,other days
+2026-06-15,summer,working,linear,1647.08,5.62,2400.48,0.0,other days
+2026-06-16,summer,working,linear,1241.41,4.5,1154.09,0.0,other days
+2026-06-17,summer,working,linear,557.68,1.85,958.76,0.0,other days
+2026-06-18,summer,working,linear,688.47,2.37,375.21,1.5,other days
+2026-06-19,summer,working,linear,1224.13,3.78,1418.45,0.0,other days
+2026-06-20,summer,off,linear,831.15,3.24,299.45,0.5,other days
+2026-06-21,summer,off,linear,891.8,3.33,194.16,2.5,other days
+2026-06-22,summer,working,linear,1014.16,3.08,3722.84,0.5,other days
+2026-06-23,summer,working,linear,1508.98,5.15,1654.76,2.5,other days
+2026-06-24,summer,working,linear,773.81,2.75,845.11,3.0,other days
+2026-06-25,summer,working,linear,644.74,2.17,1084.78,3.5,other days
+2026-06-26,summer,working,linear,739.75,2.3,2706.62,0.5,other days
+2026-06-27,summer,off,linear,664.65,2.55,193.35,7.5,other days
+2026-06-28,summer,off,linear,431.22,1.71,570.2,0.5,other days
+2026-06-29,summer,working,linear,408.84,1.35,555.74,1.5,other days
+2026-06-30,summer,working,linear,777.62,2.59,293.17,2.0,other days
+2026-07-01,summer,working,linear,532.46,1.63,670.94,1.5,other days
+2026-07-02,summer,working,linear,970.72,3.07,1370.88,6.0,other days
+2026-07-03,summer,working,linear,1226.18,4.06,2107.21,1.0,other days
+2026-07-04,summer,off,linear,371.5,1.38,237.16,6.0,other days
+2026-07-05,summer,off,linear,391.84,1.49,114.09,0.0,other days
+2026-07-06,summer,working,linear,562.55,1.89,437.93,3.0,other days
+2026-07-07,summer,working,linear,1161.24,3.75,2015.21,2.5,other days
+2026-07-08,summer,working,linear,685.94,2.01,685.66,0.0,other days
+2026-07-09,summer,working,linear,1285.64,3.66,1634.38,1.0,other days
+2026-07-10,summer,working,linear,1229.23,3.61,719.29,0.0,other days
+2026-07-11,summer,off,linear,795.7,2.61,1199.82,0.0,other days
+2026-07-12,summer,off,linear,1108.45,3.62,353.94,0.0,other days
+2026-07-13,summer,working,linear,892.34,2.38,381.45,5.0,other days
+2026-07-14,summer,working,linear,391.37,1.0,706.91,0.0,other days
+2026-07-15,summer,working,linear,608.26,1.73,114.54,0.5,other days
+2026-07-16,summer,working,linear,883.58,2.17,316.64,1.0,other days
+2026-07-17,summer,working,linear,997.42,2.61,2133.4,0.0,other days
+2026-07-18,summer,off,linear,2340.79,6.79,4023.08,2.0,other days
+2026-07-19,summer,off,linear,703.62,2.1,739.57,3.0,other days
+2026-07-20,summer,off,linear,2079.75,5.63,1817.73,0.5,other days
+2026-07-21,summer,working,linear,1787.12,4.26,1261.65,0.0,other days
+2026-07-22,summer,working,linear,1245.21,2.81,1359.39,0.5,other days
+2026-07-23,summer,working,linear,747.11,1.57,1144.67,1.5,other days
+2026-07-24,summer,working,linear,672.34,1.59,42.16,0.5,other days
+2026-07-25,summer,off,linear,711.14,1.75,961.7,1.0,other days
+2026-07-26,summer,off,linear,1015.39,2.93,1916.74,2.0,other days
+2026-07-27,summer,working,linear,1222.86,3.44,1970.46,2.0,other days
+2026-07-28,summer,working,linear,2379.7,6.67,4083.33,0.0,other days
+2026-07-29,summer,working,linear,362.93,1.02,197.84,2.0,other days
+2026-07-30,summer,working,linear,465.11,1.08,258.61,2.0,other days
+2026-07-31,summer,working,linear,1103.74,2.64,1297.81,2.5,other days
+2026-08-01,summer,off,linear,1521.44,3.63,3531.23,0.5,other days
+2026-08-02,summer,off,linear,1044.37,2.78,2132.55,0.5,other days
+2026-08-03,summer,working,linear,2466.41,7.23,4124.37,1.0,other days
+2026-08-04,summer,working,linear,1101.3,3.22,2382.93,0.0,other days
+2026-08-05,summer,working,linear,724.75,1.96,1142.33,2.0,other days
+2026-08-06,summer,working,linear,874.24,2.21,883.76,3.0,around the breaks
+2026-08-07,summer,working,linear,1488.38,3.74,2119.02,2.0,around the breaks
+2026-08-08,summer,off,linear,1492.23,4.05,2467.95,1.0,around the breaks
+2026-08-09,summer,off,linear,1640.87,5.12,3474.17,2.0,around the breaks
+2026-08-10,summer,working,linear,1770.22,4.99,4208.49,2.0,around the breaks
+2026-08-11,summer,off,linear,2715.65,9.58,4978.45,1.5,around the breaks
+2026-08-12,summer,working,linear,1030.08,3.68,643.09,0.5,around the breaks
+2026-08-13,summer,off,linear,1793.87,5.96,2465.42,0.0,around the breaks
+2026-08-14,summer,off,linear,1531.05,4.85,1830.91,1.0,around the breaks
+2026-08-15,summer,off,linear,1142.88,3.97,2242.18,0.5,around the breaks
+2026-08-16,summer,off,linear,1607.04,5.82,1469.89,3.5,around the breaks
+2026-08-17,summer,working,linear,746.24,2.5,406.56,0.0,around the breaks
+2026-08-18,summer,working,linear,928.26,2.42,1396.57,0.5,around the breaks
+2026-08-19,summer,working,linear,1216.59,3.06,1471.06,0.0,around the breaks
+2026-08-20,summer,working,linear,1173.72,2.89,2035.21,0.0,around the breaks
+2026-08-21,summer,working,linear,1028.1,2.75,800.59,0.5,other days
+2026-08-22,summer,off,linear,507.82,1.55,423.55,0.0,other days
+2026-08-23,summer,off,linear,879.31,2.68,895.02,5.0,other days
+2026-08-24,summer,working,linear,1579.25,3.7,3060.19,0.0,other days
+2026-08-25,summer,working,linear,1395.78,3.24,2437.31,0.0,other days
+2026-08-26,summer,working,linear,1219.96,2.88,1156.04,1.5,other days
+2026-08-27,summer,working,linear,4514.02,12.07,4250.12,1.5,other days
+2026-08-28,summer,working,linear,2538.91,7.55,2304.38,2.0,other days
+2026-08-29,summer,off,linear,958.46,3.43,586.51,7.5,other days
+2026-08-30,summer,off,linear,2759.71,10.25,3213.14,0.5,other days
+2026-08-31,summer,working,linear,1849.93,5.23,3278.38,1.0,other days
+2026-09-01,autumn,working,linear,1790.1,5.06,4026.11,0.0,other days
+2026-09-02,autumn,working,linear,629.6,1.63,925.27,0.5,other days
+2026-09-03,autumn,working,linear,2195.45,5.97,2927.58,0.0,other days
+2026-09-04,autumn,working,linear,1394.74,4.46,1000.57,0.5,other days
+2026-09-05,autumn,off,linear,1568.3,5.51,2564.5,5.0,other days
+2026-09-06,autumn,off,linear,817.53,3.11,1405.86,0.5,other days
+2026-09-07,autumn,working,linear,3097.62,9.53,5185.38,4.0,other days
+2026-09-08,autumn,working,linear,2306.76,6.62,4643.17,2.5,other days
+2026-09-09,autumn,working,linear,637.3,1.85,1044.32,3.0,other days
+2026-09-10,autumn,working,linear,3056.92,10.3,3614.9,2.5,other days
+2026-09-11,autumn,working,linear,1330.65,4.31,2300.53,3.0,other days
+2026-09-12,autumn,off,linear,688.79,2.54,488.56,4.5,other days
+2026-09-13,autumn,off,linear,1316.2,4.82,1624.99,1.5,other days
+2026-09-14,autumn,working,linear,423.5,1.23,983.32,0.0,other days
+2026-09-15,autumn,working,linear,538.08,1.66,853.51,1.0,other days
+2026-09-16,autumn,working,linear,1840.53,5.88,2471.74,4.0,other days
+2026-09-17,autumn,working,linear,868.11,2.85,520.2,1.5,other days
+2026-09-18,autumn,working,linear,490.02,1.75,63.21,0.5,other days
+2026-09-19,autumn,off,linear,751.58,2.89,522.12,0.0,other days
+2026-09-20,autumn,off,linear,950.21,3.66,957.26,0.5,other days
+2026-09-21,autumn,off,linear,623.66,2.39,633.12,1.0,other days
+2026-09-22,autumn,off,linear,1408.68,4.5,1657.11,2.0,other days
+2026-09-23,autumn,off,linear,745.35,2.89,170.4,0.5,other days
+2026-09-24,autumn,working,linear,534.11,1.73,461.42,1.5,other days
+2026-09-25,autumn,working,linear,1376.33,4.12,4029.45,0.5,other days
+2026-09-26,autumn,off,linear,442.03,1.71,425.19,0.0,other days
+2026-09-27,autumn,off,linear,1162.36,4.71,1626.97,0.5,other days
+2026-09-28,autumn,working,linear,900.05,2.97,931.53,1.5,other days
+2026-09-29,autumn,working,linear,1721.6,5.68,2491.46,6.5,other days
+2026-09-30,autumn,working,linear,2366.74,8.23,3507.73,1.0,other days
+2026-10-01,autumn,working,linear,666.77,1.97,1472.41,1.0,other days
+2026-10-02,autumn,working,linear,338.51,1.24,43.44,1.5,other days
+2026-10-03,autumn,off,linear,483.14,1.9,583.98,5.5,other days
+2026-10-04,autumn,off,linear,562.92,2.41,12.15,0.0,other days
+2026-10-05,autumn,working,linear,540.8,2.02,819.81,0.5,other days
+2026-10-06,autumn,working,linear,358.51,1.22,478.45,0.5,other days
+2026-10-07,autumn,working,linear,500.88,1.83,577.53,0.5,other days
+2026-10-08,autumn,working,linear,373.96,1.34,358.79,4.5,other days
+2026-10-09,autumn,working,linear,655.99,2.24,1332.02,3.0,other days
+2026-10-10,autumn,off,linear,781.35,3.07,619.03,7.0,other days
+2026-10-11,autumn,off,linear,1459.51,5.94,1559.23,1.0,other days
+2026-10-12,autumn,off,linear,1066.39,4.12,690.81,1.0,other days
+2026-10-13,autumn,working,linear,781.93,2.83,1550.64,3.0,other days
+2026-10-14,autumn,working,linear,1194.34,3.75,4116.76,2.0,other days
+2026-10-15,autumn,working,linear,305.91,1.09,267.02,2.5,other days
+2026-10-16,autumn,working,linear,518.07,1.81,1419.15,0.0,other days
+2026-10-17,autumn,off,linear,936.32,3.6,1212.71,6.5,other days
+2026-10-18,autumn,off,linear,660.4,2.69,139.18,0.5,other days
+2026-10-19,autumn,working,linear,1371.45,4.7,1644.86,1.5,other days
+2026-10-20,autumn,working,linear,355.24,1.24,25.17,1.0,other days
+2026-10-21,autumn,working,linear,834.53,2.77,1303.47,1.5,other days
+2026-10-22,autumn,working,linear,704.19,2.53,1127.74,5.0,other days
+2026-10-23,autumn,working,linear,562.92,2.23,322.32,5.0,other days
+2026-10-24,autumn,off,linear,800.82,3.33,398.88,0.5,other days
+2026-10-25,autumn,off,linear,814.8,3.27,353.59,0.5,other days
+2026-10-26,autumn,working,linear,443.51,1.56,582.42,2.5,other days
+2026-10-27,autumn,working,linear,1266.9,4.36,1678.97,6.0,other days
+2026-10-28,autumn,working,linear,890.04,3.18,1374.92,0.5,other days
+2026-10-29,autumn,working,linear,710.83,2.56,1411.79,0.5,other days
+2026-10-30,autumn,working,linear,493.64,1.75,269.5,4.0,other days
+2026-10-31,autumn,off,linear,534.36,2.11,320.78,6.5,other days
+2026-11-01,autumn,off,linear,747.85,3.17,384.36,0.0,other days
+2026-11-02,autumn,working,linear,746.89,2.51,1143.52,0.5,other days
+2026-11-03,autumn,off,linear,1390.1,5.04,1981.6,0.0,other days
+2026-11-04,autumn,working,linear,338.4,1.15,269.79,0.5,other days
+2026-11-05,autumn,working,linear,842.95,2.97,878.52,0.5,other days
+2026-11-06,autumn,working,linear,776.13,2.63,1651.63,0.5,other days
+2026-11-07,autumn,off,linear,941.62,3.82,1576.07,1.0,other days
+2026-11-08,autumn,off,linear,509.2,2.03,478.34,0.0,other days
+2026-11-09,autumn,working,linear,624.14,2.15,166.23,0.0,other days
+2026-11-10,autumn,working,linear,402.93,1.3,231.95,0.0,other days
+2026-11-11,autumn,working,linear,1329.82,4.07,1948.23,8.0,other days
+2026-11-12,autumn,working,linear,1882.69,6.13,2149.24,0.5,other days
+2026-11-13,autumn,working,linear,1158.33,3.96,928.68,0.0,other days
+2026-11-14,autumn,off,linear,516.94,1.97,424.05,0.0,other days
+2026-11-15,autumn,off,linear,1016.63,3.62,726.68,0.0,other days
+2026-11-16,autumn,working,linear,610.44,2.2,36.31,0.5,other days
+2026-11-17,autumn,working,linear,589.53,1.75,590.56,0.5,other days
+2026-11-18,autumn,working,linear,684.98,2.34,370.56,6.0,other days
+2026-11-19,autumn,working,linear,1438.03,4.98,1933.12,0.0,other days
+2026-11-20,autumn,working,linear,475.85,1.55,287.53,0.5,other days
+2026-11-21,autumn,off,linear,447.46,1.5,1138.36,0.5,other days
+2026-11-22,autumn,off,linear,563.55,1.98,798.04,1.0,other days
+2026-11-23,autumn,off,linear,388.44,1.26,535.85,0.0,other days
+2026-11-24,autumn,working,linear,1121.34,3.26,94.75,7.0,other days
+2026-11-25,autumn,working,linear,907.92,2.7,1645.54,0.5,other days
+2026-11-26,autumn,working,linear,539.33,1.6,85.88,0.0,other days
+2026-11-27,autumn,working,linear,1148.94,3.66,1433.1,0.0,other days
+2026-11-28,autumn,off,linear,1115.33,3.73,1173.82,0.5,other days
+2026-11-29,autumn,off,linear,566.77,1.98,1048.93,0.5,other days
+2026-11-30,autumn,working,linear,739.19,2.27,511.49,0.0,other days
+2025-12-01,winter,working,lightgbm,877.05,2.85,1500.99,9.0,other days
+2025-12-02,winter,working,lightgbm,644.33,1.99,725.03,0.5,other days
+2025-12-03,winter,working,lightgbm,1549.0,4.3,2685.13,9.0,other days
+2025-12-04,winter,working,lightgbm,1290.0,3.68,1795.52,1.0,other days
+2025-12-05,winter,working,lightgbm,1748.28,4.85,445.99,0.5,other days
+2025-12-06,winter,off,lightgbm,991.57,2.97,1110.36,0.5,other days
+2025-12-07,winter,off,lightgbm,527.93,1.65,1487.82,0.0,other days
+2025-12-08,winter,working,lightgbm,1085.18,3.02,1933.66,1.0,other days
+2025-12-09,winter,working,lightgbm,706.11,2.07,546.92,8.0,other days
+2025-12-10,winter,working,lightgbm,810.84,2.3,942.19,0.0,other days
+2025-12-11,winter,working,lightgbm,1035.36,2.99,687.88,0.5,other days
+2025-12-12,winter,working,lightgbm,633.48,1.74,918.3,0.0,other days
+2025-12-13,winter,off,lightgbm,1865.89,5.48,1541.3,0.0,other days
+2025-12-14,winter,off,lightgbm,2488.3,7.2,2311.64,8.5,other days
+2025-12-15,winter,working,lightgbm,405.73,1.18,529.41,0.5,other days
+2025-12-16,winter,working,lightgbm,890.88,2.58,60.32,0.5,other days
+2025-12-17,winter,working,lightgbm,682.66,1.94,779.38,0.0,other days
+2025-12-18,winter,working,lightgbm,500.31,1.38,300.14,0.5,other days
+2025-12-19,winter,working,lightgbm,549.11,1.53,301.75,0.0,other days
+2025-12-20,winter,off,lightgbm,1786.72,5.27,1293.45,1.5,other days
+2025-12-21,winter,off,lightgbm,548.01,1.87,296.59,1.5,other days
+2025-12-22,winter,working,lightgbm,1786.24,5.22,1824.87,1.5,other days
+2025-12-23,winter,working,lightgbm,817.4,2.26,1472.31,0.0,other days
+2025-12-24,winter,working,lightgbm,711.48,1.88,611.71,0.0,around the breaks
+2025-12-25,winter,working,lightgbm,1097.66,3.17,845.58,0.5,around the breaks
+2025-12-26,winter,working,lightgbm,2061.02,5.99,2451.4,0.0,around the breaks
+2025-12-27,winter,off,lightgbm,872.7,2.43,1528.67,1.5,around the breaks
+2025-12-28,winter,off,lightgbm,943.6,3.0,701.12,0.5,around the breaks
+2025-12-29,winter,off,lightgbm,617.55,2.07,363.84,0.0,around the breaks
+2025-12-30,winter,off,lightgbm,1352.53,4.86,1151.12,10.5,around the breaks
+2025-12-31,winter,off,lightgbm,741.68,2.74,220.98,0.5,around the breaks
+2026-01-01,winter,off,lightgbm,2173.63,8.35,2160.93,1.0,around the breaks
+2026-01-02,winter,off,lightgbm,1305.75,4.47,1173.93,1.0,around the breaks
+2026-01-03,winter,off,lightgbm,1242.61,4.0,1358.76,12.0,around the breaks
+2026-01-04,winter,off,lightgbm,789.49,2.68,905.36,0.5,around the breaks
+2026-01-05,winter,working,lightgbm,858.16,2.49,1040.94,1.0,around the breaks
+2026-01-06,winter,working,lightgbm,945.96,2.61,733.86,0.5,around the breaks
+2026-01-07,winter,working,lightgbm,1817.6,4.22,3372.18,0.0,around the breaks
+2026-01-08,winter,working,lightgbm,2481.81,6.16,2137.49,0.5,around the breaks
+2026-01-09,winter,working,lightgbm,1642.58,4.21,2831.92,9.5,other days
+2026-01-10,winter,off,lightgbm,1077.86,3.29,349.73,0.0,other days
+2026-01-11,winter,off,lightgbm,1450.93,5.04,729.02,0.0,other days
+2026-01-12,winter,off,lightgbm,1908.46,5.31,3329.95,0.5,other days
+2026-01-13,winter,working,lightgbm,1861.91,4.84,3582.72,0.0,other days
+2026-01-14,winter,working,lightgbm,1221.61,3.2,1568.86,1.0,other days
+2026-01-15,winter,working,lightgbm,918.17,2.48,614.05,0.0,other days
+2026-01-16,winter,working,lightgbm,838.67,2.47,469.24,0.5,other days
+2026-01-17,winter,off,lightgbm,394.56,1.25,1047.5,1.0,other days
+2026-01-18,winter,off,lightgbm,728.74,2.3,1812.76,0.5,other days
+2026-01-19,winter,working,lightgbm,1059.87,3.27,168.11,0.0,other days
+2026-01-20,winter,working,lightgbm,853.64,2.12,1889.4,0.0,other days
+2026-01-21,winter,working,lightgbm,1869.63,4.58,4271.06,8.5,other days
+2026-01-22,winter,working,lightgbm,1257.52,2.88,2560.67,0.0,other days
+2026-01-23,winter,working,lightgbm,1882.07,4.44,3982.86,0.0,other days
+2026-01-24,winter,off,lightgbm,1502.09,4.1,2167.51,11.5,other days
+2026-01-25,winter,off,lightgbm,1553.56,4.17,3426.46,0.5,other days
+2026-01-26,winter,working,lightgbm,2245.13,5.2,4460.85,0.5,other days
+2026-01-27,winter,working,lightgbm,647.81,1.56,2451.94,0.0,other days
+2026-01-28,winter,working,lightgbm,1031.05,2.47,1078.88,0.5,other days
+2026-01-29,winter,working,lightgbm,785.93,2.02,754.64,0.5,other days
+2026-01-30,winter,working,lightgbm,743.32,1.79,2081.41,1.0,other days
+2026-01-31,winter,off,lightgbm,966.45,2.56,1558.59,0.0,other days
+2026-02-01,winter,off,lightgbm,505.06,1.51,332.02,0.0,other days
+2026-02-02,winter,working,lightgbm,1002.07,2.84,811.99,0.0,other days
+2026-02-03,winter,working,lightgbm,815.39,2.11,351.54,0.5,other days
+2026-02-04,winter,working,lightgbm,1103.72,2.91,1230.64,0.0,other days
+2026-02-05,winter,working,lightgbm,838.9,2.33,1548.51,0.5,other days
+2026-02-06,winter,working,lightgbm,1318.31,3.81,810.33,0.0,other days
+2026-02-07,winter,off,lightgbm,1232.39,3.13,2611.76,1.0,other days
+2026-02-08,winter,off,lightgbm,5553.29,12.83,7152.16,0.5,other days
+2026-02-09,winter,working,lightgbm,1819.55,4.41,3526.32,0.0,other days
+2026-02-10,winter,working,lightgbm,848.92,2.02,1772.6,0.0,other days
+2026-02-11,winter,off,lightgbm,800.18,2.17,1149.02,0.0,other days
+2026-02-12,winter,working,lightgbm,481.03,1.33,95.42,0.0,other days
+2026-02-13,winter,working,lightgbm,903.36,2.41,1115.84,0.0,other days
+2026-02-14,winter,off,lightgbm,536.22,1.65,1109.8,0.5,other days
+2026-02-15,winter,off,lightgbm,1650.43,5.85,2221.25,0.5,other days
+2026-02-16,winter,working,lightgbm,2336.73,7.58,2481.47,1.0,other days
+2026-02-17,winter,working,lightgbm,1255.93,3.82,428.11,0.0,other days
+2026-02-18,winter,working,lightgbm,863.03,2.49,199.44,0.0,other days
+2026-02-19,winter,working,lightgbm,552.2,1.48,719.89,0.0,other days
+2026-02-20,winter,working,lightgbm,2231.55,5.83,1097.07,0.0,other days
+2026-02-21,winter,off,lightgbm,850.38,2.79,73.65,0.0,other days
+2026-02-22,winter,off,lightgbm,1959.81,6.94,2007.95,0.5,other days
+2026-02-23,winter,off,lightgbm,1856.75,6.84,2436.79,0.0,other days
+2026-02-24,winter,working,lightgbm,1945.58,6.79,1602.59,0.5,other days
+2026-02-25,winter,working,lightgbm,573.65,1.75,703.01,1.0,other days
+2026-02-26,winter,working,lightgbm,693.17,1.99,31.36,0.5,other days
+2026-02-27,winter,working,lightgbm,1387.12,4.36,1118.03,1.0,other days
+2026-02-28,winter,off,lightgbm,1110.6,4.14,1466.22,9.5,other days
+2026-03-01,spring,off,lightgbm,671.4,2.57,741.39,0.5,other days
+2026-03-02,spring,working,lightgbm,2104.93,6.42,1811.1,9.0,other days
+2026-03-03,spring,working,lightgbm,800.93,2.41,1495.61,1.0,other days
+2026-03-04,spring,working,lightgbm,1274.5,3.88,217.11,1.0,other days
+2026-03-05,spring,working,lightgbm,1340.23,3.97,2487.4,0.5,other days
+2026-03-06,spring,working,lightgbm,1525.15,4.6,2001.08,0.0,other days
+2026-03-07,spring,off,lightgbm,577.05,2.05,3.86,0.5,other days
+2026-03-08,spring,off,lightgbm,1033.0,3.35,2391.21,0.5,other days
+2026-03-09,spring,working,lightgbm,2935.21,8.5,4025.65,0.0,other days
+2026-03-10,spring,working,lightgbm,2504.45,6.61,3529.38,0.0,other days
+2026-03-11,spring,working,lightgbm,1054.38,3.06,489.63,0.5,other days
+2026-03-12,spring,working,lightgbm,1712.9,4.89,2832.01,9.0,other days
+2026-03-13,spring,working,lightgbm,908.93,2.56,445.23,0.5,other days
+2026-03-14,spring,off,lightgbm,553.35,1.85,148.44,0.5,other days
+2026-03-15,spring,off,lightgbm,625.09,2.24,1049.28,0.5,other days
+2026-03-16,spring,working,lightgbm,1068.88,3.23,1711.21,0.5,other days
+2026-03-17,spring,working,lightgbm,582.77,1.86,115.42,1.0,other days
+2026-03-18,spring,working,lightgbm,1436.24,4.51,2508.48,0.0,other days
+2026-03-19,spring,working,lightgbm,451.08,1.49,999.66,0.5,other days
+2026-03-20,spring,off,lightgbm,964.57,3.17,2227.76,9.0,other days
+2026-03-21,spring,off,lightgbm,1139.56,4.12,594.1,0.5,other days
+2026-03-22,spring,off,lightgbm,493.82,1.82,169.33,0.0,other days
+2026-03-23,spring,working,lightgbm,641.5,2.22,655.68,0.5,other days
+2026-03-24,spring,working,lightgbm,1338.48,4.31,1936.91,0.0,other days
+2026-03-25,spring,working,lightgbm,973.51,2.99,706.23,0.5,other days
+2026-03-26,spring,working,lightgbm,544.9,1.65,772.45,0.5,other days
+2026-03-27,spring,working,lightgbm,1092.12,3.6,1003.97,9.0,other days
+2026-03-28,spring,off,lightgbm,574.89,2.24,610.87,0.5,other days
+2026-03-29,spring,off,lightgbm,935.8,3.92,981.38,0.5,other days
+2026-03-30,spring,working,lightgbm,877.03,3.23,917.74,9.5,other days
+2026-03-31,spring,working,lightgbm,677.88,2.56,87.91,1.0,other days
+2026-04-01,spring,working,lightgbm,897.97,3.0,56.83,0.0,other days
+2026-04-02,spring,working,lightgbm,1495.23,5.04,1967.75,9.0,other days
+2026-04-03,spring,working,lightgbm,931.99,3.27,598.58,7.5,other days
+2026-04-04,spring,off,lightgbm,1184.26,4.18,1521.41,1.0,other days
+2026-04-05,spring,off,lightgbm,592.5,2.46,873.96,0.5,other days
+2026-04-06,spring,working,lightgbm,512.63,1.93,1077.0,3.0,other days
+2026-04-07,spring,working,lightgbm,1058.33,3.72,643.14,0.5,other days
+2026-04-08,spring,working,lightgbm,547.08,1.99,52.12,0.5,other days
+2026-04-09,spring,working,lightgbm,424.3,1.59,80.96,0.0,other days
+2026-04-10,spring,working,lightgbm,673.0,2.33,322.46,1.0,other days
+2026-04-11,spring,off,lightgbm,378.84,1.56,372.61,5.0,other days
+2026-04-12,spring,off,lightgbm,444.53,1.88,1124.68,0.5,other days
+2026-04-13,spring,working,lightgbm,500.96,1.92,619.44,1.0,other days
+2026-04-14,spring,working,lightgbm,569.31,2.0,915.93,7.0,other days
+2026-04-15,spring,working,lightgbm,341.26,1.25,186.63,0.5,other days
+2026-04-16,spring,working,lightgbm,450.55,1.6,629.16,0.5,other days
+2026-04-17,spring,working,lightgbm,424.03,1.59,371.97,1.0,other days
+2026-04-18,spring,off,lightgbm,376.6,1.55,356.83,0.0,other days
+2026-04-19,spring,off,lightgbm,500.36,2.04,854.02,0.5,other days
+2026-04-20,spring,working,lightgbm,606.71,2.11,1194.71,0.5,other days
+2026-04-21,spring,working,lightgbm,872.45,3.16,1411.96,0.5,other days
+2026-04-22,spring,working,lightgbm,269.45,1.01,312.95,0.5,other days
+2026-04-23,spring,working,lightgbm,400.76,1.43,306.72,0.5,other days
+2026-04-24,spring,working,lightgbm,677.53,2.45,1320.95,1.0,other days
+2026-04-25,spring,off,lightgbm,256.2,1.04,355.99,1.0,other days
+2026-04-26,spring,off,lightgbm,432.57,1.79,616.69,0.0,other days
+2026-04-27,spring,working,lightgbm,912.72,3.28,911.69,0.0,other days
+2026-04-28,spring,working,lightgbm,358.58,1.31,433.8,0.5,other days
+2026-04-29,spring,off,lightgbm,1222.78,4.88,1021.53,0.5,other days
+2026-04-30,spring,working,lightgbm,593.27,2.24,250.51,7.5,other days
+2026-05-01,spring,working,lightgbm,1089.97,3.95,2313.76,2.0,other days
+2026-05-02,spring,off,lightgbm,606.33,2.64,5.27,0.0,other days
+2026-05-03,spring,off,lightgbm,482.34,2.26,237.72,0.0,other days
+2026-05-04,spring,off,lightgbm,561.73,2.47,487.61,7.5,other days
+2026-05-05,spring,off,lightgbm,469.92,2.2,100.46,0.5,other days
+2026-05-06,spring,off,lightgbm,493.02,2.17,62.07,0.0,other days
+2026-05-07,spring,working,lightgbm,777.13,2.81,937.66,4.5,other days
+2026-05-08,spring,working,lightgbm,1469.09,5.12,2554.04,0.0,other days
+2026-05-09,spring,off,lightgbm,270.95,1.17,32.69,0.5,other days
+2026-05-10,spring,off,lightgbm,247.79,1.1,5.11,0.5,other days
+2026-05-11,spring,working,lightgbm,524.72,2.02,630.93,0.0,other days
+2026-05-12,spring,working,lightgbm,1010.14,3.43,1893.88,0.0,other days
+2026-05-13,spring,working,lightgbm,1180.28,3.82,2782.28,3.0,other days
+2026-05-14,spring,working,lightgbm,430.89,1.54,51.29,0.5,other days
+2026-05-15,spring,working,lightgbm,547.06,1.96,703.25,0.5,other days
+2026-05-16,spring,off,lightgbm,235.6,0.96,213.88,0.5,other days
+2026-05-17,spring,off,lightgbm,551.36,2.18,131.59,0.5,other days
+2026-05-18,spring,working,lightgbm,564.86,1.97,1581.05,2.5,other days
+2026-05-19,spring,working,lightgbm,482.84,1.66,201.42,2.0,other days
+2026-05-20,spring,working,lightgbm,1133.67,3.45,1988.96,3.0,other days
+2026-05-21,spring,working,lightgbm,885.88,2.96,287.33,1.0,other days
+2026-05-22,spring,working,lightgbm,975.33,3.43,1531.23,3.5,other days
+2026-05-23,spring,off,lightgbm,580.23,2.41,69.11,0.5,other days
+2026-05-24,spring,off,lightgbm,460.14,1.92,486.43,0.0,other days
+2026-05-25,spring,working,lightgbm,473.67,1.71,277.7,0.0,other days
+2026-05-26,spring,working,lightgbm,388.79,1.35,489.71,0.5,other days
+2026-05-27,spring,working,lightgbm,1033.13,3.25,2957.82,1.0,other days
+2026-05-28,spring,working,lightgbm,397.88,1.34,103.85,0.5,other days
+2026-05-29,spring,working,lightgbm,450.1,1.44,264.39,0.0,other days
+2026-05-30,spring,off,lightgbm,510.26,2.06,548.14,0.5,other days
+2026-05-31,spring,off,lightgbm,739.82,2.72,1795.36,0.5,other days
+2026-06-01,summer,working,lightgbm,1176.49,3.37,5129.34,0.0,other days
+2026-06-02,summer,working,lightgbm,939.63,3.09,1838.55,1.0,other days
+2026-06-03,summer,working,lightgbm,1691.78,5.8,2614.45,3.5,other days
+2026-06-04,summer,working,lightgbm,1295.12,4.72,1192.93,2.5,other days
+2026-06-05,summer,working,lightgbm,937.5,3.49,1303.87,3.0,other days
+2026-06-06,summer,off,lightgbm,695.17,2.83,751.48,0.0,other days
+2026-06-07,summer,off,lightgbm,978.91,4.1,656.22,0.5,other days
+2026-06-08,summer,working,lightgbm,1274.56,4.28,2792.25,0.5,other days
+2026-06-09,summer,working,lightgbm,1787.4,6.08,3508.23,1.0,other days
+2026-06-10,summer,working,lightgbm,706.69,2.54,897.42,1.0,other days
+2026-06-11,summer,working,lightgbm,722.25,2.69,1029.94,0.0,other days
+2026-06-12,summer,working,lightgbm,558.15,1.8,1924.01,1.5,other days
+2026-06-13,summer,off,lightgbm,532.12,1.99,746.23,0.0,other days
+2026-06-14,summer,off,lightgbm,574.03,2.27,575.86,0.5,other days
+2026-06-15,summer,working,lightgbm,1952.92,6.68,3573.53,3.0,other days
+2026-06-16,summer,working,lightgbm,1515.68,5.26,1650.98,2.0,other days
+2026-06-17,summer,working,lightgbm,652.3,2.32,224.34,2.5,other days
+2026-06-18,summer,working,lightgbm,961.18,3.07,840.18,1.5,other days
+2026-06-19,summer,working,lightgbm,837.9,2.4,2119.71,2.5,other days
+2026-06-20,summer,off,lightgbm,496.38,1.84,666.34,1.5,other days
+2026-06-21,summer,off,lightgbm,424.11,1.64,386.88,0.0,other days
+2026-06-22,summer,working,lightgbm,831.58,2.81,2155.78,2.5,other days
+2026-06-23,summer,working,lightgbm,1485.59,4.86,2769.7,2.5,other days
+2026-06-24,summer,working,lightgbm,852.69,2.97,526.44,5.0,other days
+2026-06-25,summer,working,lightgbm,908.05,2.96,1773.97,1.0,other days
+2026-06-26,summer,working,lightgbm,2261.68,7.22,4579.35,0.5,other days
+2026-06-27,summer,off,lightgbm,1225.92,4.63,1651.22,0.0,other days
+2026-06-28,summer,off,lightgbm,975.35,3.69,1349.87,0.5,other days
+2026-06-29,summer,working,lightgbm,1500.47,4.88,1763.43,0.5,other days
+2026-06-30,summer,working,lightgbm,1527.77,4.47,2761.67,4.0,other days
+2026-07-01,summer,working,lightgbm,617.56,2.03,373.71,2.0,other days
+2026-07-02,summer,working,lightgbm,943.9,3.04,1278.38,5.5,other days
+2026-07-03,summer,working,lightgbm,741.01,2.44,2151.72,0.0,other days
+2026-07-04,summer,off,lightgbm,532.83,2.0,193.77,6.0,other days
+2026-07-05,summer,off,lightgbm,402.91,1.57,428.14,1.5,other days
+2026-07-06,summer,working,lightgbm,319.7,1.07,220.1,3.0,other days
+2026-07-07,summer,working,lightgbm,1024.52,3.18,2510.97,2.0,other days
+2026-07-08,summer,working,lightgbm,597.6,1.9,564.89,1.0,other days
+2026-07-09,summer,working,lightgbm,650.7,1.89,816.47,0.0,other days
+2026-07-10,summer,working,lightgbm,727.26,2.03,234.01,0.5,other days
+2026-07-11,summer,off,lightgbm,718.41,2.31,287.4,1.0,other days
+2026-07-12,summer,off,lightgbm,652.59,2.13,143.69,7.0,other days
+2026-07-13,summer,working,lightgbm,993.64,2.57,573.24,5.0,other days
+2026-07-14,summer,working,lightgbm,575.77,1.51,359.35,0.0,other days
+2026-07-15,summer,working,lightgbm,695.91,2.01,24.15,1.0,other days
+2026-07-16,summer,working,lightgbm,796.65,1.88,545.54,0.5,other days
+2026-07-17,summer,working,lightgbm,1229.4,3.09,2713.11,0.0,other days
+2026-07-18,summer,off,lightgbm,2045.51,5.9,4013.37,3.0,other days
+2026-07-19,summer,off,lightgbm,611.72,1.83,306.43,4.0,other days
+2026-07-20,summer,off,lightgbm,1807.62,4.62,2176.26,2.0,other days
+2026-07-21,summer,working,lightgbm,1289.78,3.35,412.06,0.0,other days
+2026-07-22,summer,working,lightgbm,1557.21,3.42,2717.67,0.5,other days
+2026-07-23,summer,working,lightgbm,1657.97,3.54,3083.74,1.5,other days
+2026-07-24,summer,working,lightgbm,1206.69,2.91,1430.23,1.0,other days
+2026-07-25,summer,off,lightgbm,2054.14,5.06,4023.98,1.0,other days
+2026-07-26,summer,off,lightgbm,1439.62,4.07,725.82,3.0,other days
+2026-07-27,summer,working,lightgbm,1216.24,3.64,2526.86,0.5,other days
+2026-07-28,summer,working,lightgbm,2055.66,5.64,3886.23,1.0,other days
+2026-07-29,summer,working,lightgbm,985.55,2.76,1319.47,0.5,other days
+2026-07-30,summer,working,lightgbm,1156.29,2.94,1882.43,2.0,other days
+2026-07-31,summer,working,lightgbm,1551.88,3.89,2200.39,2.5,other days
+2026-08-01,summer,off,lightgbm,722.25,2.11,315.31,1.5,other days
+2026-08-02,summer,off,lightgbm,687.4,1.97,309.79,0.5,other days
+2026-08-03,summer,working,lightgbm,2496.67,7.21,4922.97,2.0,other days
+2026-08-04,summer,working,lightgbm,2043.56,5.8,4640.26,1.5,other days
+2026-08-05,summer,working,lightgbm,2102.05,5.42,4190.3,0.5,other days
+2026-08-06,summer,working,lightgbm,1867.67,4.82,2463.63,3.0,around the breaks
+2026-08-07,summer,working,lightgbm,636.38,1.57,703.9,2.5,around the breaks
+2026-08-08,summer,off,lightgbm,498.6,1.48,139.29,0.5,around the breaks
+2026-08-09,summer,off,lightgbm,1780.57,5.66,2907.37,3.0,around the breaks
+2026-08-10,summer,working,lightgbm,2841.16,8.17,6259.35,1.5,around the breaks
+2026-08-11,summer,off,lightgbm,2234.91,7.8,4906.32,1.5,around the breaks
+2026-08-12,summer,working,lightgbm,2469.77,8.56,3341.19,4.0,around the breaks
+2026-08-13,summer,off,lightgbm,885.16,3.36,341.47,2.0,around the breaks
+2026-08-14,summer,off,lightgbm,1292.75,4.57,1916.7,1.0,around the breaks
+2026-08-15,summer,off,lightgbm,843.53,2.98,1171.19,1.5,around the breaks
+2026-08-16,summer,off,lightgbm,2152.84,8.05,1954.87,4.0,around the breaks
+2026-08-17,summer,working,lightgbm,1087.17,3.87,198.96,1.5,around the breaks
+2026-08-18,summer,working,lightgbm,2490.51,6.19,5037.09,1.5,around the breaks
+2026-08-19,summer,working,lightgbm,1157.13,3.02,114.14,0.5,around the breaks
+2026-08-20,summer,working,lightgbm,641.14,1.59,654.15,0.5,around the breaks
+2026-08-21,summer,working,lightgbm,506.57,1.34,91.19,1.5,other days
+2026-08-22,summer,off,lightgbm,451.4,1.39,102.83,0.5,other days
+2026-08-23,summer,off,lightgbm,1262.08,3.83,1833.88,4.0,other days
+2026-08-24,summer,working,lightgbm,959.36,2.24,766.36,0.5,other days
+2026-08-25,summer,working,lightgbm,1678.87,3.89,1395.84,1.0,other days
+2026-08-26,summer,working,lightgbm,1349.03,3.26,437.21,1.0,other days
+2026-08-27,summer,working,lightgbm,4409.67,11.77,6209.19,1.5,other days
+2026-08-28,summer,working,lightgbm,2450.41,7.08,3617.67,2.0,other days
+2026-08-29,summer,off,lightgbm,811.99,2.84,852.27,0.5,other days
+2026-08-30,summer,off,lightgbm,2762.98,10.26,3043.94,3.0,other days
+2026-08-31,summer,working,lightgbm,3054.21,9.38,4718.64,0.5,other days
+2026-09-01,autumn,working,lightgbm,1713.48,4.87,4036.21,0.0,other days
+2026-09-02,autumn,working,lightgbm,1078.73,2.87,2388.93,1.0,other days
+2026-09-03,autumn,working,lightgbm,2452.86,6.88,2808.33,0.0,other days
+2026-09-04,autumn,working,lightgbm,1454.06,4.67,1736.81,0.5,other days
+2026-09-05,autumn,off,lightgbm,1441.45,5.04,3166.35,5.0,other days
+2026-09-06,autumn,off,lightgbm,730.84,2.82,786.28,0.5,other days
+2026-09-07,autumn,working,lightgbm,4234.42,13.21,6833.41,4.5,other days
+2026-09-08,autumn,working,lightgbm,2925.46,8.5,4262.09,2.0,other days
+2026-09-09,autumn,working,lightgbm,1764.06,5.0,3286.72,3.0,other days
+2026-09-10,autumn,working,lightgbm,1892.89,6.5,2431.9,2.0,other days
+2026-09-11,autumn,working,lightgbm,1859.71,6.41,2665.57,0.0,other days
+2026-09-12,autumn,off,lightgbm,336.76,1.28,244.65,0.5,other days
+2026-09-13,autumn,off,lightgbm,606.39,2.23,673.0,2.0,other days
+2026-09-14,autumn,working,lightgbm,707.23,2.25,60.54,0.0,other days
+2026-09-15,autumn,working,lightgbm,769.56,2.4,1752.13,1.5,other days
+2026-09-16,autumn,working,lightgbm,2245.96,7.26,3626.05,0.5,other days
+2026-09-17,autumn,working,lightgbm,741.12,2.57,1424.41,0.0,other days
+2026-09-18,autumn,working,lightgbm,404.01,1.33,292.69,2.0,other days
+2026-09-19,autumn,off,lightgbm,487.75,1.9,831.41,0.0,other days
+2026-09-20,autumn,off,lightgbm,427.86,1.77,261.2,0.0,other days
+2026-09-21,autumn,off,lightgbm,764.04,2.76,607.23,3.0,other days
+2026-09-22,autumn,off,lightgbm,1658.7,5.63,1766.2,3.5,other days
+2026-09-23,autumn,off,lightgbm,520.13,2.06,98.3,0.5,other days
+2026-09-24,autumn,working,lightgbm,482.12,1.57,730.9,2.0,other days
+2026-09-25,autumn,working,lightgbm,1468.09,4.36,3874.45,1.5,other days
+2026-09-26,autumn,off,lightgbm,679.54,2.69,873.65,0.0,other days
+2026-09-27,autumn,off,lightgbm,818.1,3.44,773.7,0.0,other days
+2026-09-28,autumn,working,lightgbm,594.0,2.16,14.51,3.0,other days
+2026-09-29,autumn,working,lightgbm,736.02,2.53,553.48,5.0,other days
+2026-09-30,autumn,working,lightgbm,617.75,2.3,922.57,3.5,other days
+2026-10-01,autumn,working,lightgbm,851.24,2.75,840.15,0.0,other days
+2026-10-02,autumn,working,lightgbm,546.18,1.81,1063.49,5.0,other days
+2026-10-03,autumn,off,lightgbm,284.38,1.09,33.21,5.5,other days
+2026-10-04,autumn,off,lightgbm,362.12,1.51,2.96,0.5,other days
+2026-10-05,autumn,working,lightgbm,316.13,1.14,374.65,1.0,other days
+2026-10-06,autumn,working,lightgbm,353.09,1.28,125.86,2.0,other days
+2026-10-07,autumn,working,lightgbm,505.77,1.75,758.77,1.5,other days
+2026-10-08,autumn,working,lightgbm,384.5,1.42,143.45,0.5,other days
+2026-10-09,autumn,working,lightgbm,596.92,2.23,445.46,2.5,other days
+2026-10-10,autumn,off,lightgbm,290.61,1.2,213.45,0.5,other days
+2026-10-11,autumn,off,lightgbm,527.9,2.07,395.22,0.0,other days
+2026-10-12,autumn,off,lightgbm,717.65,2.65,336.41,0.0,other days
+2026-10-13,autumn,working,lightgbm,756.46,2.46,1769.25,2.0,other days
+2026-10-14,autumn,working,lightgbm,1004.14,3.26,2580.02,0.5,other days
+2026-10-15,autumn,working,lightgbm,542.88,1.89,872.77,0.0,other days
+2026-10-16,autumn,working,lightgbm,632.36,2.2,664.0,0.0,other days
+2026-10-17,autumn,off,lightgbm,635.64,2.52,634.24,0.5,other days
+2026-10-18,autumn,off,lightgbm,367.27,1.56,485.0,0.5,other days
+2026-10-19,autumn,working,lightgbm,684.45,2.45,223.66,0.5,other days
+2026-10-20,autumn,working,lightgbm,307.85,1.01,27.56,1.0,other days
+2026-10-21,autumn,working,lightgbm,860.98,2.72,1942.05,1.0,other days
+2026-10-22,autumn,working,lightgbm,665.02,2.38,166.15,1.5,other days
+2026-10-23,autumn,working,lightgbm,1423.24,5.2,1457.54,0.5,other days
+2026-10-24,autumn,off,lightgbm,682.11,2.73,393.69,6.0,other days
+2026-10-25,autumn,off,lightgbm,428.42,1.71,679.56,0.0,other days
+2026-10-26,autumn,working,lightgbm,413.39,1.46,246.61,5.0,other days
+2026-10-27,autumn,working,lightgbm,880.91,2.95,1388.85,5.5,other days
+2026-10-28,autumn,working,lightgbm,1565.96,5.59,1800.19,1.5,other days
+2026-10-29,autumn,working,lightgbm,527.78,1.97,592.1,0.5,other days
+2026-10-30,autumn,working,lightgbm,347.59,1.23,609.62,6.5,other days
+2026-10-31,autumn,off,lightgbm,454.68,1.83,642.22,7.0,other days
+2026-11-01,autumn,off,lightgbm,606.68,2.59,403.7,0.0,other days
+2026-11-02,autumn,working,lightgbm,758.45,2.66,1550.05,1.0,other days
+2026-11-03,autumn,off,lightgbm,303.62,1.13,453.18,1.0,other days
+2026-11-04,autumn,working,lightgbm,667.1,2.33,1230.24,1.0,other days
+2026-11-05,autumn,working,lightgbm,710.21,2.38,1416.91,0.0,other days
+2026-11-06,autumn,working,lightgbm,838.53,2.96,1048.61,2.5,other days
+2026-11-07,autumn,off,lightgbm,856.69,3.49,1020.53,1.0,other days
+2026-11-08,autumn,off,lightgbm,253.94,1.05,192.81,1.0,other days
+2026-11-09,autumn,working,lightgbm,1333.42,4.07,1815.35,7.0,other days
+2026-11-10,autumn,working,lightgbm,2376.44,7.1,3065.42,0.5,other days
+2026-11-11,autumn,working,lightgbm,885.42,2.75,1568.43,8.5,other days
+2026-11-12,autumn,working,lightgbm,856.41,2.91,515.08,9.5,other days
+2026-11-13,autumn,working,lightgbm,615.41,2.22,151.95,0.5,other days
+2026-11-14,autumn,off,lightgbm,407.8,1.57,496.99,0.0,other days
+2026-11-15,autumn,off,lightgbm,899.35,3.22,1297.04,0.0,other days
+2026-11-16,autumn,working,lightgbm,750.98,2.61,836.87,1.0,other days
+2026-11-17,autumn,working,lightgbm,1081.24,3.11,1635.44,2.0,other days
+2026-11-18,autumn,working,lightgbm,1045.31,3.54,1310.91,6.0,other days
+2026-11-19,autumn,working,lightgbm,1779.91,5.99,2838.71,0.5,other days
+2026-11-20,autumn,working,lightgbm,599.35,1.99,688.65,8.5,other days
+2026-11-21,autumn,off,lightgbm,705.39,2.42,623.39,0.0,other days
+2026-11-22,autumn,off,lightgbm,541.77,1.87,1173.01,1.0,other days
+2026-11-23,autumn,off,lightgbm,418.69,1.36,538.08,1.5,other days
+2026-11-24,autumn,working,lightgbm,980.56,2.95,342.14,7.5,other days
+2026-11-25,autumn,working,lightgbm,922.77,2.81,1819.32,8.5,other days
+2026-11-26,autumn,working,lightgbm,667.13,2.0,432.35,0.5,other days
+2026-11-27,autumn,working,lightgbm,912.04,2.96,769.51,8.5,other days
+2026-11-28,autumn,off,lightgbm,1131.06,3.91,653.31,0.5,other days
+2026-11-29,autumn,off,lightgbm,405.2,1.42,988.24,0.5,other days
+2026-11-30,autumn,working,lightgbm,461.96,1.47,284.57,0.0,other days
+2025-12-01,winter,working,last_week,2750.19,8.48,3623.0,9.0,other days
+2025-12-02,winter,working,last_week,1870.48,5.72,2447.0,7.0,other days
+2025-12-03,winter,working,last_week,1753.56,5.25,1464.0,0.5,other days
+2025-12-04,winter,working,last_week,2819.27,7.9,4071.0,2.0,other days
+2025-12-05,winter,working,last_week,5230.94,14.56,5657.0,0.5,other days
+2025-12-06,winter,off,last_week,4336.54,13.27,4179.0,0.5,other days
+2025-12-07,winter,off,last_week,2837.25,9.38,2742.0,0.5,other days
+2025-12-08,winter,working,last_week,2538.06,7.56,3597.0,0.0,other days
+2025-12-09,winter,working,last_week,2823.69,8.1,3371.0,7.5,other days
+2025-12-10,winter,working,last_week,2201.21,6.58,1832.0,0.5,other days
+2025-12-11,winter,working,last_week,1574.23,4.51,1016.0,9.5,other days
+2025-12-12,winter,working,last_week,1473.35,4.42,1109.0,9.0,other days
+2025-12-13,winter,off,last_week,1463.71,4.2,1845.0,0.5,other days
+2025-12-14,winter,off,last_week,3536.5,9.81,4647.0,9.0,other days
+2025-12-15,winter,working,last_week,1959.98,5.28,1826.0,9.0,other days
+2025-12-16,winter,working,last_week,2112.15,5.97,2690.0,8.5,other days
+2025-12-17,winter,working,last_week,614.79,1.74,1221.0,0.5,other days
+2025-12-18,winter,working,last_week,1038.25,2.84,1497.0,8.5,other days
+2025-12-19,winter,working,last_week,2015.62,5.67,1374.0,8.5,other days
+2025-12-20,winter,off,last_week,1514.96,4.7,1617.0,8.5,other days
+2025-12-21,winter,off,last_week,4131.9,13.69,5644.0,8.5,other days
+2025-12-22,winter,working,last_week,1438.35,4.67,1095.0,0.5,other days
+2025-12-23,winter,working,last_week,483.33,1.27,87.0,0.5,other days
+2025-12-24,winter,working,last_week,2526.04,6.19,3708.0,1.0,around the breaks
+2025-12-25,winter,working,last_week,1595.27,4.66,548.0,8.0,around the breaks
+2025-12-26,winter,working,last_week,2952.12,9.22,3377.0,9.5,around the breaks
+2025-12-27,winter,off,last_week,1701.48,4.72,2621.0,9.0,around the breaks
+2025-12-28,winter,off,last_week,2576.25,8.21,2071.0,1.0,around the breaks
+2025-12-29,winter,off,last_week,4429.83,14.39,5591.0,9.0,around the breaks
+2025-12-30,winter,off,last_week,8462.52,29.75,10284.0,1.0,around the breaks
+2025-12-31,winter,off,last_week,9865.33,35.68,13398.0,8.5,around the breaks
+2026-01-01,winter,off,last_week,7743.77,29.47,10222.0,10.5,around the breaks
+2026-01-02,winter,off,last_week,4770.73,16.5,4334.0,1.5,around the breaks
+2026-01-03,winter,off,last_week,3809.85,12.58,4107.0,10.0,around the breaks
+2026-01-04,winter,off,last_week,1081.96,3.77,39.0,0.5,around the breaks
+2026-01-05,winter,working,last_week,5082.42,13.45,8345.0,1.0,around the breaks
+2026-01-06,winter,working,last_week,8659.44,22.6,10773.0,0.5,around the breaks
+2026-01-07,winter,working,last_week,12791.77,30.5,17218.0,8.5,around the breaks
+2026-01-08,winter,working,last_week,13433.48,32.9,15389.0,1.5,around the breaks
+2026-01-09,winter,working,last_week,10371.58,26.23,10561.0,11.5,other days
+2026-01-10,winter,off,last_week,2992.29,9.1,3151.0,0.5,other days
+2026-01-11,winter,off,last_week,1462.15,4.8,1702.0,0.5,other days
+2026-01-12,winter,off,last_week,2218.52,6.42,2100.0,9.0,other days
+2026-01-13,winter,working,last_week,2064.54,5.59,2843.0,0.0,other days
+2026-01-14,winter,working,last_week,3591.27,9.37,6848.0,9.0,other days
+2026-01-15,winter,working,last_week,2336.12,6.21,1106.0,9.5,other days
+2026-01-16,winter,working,last_week,4662.5,13.38,5466.0,0.0,other days
+2026-01-17,winter,off,last_week,1997.04,6.4,2812.0,1.0,other days
+2026-01-18,winter,off,last_week,1422.5,4.6,2022.0,0.5,other days
+2026-01-19,winter,working,last_week,2403.29,7.06,1416.0,9.5,other days
+2026-01-20,winter,working,last_week,3569.06,9.4,243.0,10.0,other days
+2026-01-21,winter,working,last_week,3692.31,8.97,5904.0,9.5,other days
+2026-01-22,winter,working,last_week,3406.96,8.03,2864.0,9.5,other days
+2026-01-23,winter,working,last_week,6314.27,15.39,7540.0,0.0,other days
+2026-01-24,winter,off,last_week,5211.94,14.27,5232.0,1.0,other days
+2026-01-25,winter,off,last_week,5326.12,14.79,7143.0,0.5,other days
+2026-01-26,winter,working,last_week,5814.9,14.41,5918.0,0.5,other days
+2026-01-27,winter,working,last_week,2678.85,7.0,1258.0,9.5,other days
+2026-01-28,winter,working,last_week,711.56,1.7,2310.0,0.0,other days
+2026-01-29,winter,working,last_week,1632.48,4.06,2404.0,10.0,other days
+2026-01-30,winter,working,last_week,709.94,1.82,1459.0,0.0,other days
+2026-01-31,winter,off,last_week,388.27,1.1,401.0,11.0,other days
+2026-02-01,winter,off,last_week,1711.31,4.89,3460.0,0.0,other days
+2026-02-02,winter,working,last_week,2711.21,7.02,3739.0,0.5,other days
+2026-02-03,winter,working,last_week,661.71,1.66,2420.0,0.0,other days
+2026-02-04,winter,working,last_week,2155.92,5.5,1189.0,0.5,other days
+2026-02-05,winter,working,last_week,2608.31,6.93,2458.0,0.5,other days
+2026-02-06,winter,working,last_week,4529.38,12.56,3693.0,0.0,other days
+2026-02-07,winter,off,last_week,3416.75,9.42,3355.0,1.0,other days
+2026-02-08,winter,off,last_week,6946.25,15.77,8449.0,1.0,other days
+2026-02-09,winter,working,last_week,4238.88,10.11,6342.0,0.0,other days
+2026-02-10,winter,working,last_week,2044.02,5.02,4233.0,0.0,other days
+2026-02-11,winter,off,last_week,1662.4,4.46,34.0,1.5,other days
+2026-02-12,winter,working,last_week,1321.06,3.31,1864.0,0.0,other days
+2026-02-13,winter,working,last_week,1596.73,4.23,2017.0,0.5,other days
+2026-02-14,winter,off,last_week,5415.96,16.68,8093.0,10.0,other days
+2026-02-15,winter,off,last_week,12684.27,44.39,16053.0,0.5,other days
+2026-02-16,winter,working,last_week,8771.92,27.16,12138.0,8.5,other days
+2026-02-17,winter,working,last_week,3650.48,10.46,4801.0,0.0,other days
+2026-02-18,winter,working,last_week,2983.88,8.39,3466.0,1.0,other days
+2026-02-19,winter,working,last_week,1290.29,3.52,2289.0,9.5,other days
+2026-02-20,winter,working,last_week,561.75,1.46,120.0,0.0,other days
+2026-02-21,winter,off,last_week,1032.02,3.31,868.0,0.5,other days
+2026-02-22,winter,off,last_week,386.79,1.38,298.0,0.5,other days
+2026-02-23,winter,off,last_week,6167.65,21.97,8161.0,0.5,other days
+2026-02-24,winter,working,last_week,6364.71,20.83,8088.0,0.0,other days
+2026-02-25,winter,working,last_week,2666.69,8.79,993.0,8.5,other days
+2026-02-26,winter,working,last_week,2969.38,8.81,3085.0,9.5,other days
+2026-02-27,winter,working,last_week,6566.46,20.79,8788.0,0.0,other days
+2026-02-28,winter,off,last_week,4649.92,17.52,5117.0,10.0,other days
+2026-03-01,spring,off,last_week,2475.1,9.78,1566.0,0.5,other days
+2026-03-02,spring,working,last_week,4209.1,12.54,6028.0,0.0,other days
+2026-03-03,spring,working,last_week,4689.79,12.73,5960.0,8.5,other days
+2026-03-04,spring,working,last_week,2938.15,8.92,805.0,9.0,other days
+2026-03-05,spring,working,last_week,1411.4,4.17,2311.0,9.5,other days
+2026-03-06,spring,working,last_week,2493.08,7.17,2748.0,0.0,other days
+2026-03-07,spring,off,last_week,1567.85,5.42,3016.0,0.0,other days
+2026-03-08,spring,off,last_week,3001.46,10.13,5122.0,0.0,other days
+2026-03-09,spring,working,last_week,2602.38,8.02,2853.0,9.0,other days
+2026-03-10,spring,working,last_week,2328.73,6.34,4195.0,7.5,other days
+2026-03-11,spring,working,last_week,1879.31,5.31,1398.0,0.5,other days
+2026-03-12,spring,working,last_week,1100.12,3.13,1559.0,0.0,other days
+2026-03-13,spring,working,last_week,1658.5,4.59,1409.0,0.0,other days
+2026-03-14,spring,off,last_week,1235.75,4.22,147.0,0.5,other days
+2026-03-15,spring,off,last_week,1097.21,3.76,2746.0,0.0,other days
+2026-03-16,spring,working,last_week,2214.33,7.23,2381.0,0.0,other days
+2026-03-17,spring,working,last_week,5674.25,17.27,9116.0,0.5,other days
+2026-03-18,spring,working,last_week,5222.85,17.28,5878.0,0.0,other days
+2026-03-19,spring,working,last_week,4344.42,14.74,4562.0,9.0,other days
+2026-03-20,spring,off,last_week,5556.42,18.72,5376.0,9.0,other days
+2026-03-21,spring,off,last_week,1628.71,5.9,1559.0,0.0,other days
+2026-03-22,spring,off,last_week,698.33,2.57,1060.0,0.5,other days
+2026-03-23,spring,working,last_week,1535.56,5.07,1202.0,0.5,other days
+2026-03-24,spring,working,last_week,1851.06,6.12,2794.0,9.0,other days
+2026-03-25,spring,working,last_week,1541.1,4.89,1509.0,9.0,other days
+2026-03-26,spring,working,last_week,1612.92,4.84,2431.0,0.0,other days
+2026-03-27,spring,working,last_week,1254.75,4.16,1237.0,8.0,other days
+2026-03-28,spring,off,last_week,2134.75,8.37,2693.0,0.5,other days
+2026-03-29,spring,off,last_week,3005.58,12.6,3426.0,0.5,other days
+2026-03-30,spring,working,last_week,2973.52,10.96,4860.0,9.0,other days
+2026-03-31,spring,working,last_week,1948.73,7.5,1526.0,0.5,other days
+2026-04-01,spring,working,last_week,2420.73,8.48,2601.0,0.0,other days
+2026-04-02,spring,working,last_week,1561.65,5.09,2324.0,0.5,other days
+2026-04-03,spring,working,last_week,752.48,2.57,1387.0,1.0,other days
+2026-04-04,spring,off,last_week,1310.77,4.66,1686.0,0.5,other days
+2026-04-05,spring,off,last_week,350.73,1.49,332.0,0.5,other days
+2026-04-06,spring,working,last_week,542.12,1.99,1261.0,7.5,other days
+2026-04-07,spring,working,last_week,577.81,2.05,209.0,0.0,other days
+2026-04-08,spring,working,last_week,1583.71,5.62,1118.0,7.5,other days
+2026-04-09,spring,working,last_week,1434.71,4.99,2099.0,9.0,other days
+2026-04-10,spring,working,last_week,1132.42,4.3,277.0,0.5,other days
+2026-04-11,spring,off,last_week,1886.73,7.53,2134.0,0.5,other days
+2026-04-12,spring,off,last_week,872.48,3.91,455.0,0.0,other days
+2026-04-13,spring,working,last_week,368.52,1.34,1057.0,2.0,other days
+2026-04-14,spring,working,last_week,923.83,3.34,389.0,6.5,other days
+2026-04-15,spring,working,last_week,1601.71,6.15,1340.0,7.5,other days
+2026-04-16,spring,working,last_week,1029.92,3.96,44.0,6.5,other days
+2026-04-17,spring,working,last_week,1122.6,4.0,901.0,0.5,other days
+2026-04-18,spring,off,last_week,555.85,2.23,588.0,0.0,other days
+2026-04-19,spring,off,last_week,467.54,1.93,15.0,0.0,other days
+2026-04-20,spring,working,last_week,330.4,1.23,547.0,1.5,other days
+2026-04-21,spring,working,last_week,735.17,2.58,1199.0,0.5,other days
+2026-04-22,spring,working,last_week,518.33,1.79,1178.0,7.0,other days
+2026-04-23,spring,working,last_week,677.46,2.32,466.0,7.0,other days
+2026-04-24,spring,working,last_week,510.08,1.84,1453.0,1.5,other days
+2026-04-25,spring,off,last_week,445.04,1.84,378.0,0.0,other days
+2026-04-26,spring,off,last_week,442.96,1.86,434.0,0.0,other days
+2026-04-27,spring,working,last_week,632.48,2.32,500.0,2.0,other days
+2026-04-28,spring,working,last_week,875.73,3.29,114.0,0.0,other days
+2026-04-29,spring,off,last_week,2918.38,11.68,4346.0,7.5,other days
+2026-04-30,spring,working,last_week,1909.5,7.48,1972.0,0.0,other days
+2026-05-01,spring,working,last_week,1257.56,4.99,778.0,0.0,other days
+2026-05-02,spring,off,last_week,1426.71,6.38,1119.0,0.0,other days
+2026-05-03,spring,off,last_week,1684.58,7.91,1543.0,0.0,other days
+2026-05-04,spring,off,last_week,4289.67,18.71,5210.0,9.0,other days
+2026-05-05,spring,off,last_week,4597.6,21.03,5434.0,8.0,other days
+2026-05-06,spring,off,last_week,1710.54,7.87,891.0,0.0,other days
+2026-05-07,spring,working,last_week,1319.83,4.91,1225.0,7.0,other days
+2026-05-08,spring,working,last_week,1579.06,5.55,1215.0,1.5,other days
+2026-05-09,spring,off,last_week,1122.08,4.63,1136.0,0.5,other days
+2026-05-10,spring,off,last_week,1531.88,6.56,1448.0,0.5,other days
+2026-05-11,spring,working,last_week,4175.9,14.55,6168.0,7.0,other days
+2026-05-12,spring,working,last_week,5641.56,19.69,7163.0,7.5,other days
+2026-05-13,spring,working,last_week,5085.21,17.44,6631.0,4.0,other days
+2026-05-14,spring,working,last_week,1395.21,5.2,2269.0,0.0,other days
+2026-05-15,spring,working,last_week,586.5,2.18,930.0,2.0,other days
+2026-05-16,spring,off,last_week,804.1,3.15,590.0,7.5,other days
+2026-05-17,spring,off,last_week,1024.58,3.96,1392.0,0.0,other days
+2026-05-18,spring,working,last_week,1451.71,4.68,2574.0,2.5,other days
+2026-05-19,spring,working,last_week,1826.08,5.74,3088.0,2.0,other days
+2026-05-20,spring,working,last_week,2293.65,7.18,3906.0,0.5,other days
+2026-05-21,spring,working,last_week,1254.81,4.57,1112.0,2.0,other days
+2026-05-22,spring,working,last_week,611.6,2.26,431.0,3.5,other days
+2026-05-23,spring,off,last_week,789.88,3.23,414.0,7.0,other days
+2026-05-24,spring,off,last_week,1046.67,4.38,1097.0,0.0,other days
+2026-05-25,spring,working,last_week,574.15,1.84,1160.0,0.0,other days
+2026-05-26,spring,working,last_week,1008.52,3.21,1857.0,0.5,other days
+2026-05-27,spring,working,last_week,927.67,2.87,2502.0,0.5,other days
+2026-05-28,spring,working,last_week,2190.65,6.71,2533.0,4.5,other days
+2026-05-29,spring,working,last_week,3133.0,9.47,6449.0,2.0,other days
+2026-05-30,spring,off,last_week,1980.0,7.12,2201.0,5.5,other days
+2026-05-31,spring,off,last_week,2179.35,7.86,3363.0,0.0,other days
+2026-06-01,summer,working,last_week,3073.0,9.11,5785.0,1.0,other days
+2026-06-02,summer,working,last_week,708.33,2.56,136.0,2.5,other days
+2026-06-03,summer,working,last_week,1953.04,6.71,3192.0,4.0,other days
+2026-06-04,summer,working,last_week,3029.48,10.55,4427.0,0.0,other days
+2026-06-05,summer,working,last_week,3559.06,12.8,6807.0,3.0,other days
+2026-06-06,summer,off,last_week,1818.58,7.25,2419.0,6.0,other days
+2026-06-07,summer,off,last_week,2195.54,9.06,2820.0,0.5,other days
+2026-06-08,summer,working,last_week,3378.04,11.26,7263.0,2.5,other days
+2026-06-09,summer,working,last_week,1213.92,4.17,2096.0,5.0,other days
+2026-06-10,summer,working,last_week,696.21,2.52,724.0,6.0,other days
+2026-06-11,summer,working,last_week,630.9,2.17,1001.0,0.0,other days
+2026-06-12,summer,working,last_week,1607.38,5.13,4951.0,3.0,other days
+2026-06-13,summer,off,last_week,1764.31,6.41,2741.0,6.0,other days
+2026-06-14,summer,off,last_week,1530.02,5.97,1355.0,0.0,other days
+2026-06-15,summer,working,last_week,570.44,2.07,544.0,4.5,other days
+2026-06-16,summer,working,last_week,1213.44,4.12,2905.0,2.0,other days
+2026-06-17,summer,working,last_week,2093.29,6.44,4625.0,2.0,other days
+2026-06-18,summer,working,last_week,1520.96,5.3,1583.0,1.5,other days
+2026-06-19,summer,working,last_week,3041.29,9.07,4096.0,2.0,other days
+2026-06-20,summer,off,last_week,963.58,3.85,278.0,5.5,other days
+2026-06-21,summer,off,last_week,1292.67,4.85,1837.0,0.5,other days
+2026-06-22,summer,working,last_week,2487.33,7.64,5790.0,0.5,other days
+2026-06-23,summer,working,last_week,603.48,2.17,1154.0,2.0,other days
+2026-06-24,summer,working,last_week,639.12,2.05,1785.0,0.5,other days
+2026-06-25,summer,working,last_week,737.65,2.4,1959.0,5.0,other days
+2026-06-26,summer,working,last_week,1930.54,5.92,4903.0,1.0,other days
+2026-06-27,summer,off,last_week,361.79,1.37,18.0,7.0,other days
+2026-06-28,summer,off,last_week,921.98,3.44,1607.0,0.5,other days
+2026-06-29,summer,working,last_week,1187.52,3.81,1561.0,4.0,other days
+2026-06-30,summer,working,last_week,2926.65,9.01,4558.0,4.0,other days
+2026-07-01,summer,working,last_week,2650.96,8.42,3653.0,1.0,other days
+2026-07-02,summer,working,last_week,1177.92,3.97,1720.0,1.0,other days
+2026-07-03,summer,working,last_week,473.25,1.54,973.0,0.0,other days
+2026-07-04,summer,off,last_week,514.62,1.88,1038.0,7.5,other days
+2026-07-05,summer,off,last_week,719.67,2.68,995.0,0.5,other days
+2026-07-06,summer,working,last_week,864.73,2.9,328.0,2.5,other days
+2026-07-07,summer,working,last_week,1528.08,4.89,3025.0,4.5,other days
+2026-07-08,summer,working,last_week,873.98,2.69,944.0,1.0,other days
+2026-07-09,summer,working,last_week,4017.73,10.37,7970.0,5.0,other days
+2026-07-10,summer,working,last_week,5123.54,13.66,8587.0,1.0,other days
+2026-07-11,summer,off,last_week,4817.17,14.62,7450.0,5.5,other days
+2026-07-12,summer,off,last_week,3663.67,12.02,4738.0,0.0,other days
+2026-07-13,summer,working,last_week,5407.79,14.98,7256.0,3.0,other days
+2026-07-14,summer,working,last_week,8707.31,21.35,13899.0,2.5,other days
+2026-07-15,summer,working,last_week,8218.62,20.09,11937.0,0.5,other days
+2026-07-16,summer,working,last_week,6797.58,16.67,9524.0,0.0,other days
+2026-07-17,summer,working,last_week,3426.1,9.46,3619.0,2.5,other days
+2026-07-18,summer,off,last_week,1062.25,3.56,687.0,2.0,other days
+2026-07-19,summer,off,last_week,3129.4,8.77,4159.0,2.5,other days
+2026-07-20,summer,off,last_week,3098.6,7.65,4413.0,0.0,other days
+2026-07-21,summer,working,last_week,4630.85,10.7,5299.0,0.0,other days
+2026-07-22,summer,working,last_week,5076.29,11.21,5951.0,1.0,other days
+2026-07-23,summer,working,last_week,3528.06,7.83,4259.0,1.5,other days
+2026-07-24,summer,working,last_week,2408.88,5.44,3996.0,3.0,other days
+2026-07-25,summer,off,last_week,4599.73,11.35,9679.0,0.5,other days
+2026-07-26,summer,off,last_week,1615.23,4.79,810.0,6.0,other days
+2026-07-27,summer,working,last_week,3113.1,8.91,2215.0,2.5,other days
+2026-07-28,summer,working,last_week,9054.9,25.65,12171.0,0.5,other days
+2026-07-29,summer,working,last_week,7422.6,20.08,8726.0,1.0,other days
+2026-07-30,summer,working,last_week,4290.65,11.3,4777.0,2.5,other days
+2026-07-31,summer,working,last_week,1195.23,3.25,1674.0,1.5,other days
+2026-08-01,summer,off,last_week,1728.62,4.45,1195.0,2.5,other days
+2026-08-02,summer,off,last_week,2828.1,7.72,4330.0,2.0,other days
+2026-08-03,summer,working,last_week,2170.38,5.95,5789.0,2.0,other days
+2026-08-04,summer,working,last_week,532.08,1.57,952.0,0.5,other days
+2026-08-05,summer,working,last_week,2696.65,7.27,3851.0,0.5,other days
+2026-08-06,summer,working,last_week,2411.69,6.17,4062.0,0.5,around the breaks
+2026-08-07,summer,working,last_week,902.69,2.2,472.0,4.0,around the breaks
+2026-08-08,summer,off,last_week,2440.6,6.76,2575.0,0.5,around the breaks
+2026-08-09,summer,off,last_week,3456.25,11.16,4993.0,2.5,around the breaks
+2026-08-10,summer,working,last_week,1499.44,4.74,2148.0,4.0,around the breaks
+2026-08-11,summer,off,last_week,5803.92,20.19,8733.0,2.0,around the breaks
+2026-08-12,summer,working,last_week,6409.92,21.51,10305.0,0.5,around the breaks
+2026-08-13,summer,off,last_week,9224.08,31.27,14378.0,4.0,around the breaks
+2026-08-14,summer,off,last_week,10167.02,34.39,14429.0,2.5,around the breaks
+2026-08-15,summer,off,last_week,7094.77,24.78,11208.0,2.5,around the breaks
+2026-08-16,summer,off,last_week,5453.4,19.86,7903.0,3.5,around the breaks
+2026-08-17,summer,working,last_week,1759.85,5.99,61.0,3.0,around the breaks
+2026-08-18,summer,working,last_week,7701.83,20.09,12726.0,1.5,around the breaks
+2026-08-19,summer,working,last_week,8164.23,21.16,12379.0,2.0,around the breaks
+2026-08-20,summer,working,last_week,9466.27,23.81,14956.0,1.5,around the breaks
+2026-08-21,summer,working,last_week,7773.1,20.74,11170.0,2.5,other days
+2026-08-22,summer,off,last_week,4875.73,14.52,8077.0,2.0,other days
+2026-08-23,summer,off,last_week,4061.5,13.02,5018.0,0.0,other days
+2026-08-24,summer,working,last_week,6002.17,15.06,8852.0,1.0,other days
+2026-08-25,summer,working,last_week,5412.12,12.94,7486.0,0.0,other days
+2026-08-26,summer,working,last_week,5121.31,12.21,6316.0,2.5,other days
+2026-08-27,summer,working,last_week,3575.88,9.96,3357.0,2.0,other days
+2026-08-28,summer,working,last_week,1210.81,3.56,609.0,0.0,other days
+2026-08-29,summer,off,last_week,4545.67,15.51,8539.0,3.0,other days
+2026-08-30,summer,off,last_week,4367.1,16.3,4718.0,0.0,other days
+2026-08-31,summer,working,last_week,6962.12,20.66,11630.0,0.0,other days
+2026-09-01,autumn,working,last_week,8007.19,23.22,12923.0,2.0,other days
+2026-09-02,autumn,working,last_week,5920.62,16.26,7024.0,2.5,other days
+2026-09-03,autumn,working,last_week,1467.04,4.56,1259.0,2.0,other days
+2026-09-04,autumn,working,last_week,4601.1,13.31,8643.0,2.0,other days
+2026-09-05,autumn,off,last_week,1407.27,5.37,570.0,7.5,other days
+2026-09-06,autumn,off,last_week,754.6,2.74,1994.0,0.0,other days
+2026-09-07,autumn,working,last_week,1123.27,3.53,2438.0,3.0,other days
+2026-09-08,autumn,working,last_week,529.27,1.57,674.0,0.0,other days
+2026-09-09,autumn,working,last_week,2591.31,7.65,1178.0,0.5,other days
+2026-09-10,autumn,working,last_week,5657.48,18.77,9861.0,0.0,other days
+2026-09-11,autumn,working,last_week,3290.75,11.25,5330.0,2.0,other days
+2026-09-12,autumn,off,last_week,1006.79,3.85,1075.0,0.0,other days
+2026-09-13,autumn,off,last_week,626.46,2.32,1135.0,0.5,other days
+2026-09-14,autumn,working,last_week,3636.06,9.31,8353.0,3.0,other days
+2026-09-15,autumn,working,last_week,1559.4,5.0,1366.0,2.5,other days
+2026-09-16,autumn,working,last_week,4375.35,13.7,9045.0,3.5,other days
+2026-09-17,autumn,working,last_week,610.52,1.95,1579.0,2.5,other days
+2026-09-18,autumn,working,last_week,756.98,2.38,1387.0,4.5,other days
+2026-09-19,autumn,off,last_week,469.62,1.89,35.0,0.0,other days
+2026-09-20,autumn,off,last_week,973.29,3.76,1576.0,0.0,other days
+2026-09-21,autumn,off,last_week,7120.52,24.94,13567.0,4.0,other days
+2026-09-22,autumn,off,last_week,4003.9,14.19,4981.0,2.5,other days
+2026-09-23,autumn,off,last_week,3567.98,13.05,4839.0,7.5,other days
+2026-09-24,autumn,working,last_week,2077.58,6.57,3492.0,0.0,other days
+2026-09-25,autumn,working,last_week,1309.5,3.87,4094.0,3.0,other days
+2026-09-26,autumn,off,last_week,1051.48,4.1,1365.0,0.0,other days
+2026-09-27,autumn,off,last_week,1270.88,5.49,456.0,0.0,other days
+2026-09-28,autumn,working,last_week,2487.04,7.96,4125.0,3.0,other days
+2026-09-29,autumn,working,last_week,1329.98,4.7,363.0,6.5,other days
+2026-09-30,autumn,working,last_week,1277.83,4.49,1325.0,0.5,other days
+2026-10-01,autumn,working,last_week,675.35,2.17,582.0,1.5,other days
+2026-10-02,autumn,working,last_week,1997.85,6.46,5628.0,3.0,other days
+2026-10-03,autumn,off,last_week,819.12,3.44,295.0,6.0,other days
+2026-10-04,autumn,off,last_week,805.31,3.23,1317.0,0.0,other days
+2026-10-05,autumn,working,last_week,1502.04,5.22,2358.0,1.5,other days
+2026-10-06,autumn,working,last_week,837.02,2.77,1166.0,4.0,other days
+2026-10-07,autumn,working,last_week,518.96,1.75,1191.0,1.5,other days
+2026-10-08,autumn,working,last_week,2200.02,7.26,4832.0,1.0,other days
+2026-10-09,autumn,working,last_week,1067.0,4.0,1073.0,2.0,other days
+2026-10-10,autumn,off,last_week,289.46,1.17,132.0,0.5,other days
+2026-10-11,autumn,off,last_week,586.46,2.24,562.0,0.5,other days
+2026-10-12,autumn,off,last_week,1962.23,7.49,2767.0,1.5,other days
+2026-10-13,autumn,working,last_week,1277.46,4.67,1454.0,2.5,other days
+2026-10-14,autumn,working,last_week,750.56,2.41,1471.0,0.5,other days
+2026-10-15,autumn,working,last_week,407.46,1.36,881.0,1.5,other days
+2026-10-16,autumn,working,last_week,304.71,1.02,792.0,0.5,other days
+2026-10-17,autumn,off,last_week,322.27,1.26,27.0,0.0,other days
+2026-10-18,autumn,off,last_week,483.4,1.93,522.0,0.5,other days
+2026-10-19,autumn,working,last_week,2384.31,7.82,5098.0,4.5,other days
+2026-10-20,autumn,working,last_week,834.29,3.05,595.0,1.0,other days
+2026-10-21,autumn,working,last_week,1797.69,5.42,3429.0,0.0,other days
+2026-10-22,autumn,working,last_week,688.98,2.54,894.0,2.5,other days
+2026-10-23,autumn,working,last_week,1414.6,4.89,3389.0,3.0,other days
+2026-10-24,autumn,off,last_week,582.85,2.31,407.0,6.0,other days
+2026-10-25,autumn,off,last_week,998.52,3.94,984.0,0.5,other days
+2026-10-26,autumn,working,last_week,783.81,2.87,2126.0,3.5,other days
+2026-10-27,autumn,working,last_week,1001.27,3.34,1500.0,7.0,other days
+2026-10-28,autumn,working,last_week,3352.96,11.61,6672.0,1.5,other days
+2026-10-29,autumn,working,last_week,1040.77,3.7,986.0,6.0,other days
+2026-10-30,autumn,working,last_week,1011.44,3.69,990.0,1.0,other days
+2026-10-31,autumn,off,last_week,449.83,1.81,906.0,6.5,other days
+2026-11-01,autumn,off,last_week,1106.83,4.49,1315.0,0.5,other days
+2026-11-02,autumn,working,last_week,498.77,1.85,92.0,0.0,other days
+2026-11-03,autumn,off,last_week,1531.96,5.53,2290.0,1.0,other days
+2026-11-04,autumn,working,last_week,1727.5,5.65,2774.0,0.5,other days
+2026-11-05,autumn,working,last_week,1234.35,4.2,1603.0,8.0,other days
+2026-11-06,autumn,working,last_week,535.67,1.98,680.0,0.0,other days
+2026-11-07,autumn,off,last_week,565.12,2.28,578.0,7.0,other days
+2026-11-08,autumn,off,last_week,1068.5,4.37,1177.0,0.5,other days
+2026-11-09,autumn,working,last_week,3328.19,10.28,4392.0,0.0,other days
+2026-11-10,autumn,working,last_week,5907.88,17.54,7600.0,1.0,other days
+2026-11-11,autumn,working,last_week,2538.4,8.45,1579.0,7.5,other days
+2026-11-12,autumn,working,last_week,1124.42,3.91,553.0,0.5,other days
+2026-11-13,autumn,working,last_week,1701.25,5.88,2047.0,1.5,other days
+2026-11-14,autumn,off,last_week,1689.75,6.5,1545.0,0.0,other days
+2026-11-15,autumn,off,last_week,1756.6,6.29,2449.0,0.5,other days
+2026-11-16,autumn,working,last_week,2361.25,7.71,3919.0,0.5,other days
+2026-11-17,autumn,working,last_week,687.31,2.37,10.0,0.5,other days
+2026-11-18,autumn,working,last_week,1703.94,5.75,2060.0,1.5,other days
+2026-11-19,autumn,working,last_week,1433.88,5.2,1439.0,8.5,other days
+2026-11-20,autumn,working,last_week,1151.69,3.58,1084.0,9.0,other days
+2026-11-21,autumn,off,last_week,2429.73,8.48,2781.0,0.5,other days
+2026-11-22,autumn,off,last_week,2142.77,7.79,1402.0,0.5,other days
+2026-11-23,autumn,off,last_week,2071.19,7.1,1557.0,1.0,other days
+2026-11-24,autumn,working,last_week,1440.23,4.63,281.0,6.5,other days
+2026-11-25,autumn,working,last_week,2695.1,8.06,3333.0,7.5,other days
+2026-11-26,autumn,working,last_week,4012.52,12.23,4622.0,8.5,other days
+2026-11-27,autumn,working,last_week,1074.65,3.51,695.0,9.0,other days
+2026-11-28,autumn,off,last_week,1517.67,5.33,410.0,9.0,other days
+2026-11-29,autumn,off,last_week,994.1,3.83,942.0,0.5,other days
+2026-11-30,autumn,working,last_week,2509.15,7.24,3033.0,9.0,other days
+2025-12-01,winter,working,last_similar_day,605.46,1.93,1022.0,0.0,other days
+2025-12-02,winter,working,last_similar_day,835.56,2.48,1198.0,0.5,other days
+2025-12-03,winter,working,last_similar_day,2063.81,5.94,2480.0,0.5,other days
+2025-12-04,winter,working,last_similar_day,3533.42,9.94,4706.0,9.0,other days
+2025-12-05,winter,working,last_similar_day,3013.29,8.72,2155.0,1.0,other days
+2025-12-06,winter,off,last_similar_day,5294.12,16.19,4423.0,0.0,other days
+2025-12-07,winter,off,last_similar_day,2837.25,9.38,2742.0,0.5,other days
+2025-12-08,winter,working,last_similar_day,2347.17,7.24,1038.0,0.5,other days
+2025-12-09,winter,working,last_similar_day,1633.73,5.18,1088.0,8.5,other days
+2025-12-10,winter,working,last_similar_day,1476.29,4.35,715.0,0.0,other days
+2025-12-11,winter,working,last_similar_day,1331.38,3.93,2351.0,8.0,other days
+2025-12-12,winter,working,last_similar_day,1714.27,4.8,1432.0,8.5,other days
+2025-12-13,winter,off,last_similar_day,3920.58,11.35,3526.0,1.0,other days
+2025-12-14,winter,off,last_similar_day,3536.5,9.81,4647.0,9.0,other days
+2025-12-15,winter,working,last_similar_day,607.0,1.68,321.0,0.5,other days
+2025-12-16,winter,working,last_similar_day,1498.9,4.3,493.0,9.0,other days
+2025-12-17,winter,working,last_similar_day,1313.15,3.82,110.0,9.5,other days
+2025-12-18,winter,working,last_similar_day,1178.48,3.39,1836.0,9.0,other days
+2025-12-19,winter,working,last_similar_day,642.52,1.69,1585.0,0.5,other days
+2025-12-20,winter,off,last_similar_day,1407.08,4.17,2738.0,0.5,other days
+2025-12-21,winter,off,last_similar_day,4131.9,13.69,5644.0,8.5,other days
+2025-12-22,winter,working,last_similar_day,2437.31,8.02,2790.0,8.5,other days
+2025-12-23,winter,working,last_similar_day,619.81,1.57,794.0,0.0,other days
+2025-12-24,winter,working,last_similar_day,3573.46,9.39,4913.0,8.0,around the breaks
+2025-12-25,winter,working,last_similar_day,2308.0,6.91,1375.0,0.5,around the breaks
+2025-12-26,winter,working,last_similar_day,4139.52,12.25,5500.0,9.0,around the breaks
+2025-12-27,winter,off,last_similar_day,4761.71,13.69,5527.0,0.0,around the breaks
+2025-12-28,winter,off,last_similar_day,2576.25,8.21,2071.0,1.0,around the breaks
+2025-12-29,winter,off,last_similar_day,4105.21,13.45,4631.0,10.0,around the breaks
+2025-12-30,winter,off,last_similar_day,3207.31,11.32,3872.0,11.5,around the breaks
+2025-12-31,winter,off,last_similar_day,2729.58,9.92,2894.0,9.5,around the breaks
+2026-01-01,winter,off,last_similar_day,1581.12,6.06,1313.0,12.0,around the breaks
+2026-01-02,winter,off,last_similar_day,1490.58,4.76,3564.0,2.0,around the breaks
+2026-01-03,winter,off,last_similar_day,3943.46,12.65,4534.0,11.5,around the breaks
+2026-01-04,winter,off,last_similar_day,1616.08,5.51,544.0,1.0,around the breaks
+2026-01-05,winter,working,last_similar_day,1943.69,5.3,3341.0,9.0,around the breaks
+2026-01-06,winter,working,last_similar_day,3278.56,8.87,3072.0,10.0,around the breaks
+2026-01-07,winter,working,last_similar_day,4989.81,12.09,5979.0,0.0,around the breaks
+2026-01-08,winter,working,last_similar_day,3192.92,8.14,3303.0,10.0,around the breaks
+2026-01-09,winter,working,last_similar_day,2851.6,7.27,3093.0,1.0,other days
+2026-01-10,winter,off,last_similar_day,3181.52,9.59,2461.0,11.0,other days
+2026-01-11,winter,off,last_similar_day,1462.15,4.8,1702.0,0.5,other days
+2026-01-12,winter,off,last_similar_day,2500.79,6.98,2570.0,10.5,other days
+2026-01-13,winter,working,last_similar_day,1963.79,5.41,312.0,0.0,other days
+2026-01-14,winter,working,last_similar_day,2443.83,6.93,3755.0,10.0,other days
+2026-01-15,winter,working,last_similar_day,757.42,1.94,646.0,0.5,other days
+2026-01-16,winter,working,last_similar_day,2249.92,6.28,1711.0,10.0,other days
+2026-01-17,winter,off,last_similar_day,3687.62,11.57,5382.0,9.5,other days
+2026-01-18,winter,off,last_similar_day,4611.38,15.0,5351.0,0.5,other days
+2026-01-19,winter,working,last_similar_day,1735.23,5.19,1896.0,0.5,other days
+2026-01-20,winter,working,last_similar_day,3946.94,9.64,4911.0,10.0,other days
+2026-01-21,winter,working,last_similar_day,5641.58,14.05,5719.0,0.0,other days
+2026-01-22,winter,working,last_similar_day,3266.81,8.25,2461.0,0.0,other days
+2026-01-23,winter,working,last_similar_day,1672.58,4.24,75.0,0.5,other days
+2026-01-24,winter,off,last_similar_day,6135.69,16.89,5201.0,11.0,other days
+2026-01-25,winter,off,last_similar_day,5326.12,14.79,7143.0,0.5,other days
+2026-01-26,winter,working,last_similar_day,1422.85,3.77,274.0,0.0,other days
+2026-01-27,winter,working,last_similar_day,1818.73,4.87,1371.0,0.5,other days
+2026-01-28,winter,working,last_similar_day,711.88,1.71,2509.0,0.5,other days
+2026-01-29,winter,working,last_similar_day,866.6,2.08,1201.0,0.5,other days
+2026-01-30,winter,working,last_similar_day,1309.46,3.35,776.0,0.5,other days
+2026-01-31,winter,off,last_similar_day,1726.12,4.71,2343.0,0.5,other days
+2026-02-01,winter,off,last_similar_day,1711.31,4.89,3460.0,0.0,other days
+2026-02-02,winter,working,last_similar_day,2493.29,6.78,2006.0,0.5,other days
+2026-02-03,winter,working,last_similar_day,1926.83,5.0,2332.0,0.5,other days
+2026-02-04,winter,working,last_similar_day,928.0,2.6,41.0,0.5,other days
+2026-02-05,winter,working,last_similar_day,1554.5,4.18,1239.0,0.0,other days
+2026-02-06,winter,working,last_similar_day,1987.46,5.52,1728.0,0.0,other days
+2026-02-07,winter,off,last_similar_day,4097.85,10.59,4472.0,1.5,other days
+2026-02-08,winter,off,last_similar_day,6946.25,15.77,8449.0,1.0,other days
+2026-02-09,winter,working,last_similar_day,6274.96,14.72,8029.0,0.5,other days
+2026-02-10,winter,working,last_similar_day,4592.81,11.25,5594.0,0.5,other days
+2026-02-11,winter,off,last_similar_day,3166.31,8.16,3179.0,8.5,other days
+2026-02-12,winter,working,last_similar_day,2269.21,6.1,3608.0,0.0,other days
+2026-02-13,winter,working,last_similar_day,2996.08,7.94,3577.0,0.0,other days
+2026-02-14,winter,off,last_similar_day,5517.5,16.88,8891.0,2.0,other days
+2026-02-15,winter,off,last_similar_day,9517.96,33.39,12874.0,9.0,other days
+2026-02-16,winter,working,last_similar_day,4093.69,13.23,6126.0,8.5,other days
+2026-02-17,winter,working,last_similar_day,1741.56,5.07,1224.0,0.0,other days
+2026-02-18,winter,working,last_similar_day,2057.6,6.19,2337.0,8.5,other days
+2026-02-19,winter,working,last_similar_day,1400.52,3.81,1096.0,9.5,other days
+2026-02-20,winter,working,last_similar_day,2695.88,7.04,3909.0,0.0,other days
+2026-02-21,winter,off,last_similar_day,3031.06,9.66,3115.0,10.5,other days
+2026-02-22,winter,off,last_similar_day,386.79,1.38,298.0,0.5,other days
+2026-02-23,winter,off,last_similar_day,4081.48,15.44,4205.0,9.5,other days
+2026-02-24,winter,working,last_similar_day,7315.27,24.52,9432.0,0.0,other days
+2026-02-25,winter,working,last_similar_day,3926.35,13.1,4902.0,8.5,other days
+2026-02-26,winter,working,last_similar_day,3486.31,10.43,3907.0,0.0,other days
+2026-02-27,winter,working,last_similar_day,3887.35,12.25,3886.0,8.5,other days
+2026-02-28,winter,off,last_similar_day,944.35,3.53,912.0,0.5,other days
+2026-03-01,spring,off,last_similar_day,1510.02,5.88,774.0,1.0,other days
+2026-03-02,spring,working,last_similar_day,2154.1,7.49,409.0,9.0,other days
+2026-03-03,spring,working,last_similar_day,4513.23,11.89,5316.0,8.5,other days
+2026-03-04,spring,working,last_similar_day,2978.6,9.19,2672.0,9.5,other days
+2026-03-05,spring,working,last_similar_day,3678.33,11.05,4364.0,1.0,other days
+2026-03-06,spring,working,last_similar_day,1166.04,3.43,333.0,0.5,other days
+2026-03-07,spring,off,last_similar_day,2499.23,8.83,2878.0,0.5,other days
+2026-03-08,spring,off,last_similar_day,3001.46,10.13,5122.0,0.0,other days
+2026-03-09,spring,working,last_similar_day,811.1,2.46,514.0,0.0,other days
+2026-03-10,spring,working,last_similar_day,3588.92,8.82,6763.0,1.0,other days
+2026-03-11,spring,working,last_similar_day,1975.62,5.8,1217.0,0.0,other days
+2026-03-12,spring,working,last_similar_day,3485.77,9.73,7000.0,8.5,other days
+2026-03-13,spring,working,last_similar_day,1237.19,3.69,322.0,0.0,other days
+2026-03-14,spring,off,last_similar_day,1807.81,6.12,2097.0,0.0,other days
+2026-03-15,spring,off,last_similar_day,1097.21,3.76,2746.0,0.0,other days
+2026-03-16,spring,working,last_similar_day,3802.44,12.41,3276.0,0.0,other days
+2026-03-17,spring,working,last_similar_day,3743.88,11.72,3762.0,0.5,other days
+2026-03-18,spring,working,last_similar_day,1539.77,4.97,2280.0,0.0,other days
+2026-03-19,spring,working,last_similar_day,2021.69,6.81,2446.0,0.0,other days
+2026-03-20,spring,off,last_similar_day,2715.31,8.71,2798.0,1.0,other days
+2026-03-21,spring,off,last_similar_day,604.02,2.14,910.0,0.0,other days
+2026-03-22,spring,off,last_similar_day,3075.77,11.26,3858.0,0.5,other days
+2026-03-23,spring,working,last_similar_day,971.23,3.28,1730.0,0.0,other days
+2026-03-24,spring,working,last_similar_day,543.79,1.83,348.0,9.0,other days
+2026-03-25,spring,working,last_similar_day,1483.94,4.59,431.0,8.5,other days
+2026-03-26,spring,working,last_similar_day,1558.83,4.63,2779.0,9.0,other days
+2026-03-27,spring,working,last_similar_day,2139.1,7.02,2566.0,8.0,other days
+2026-03-28,spring,off,last_similar_day,1361.73,5.31,2543.0,0.0,other days
+2026-03-29,spring,off,last_similar_day,3005.58,12.6,3426.0,0.5,other days
+2026-03-30,spring,working,last_similar_day,2024.94,8.05,2725.0,8.5,other days
+2026-03-31,spring,working,last_similar_day,1451.58,5.63,1469.0,8.0,other days
+2026-04-01,spring,working,last_similar_day,1746.19,5.96,2690.0,0.5,other days
+2026-04-02,spring,working,last_similar_day,1846.79,6.35,1981.0,9.0,other days
+2026-04-03,spring,working,last_similar_day,1918.06,6.83,1352.0,7.0,other days
+2026-04-04,spring,off,last_similar_day,2805.88,10.24,2569.0,1.0,other days
+2026-04-05,spring,off,last_similar_day,350.73,1.49,332.0,0.5,other days
+2026-04-06,spring,working,last_similar_day,1598.62,6.8,77.0,0.0,other days
+2026-04-07,spring,working,last_similar_day,1356.12,5.15,127.0,7.0,other days
+2026-04-08,spring,working,last_similar_day,1624.73,6.06,311.0,0.5,other days
+2026-04-09,spring,working,last_similar_day,783.1,2.93,327.0,0.0,other days
+2026-04-10,spring,working,last_similar_day,1098.81,4.07,43.0,1.0,other days
+2026-04-11,spring,off,last_similar_day,1010.54,3.92,103.0,0.0,other days
+2026-04-12,spring,off,last_similar_day,872.48,3.91,455.0,0.0,other days
+2026-04-13,spring,working,last_similar_day,1430.27,5.61,1411.0,1.5,other days
+2026-04-14,spring,working,last_similar_day,771.58,2.85,539.0,0.0,other days
+2026-04-15,spring,working,last_similar_day,574.71,2.31,28.0,5.0,other days
+2026-04-16,spring,working,last_similar_day,274.6,0.95,106.0,0.0,other days
+2026-04-17,spring,working,last_similar_day,542.42,1.9,482.0,7.0,other days
+2026-04-18,spring,off,last_similar_day,1193.0,4.97,30.0,0.0,other days
+2026-04-19,spring,off,last_similar_day,467.54,1.93,15.0,0.0,other days
+2026-04-20,spring,working,last_similar_day,872.52,3.64,37.0,0.5,other days
+2026-04-21,spring,working,last_similar_day,579.81,2.11,837.0,0.0,other days
+2026-04-22,spring,working,last_similar_day,616.69,2.51,659.0,0.5,other days
+2026-04-23,spring,working,last_similar_day,683.56,2.39,839.0,7.5,other days
+2026-04-24,spring,working,last_similar_day,732.08,2.58,2149.0,1.5,other days
+2026-04-25,spring,off,last_similar_day,724.21,3.08,423.0,0.0,other days
+2026-04-26,spring,off,last_similar_day,442.96,1.86,434.0,0.0,other days
+2026-04-27,spring,working,last_similar_day,1074.04,4.26,990.0,0.0,other days
+2026-04-28,spring,working,last_similar_day,632.42,2.47,730.0,1.5,other days
+2026-04-29,spring,off,last_similar_day,1130.44,4.56,928.0,0.0,other days
+2026-04-30,spring,working,last_similar_day,1037.38,4.13,1247.0,7.5,other days
+2026-05-01,spring,working,last_similar_day,1002.98,3.86,48.0,1.5,other days
+2026-05-02,spring,off,last_similar_day,1735.15,7.6,2036.0,0.0,other days
+2026-05-03,spring,off,last_similar_day,2815.02,13.15,2471.0,0.0,other days
+2026-05-04,spring,off,last_similar_day,567.6,2.63,13.0,0.0,other days
+2026-05-05,spring,off,last_similar_day,405.88,1.82,36.0,0.5,other days
+2026-05-06,spring,off,last_similar_day,670.42,2.83,1132.0,0.0,other days
+2026-05-07,spring,working,last_similar_day,1763.06,6.84,70.0,2.0,other days
+2026-05-08,spring,working,last_similar_day,1579.06,5.55,1215.0,1.5,other days
+2026-05-09,spring,off,last_similar_day,1150.02,4.99,9.0,0.5,other days
+2026-05-10,spring,off,last_similar_day,517.48,2.36,132.0,0.5,other days
+2026-05-11,spring,working,last_similar_day,536.44,2.22,45.0,0.5,other days
+2026-05-12,spring,working,last_similar_day,416.67,1.53,466.0,0.5,other days
+2026-05-13,spring,working,last_similar_day,1066.52,3.97,1595.0,3.0,other days
+2026-05-14,spring,working,last_similar_day,297.79,1.04,518.0,0.0,other days
+2026-05-15,spring,working,last_similar_day,996.33,3.39,2480.0,1.5,other days
+2026-05-16,spring,off,last_similar_day,1474.19,5.91,713.0,7.5,other days
+2026-05-17,spring,off,last_similar_day,1024.58,3.96,1392.0,0.0,other days
+2026-05-18,spring,working,last_similar_day,2021.56,6.83,3459.0,1.0,other days
+2026-05-19,spring,working,last_similar_day,2391.96,7.36,4484.0,0.5,other days
+2026-05-20,spring,working,last_similar_day,1908.46,6.49,2927.0,0.0,other days
+2026-05-21,spring,working,last_similar_day,1844.65,6.38,1458.0,4.0,other days
+2026-05-22,spring,working,last_similar_day,3159.71,10.97,6817.0,4.5,other days
+2026-05-23,spring,off,last_similar_day,1099.81,4.65,1093.0,0.5,other days
+2026-05-24,spring,off,last_similar_day,1046.67,4.38,1097.0,0.0,other days
+2026-05-25,spring,working,last_similar_day,1756.81,6.39,2730.0,4.5,other days
+2026-05-26,spring,working,last_similar_day,1503.33,4.91,3058.0,3.5,other days
+2026-05-27,spring,working,last_similar_day,1525.02,5.44,1585.0,0.5,other days
+2026-05-28,spring,working,last_similar_day,2141.6,6.73,2932.0,1.0,other days
+2026-05-29,spring,working,last_similar_day,1473.04,4.79,2134.0,2.0,other days
+2026-05-30,spring,off,last_similar_day,2493.44,9.12,2205.0,6.0,other days
+2026-05-31,spring,off,last_similar_day,2179.35,7.86,3363.0,0.0,other days
+2026-06-01,summer,working,last_similar_day,1977.06,6.69,2066.0,1.5,other days
+2026-06-02,summer,working,last_similar_day,1330.46,4.26,3527.0,1.0,other days
+2026-06-03,summer,working,last_similar_day,3869.52,13.28,7392.0,3.5,other days
+2026-06-04,summer,working,last_similar_day,1506.17,5.46,1359.0,3.5,other days
+2026-06-05,summer,working,last_similar_day,1065.27,4.08,1481.0,5.0,other days
+2026-06-06,summer,off,last_similar_day,1548.79,6.07,3577.0,0.0,other days
+2026-06-07,summer,off,last_similar_day,2195.54,9.06,2820.0,0.5,other days
+2026-06-08,summer,working,last_similar_day,1077.33,3.8,1610.0,1.0,other days
+2026-06-09,summer,working,last_similar_day,1085.31,3.92,1184.0,1.0,other days
+2026-06-10,summer,working,last_similar_day,843.81,3.24,853.0,0.0,other days
+2026-06-11,summer,working,last_similar_day,863.02,3.15,1738.0,1.5,other days
+2026-06-12,summer,working,last_similar_day,1144.02,3.56,4194.0,4.0,other days
+2026-06-13,summer,off,last_similar_day,2530.27,9.44,1984.0,5.5,other days
+2026-06-14,summer,off,last_similar_day,1530.02,5.97,1355.0,0.0,other days
+2026-06-15,summer,working,last_similar_day,1247.1,4.44,3885.0,0.5,other days
+2026-06-16,summer,working,last_similar_day,797.12,2.72,862.0,2.0,other days
+2026-06-17,summer,working,last_similar_day,2184.42,6.91,4316.0,2.5,other days
+2026-06-18,summer,working,last_similar_day,1312.62,4.61,416.0,2.0,other days
+2026-06-19,summer,working,last_similar_day,2098.6,6.35,3665.0,0.0,other days
+2026-06-20,summer,off,last_similar_day,1690.88,6.57,351.0,0.0,other days
+2026-06-21,summer,off,last_similar_day,1292.67,4.85,1837.0,0.5,other days
+2026-06-22,summer,working,last_similar_day,1869.81,6.32,2191.0,2.0,other days
+2026-06-23,summer,working,last_similar_day,3007.15,9.88,6112.0,2.0,other days
+2026-06-24,summer,working,last_similar_day,1128.0,3.76,3259.0,2.5,other days
+2026-06-25,summer,working,last_similar_day,613.29,2.25,389.0,1.0,other days
+2026-06-26,summer,working,last_similar_day,837.27,2.95,547.0,0.5,other days
+2026-06-27,summer,off,last_similar_day,1052.33,4.06,1468.0,7.5,other days
+2026-06-28,summer,off,last_similar_day,921.98,3.44,1607.0,0.5,other days
+2026-06-29,summer,working,last_similar_day,964.54,3.47,1151.0,1.0,other days
+2026-06-30,summer,working,last_similar_day,1785.08,5.39,3349.0,1.0,other days
+2026-07-01,summer,working,last_similar_day,1924.69,6.35,1955.0,2.5,other days
+2026-07-02,summer,working,last_similar_day,1805.27,5.74,3227.0,6.0,other days
+2026-07-03,summer,working,last_similar_day,1484.31,4.88,2133.0,1.5,other days
+2026-07-04,summer,off,last_similar_day,1198.98,4.4,1177.0,0.5,other days
+2026-07-05,summer,off,last_similar_day,719.67,2.68,995.0,0.5,other days
+2026-07-06,summer,working,last_similar_day,382.73,1.49,150.0,1.5,other days
+2026-07-07,summer,working,last_similar_day,385.0,1.25,649.0,3.5,other days
+2026-07-08,summer,working,last_similar_day,2096.69,6.22,3227.0,1.0,other days
+2026-07-09,summer,working,last_similar_day,4160.29,11.19,7768.0,3.5,other days
+2026-07-10,summer,working,last_similar_day,3273.71,8.97,5510.0,0.5,other days
+2026-07-11,summer,off,last_similar_day,5394.73,16.46,7632.0,5.5,other days
+2026-07-12,summer,off,last_similar_day,3663.67,12.02,4738.0,0.0,other days
+2026-07-13,summer,working,last_similar_day,999.44,2.71,1481.0,2.5,other days
+2026-07-14,summer,working,last_similar_day,3467.94,8.69,4663.0,0.0,other days
+2026-07-15,summer,working,last_similar_day,4907.52,11.84,7908.0,2.5,other days
+2026-07-16,summer,working,last_similar_day,2250.56,5.78,3393.0,1.0,other days
+2026-07-17,summer,working,last_similar_day,2596.52,6.59,2808.0,2.5,other days
+2026-07-18,summer,off,last_similar_day,2422.9,7.57,2207.0,7.5,other days
+2026-07-19,summer,off,last_similar_day,3129.4,8.77,4159.0,2.5,other days
+2026-07-20,summer,off,last_similar_day,6061.15,14.21,9767.0,4.5,other days
+2026-07-21,summer,working,last_similar_day,4705.31,9.67,6343.0,2.5,other days
+2026-07-22,summer,working,last_similar_day,6595.1,13.6,8759.0,3.5,other days
+2026-07-23,summer,working,last_similar_day,1774.6,4.26,2353.0,0.5,other days
+2026-07-24,summer,working,last_similar_day,4258.31,9.89,4763.0,0.5,other days
+2026-07-25,summer,off,last_similar_day,2558.75,7.31,88.0,4.0,other days
+2026-07-26,summer,off,last_similar_day,5233.04,14.95,7005.0,5.5,other days
+2026-07-27,summer,working,last_similar_day,5740.0,16.86,6898.0,0.5,other days
+2026-07-28,summer,working,last_similar_day,6719.0,19.6,9824.0,0.0,other days
+2026-07-29,summer,working,last_similar_day,2575.71,6.35,2935.0,2.0,other days
+2026-07-30,summer,working,last_similar_day,5912.02,13.79,9747.0,1.5,other days
+2026-07-31,summer,working,last_similar_day,2102.77,5.81,2289.0,0.0,other days
+2026-08-01,summer,off,last_similar_day,4697.67,11.95,5722.0,4.0,other days
+2026-08-02,summer,off,last_similar_day,2828.1,7.72,4330.0,2.0,other days
+2026-08-03,summer,working,last_similar_day,6523.06,18.87,11013.0,0.0,other days
+2026-08-04,summer,working,last_similar_day,6063.44,17.62,9102.0,2.0,other days
+2026-08-05,summer,working,last_similar_day,2559.98,6.78,4873.0,0.5,other days
+2026-08-06,summer,working,last_similar_day,3913.25,9.64,6637.0,2.5,around the breaks
+2026-08-07,summer,working,last_similar_day,4464.23,11.23,5668.0,4.5,around the breaks
+2026-08-08,summer,off,last_similar_day,848.62,2.54,1183.0,1.5,around the breaks
+2026-08-09,summer,off,last_similar_day,3456.25,11.16,4993.0,2.5,around the breaks
+2026-08-10,summer,working,last_similar_day,6601.19,19.87,8393.0,0.0,around the breaks
+2026-08-11,summer,off,last_similar_day,4447.75,15.42,7158.0,0.5,around the breaks
+2026-08-12,summer,working,last_similar_day,4272.96,14.47,7580.0,4.0,around the breaks
+2026-08-13,summer,off,last_similar_day,823.54,2.79,992.0,3.5,around the breaks
+2026-08-14,summer,off,last_similar_day,1851.4,5.99,2934.0,1.5,around the breaks
+2026-08-15,summer,off,last_similar_day,589.44,2.07,1232.0,0.5,around the breaks
+2026-08-16,summer,off,last_similar_day,2391.96,8.34,3679.0,4.5,around the breaks
+2026-08-17,summer,working,last_similar_day,4003.06,10.89,7519.0,1.0,around the breaks
+2026-08-18,summer,working,last_similar_day,7036.85,18.58,11336.0,1.5,around the breaks
+2026-08-19,summer,working,last_similar_day,4202.62,11.64,4860.0,1.0,around the breaks
+2026-08-20,summer,working,last_similar_day,2257.52,5.95,3222.0,0.5,around the breaks
+2026-08-21,summer,working,last_similar_day,1041.17,3.02,335.0,2.0,other days
+2026-08-22,summer,off,last_similar_day,6119.56,18.27,8582.0,5.0,other days
+2026-08-23,summer,off,last_similar_day,4061.5,13.02,5018.0,0.0,other days
+2026-08-24,summer,working,last_similar_day,2612.79,6.76,3657.0,2.0,other days
+2026-08-25,summer,working,last_similar_day,3968.75,8.84,6108.0,2.5,other days
+2026-08-26,summer,working,last_similar_day,3321.77,8.59,2324.0,2.5,other days
+2026-08-27,summer,working,last_similar_day,5795.9,15.46,7621.0,2.5,other days
+2026-08-28,summer,working,last_similar_day,5136.04,14.02,5372.0,4.5,other days
+2026-08-29,summer,off,last_similar_day,3325.94,11.63,4975.0,8.0,other days
+2026-08-30,summer,off,last_similar_day,4367.1,16.3,4718.0,0.0,other days
+2026-08-31,summer,working,last_similar_day,5147.85,15.71,8582.0,2.0,other days
+2026-09-01,autumn,working,last_similar_day,3707.71,10.58,7424.0,4.5,other days
+2026-09-02,autumn,working,last_similar_day,4363.27,11.76,6930.0,0.0,other days
+2026-09-03,autumn,working,last_similar_day,2296.62,6.6,4043.0,2.5,other days
+2026-09-04,autumn,working,last_similar_day,3816.52,11.04,6991.0,0.0,other days
+2026-09-05,autumn,off,last_similar_day,1516.15,5.71,827.0,0.5,other days
+2026-09-06,autumn,off,last_similar_day,754.6,2.74,1994.0,0.0,other days
+2026-09-07,autumn,working,last_similar_day,1678.94,6.07,2377.0,3.0,other days
+2026-09-08,autumn,working,last_similar_day,1944.58,5.84,1893.0,2.5,other days
+2026-09-09,autumn,working,last_similar_day,4396.27,12.17,8190.0,3.5,other days
+2026-09-10,autumn,working,last_similar_day,3817.04,12.3,6492.0,2.5,other days
+2026-09-11,autumn,working,last_similar_day,5987.21,20.14,11143.0,2.5,other days
+2026-09-12,autumn,off,last_similar_day,933.08,3.58,92.0,0.5,other days
+2026-09-13,autumn,off,last_similar_day,626.46,2.32,1135.0,0.5,other days
+2026-09-14,autumn,working,last_similar_day,5364.38,13.71,11306.0,2.0,other days
+2026-09-15,autumn,working,last_similar_day,4103.6,12.23,5857.0,2.0,other days
+2026-09-16,autumn,working,last_similar_day,4574.6,14.34,9208.0,3.0,other days
+2026-09-17,autumn,working,last_similar_day,3166.54,10.65,3547.0,2.5,other days
+2026-09-18,autumn,working,last_similar_day,1030.0,3.79,711.0,5.5,other days
+2026-09-19,autumn,off,last_similar_day,788.25,3.04,1078.0,0.0,other days
+2026-09-20,autumn,off,last_similar_day,973.29,3.76,1576.0,0.0,other days
+2026-09-21,autumn,off,last_similar_day,918.58,3.33,861.0,0.5,other days
+2026-09-22,autumn,off,last_similar_day,3049.73,9.59,4496.0,2.0,other days
+2026-09-23,autumn,off,last_similar_day,692.06,2.66,480.0,0.5,other days
+2026-09-24,autumn,working,last_similar_day,2231.42,6.82,4415.0,0.0,other days
+2026-09-25,autumn,working,last_similar_day,1309.5,3.87,4094.0,3.0,other days
+2026-09-26,autumn,off,last_similar_day,931.67,3.49,1746.0,0.0,other days
+2026-09-27,autumn,off,last_similar_day,2264.77,9.58,1335.0,0.0,other days
+2026-09-28,autumn,working,last_similar_day,1474.83,5.17,3617.0,1.5,other days
+2026-09-29,autumn,working,last_similar_day,1793.29,5.77,4968.0,3.5,other days
+2026-09-30,autumn,working,last_similar_day,1794.65,6.2,3280.0,3.0,other days
+2026-10-01,autumn,working,last_similar_day,2297.31,7.13,4707.0,5.0,other days
+2026-10-02,autumn,working,last_similar_day,949.83,3.32,1269.0,1.5,other days
+2026-10-03,autumn,off,last_similar_day,1272.19,5.08,706.0,6.0,other days
+2026-10-04,autumn,off,last_similar_day,805.31,3.23,1317.0,0.0,other days
+2026-10-05,autumn,working,last_similar_day,1171.98,4.83,347.0,0.0,other days
+2026-10-06,autumn,working,last_similar_day,1062.12,3.47,1826.0,2.5,other days
+2026-10-07,autumn,working,last_similar_day,743.48,2.91,269.0,0.0,other days
+2026-10-08,autumn,working,last_similar_day,1176.69,4.17,1291.0,2.0,other days
+2026-10-09,autumn,working,last_similar_day,599.79,2.04,1151.0,2.0,other days
+2026-10-10,autumn,off,last_similar_day,1331.46,5.18,743.0,6.5,other days
+2026-10-11,autumn,off,last_similar_day,586.46,2.24,562.0,0.5,other days
+2026-10-12,autumn,off,last_similar_day,1131.75,4.47,1389.0,6.0,other days
+2026-10-13,autumn,working,last_similar_day,614.96,2.24,701.0,3.0,other days
+2026-10-14,autumn,working,last_similar_day,782.6,2.67,320.0,1.5,other days
+2026-10-15,autumn,working,last_similar_day,556.77,2.03,718.0,3.0,other days
+2026-10-16,autumn,working,last_similar_day,758.81,2.55,472.0,1.0,other days
+2026-10-17,autumn,off,last_similar_day,1431.94,5.71,1416.0,6.0,other days
+2026-10-18,autumn,off,last_similar_day,1812.65,7.23,2092.0,0.5,other days
+2026-10-19,autumn,working,last_similar_day,704.98,2.92,119.0,1.5,other days
+2026-10-20,autumn,working,last_similar_day,768.25,2.63,898.0,4.5,other days
+2026-10-21,autumn,working,last_similar_day,2476.02,8.19,2838.0,2.5,other days
+2026-10-22,autumn,working,last_similar_day,1085.54,3.79,419.0,1.5,other days
+2026-10-23,autumn,working,last_similar_day,3458.94,12.15,6346.0,4.0,other days
+2026-10-24,autumn,off,last_similar_day,954.48,4.03,269.0,0.5,other days
+2026-10-25,autumn,off,last_similar_day,998.52,3.94,984.0,0.5,other days
+2026-10-26,autumn,working,last_similar_day,1141.02,3.88,1382.0,5.0,other days
+2026-10-27,autumn,working,last_similar_day,885.67,3.23,991.0,5.5,other days
+2026-10-28,autumn,working,last_similar_day,1248.92,4.46,1708.0,0.5,other days
+2026-10-29,autumn,working,last_similar_day,456.42,1.63,95.0,0.5,other days
+2026-10-30,autumn,working,last_similar_day,866.75,3.01,1316.0,6.5,other days
+2026-10-31,autumn,off,last_similar_day,1096.04,4.5,1621.0,6.5,other days
+2026-11-01,autumn,off,last_similar_day,1106.83,4.49,1315.0,0.5,other days
+2026-11-02,autumn,working,last_similar_day,938.98,3.79,300.0,6.0,other days
+2026-11-03,autumn,off,last_similar_day,2683.52,10.13,2714.0,0.0,other days
+2026-11-04,autumn,working,last_similar_day,1288.98,4.67,1158.0,0.0,other days
+2026-11-05,autumn,working,last_similar_day,1872.19,6.71,1399.0,7.0,other days
+2026-11-06,autumn,working,last_similar_day,1368.75,4.9,2138.0,6.0,other days
+2026-11-07,autumn,off,last_similar_day,1814.02,7.28,2442.0,0.0,other days
+2026-11-08,autumn,off,last_similar_day,1691.98,6.81,1537.0,0.5,other days
+2026-11-09,autumn,working,last_similar_day,3570.25,10.9,5372.0,6.0,other days
+2026-11-10,autumn,working,last_similar_day,4555.6,13.65,5991.0,6.5,other days
+2026-11-11,autumn,working,last_similar_day,2398.23,8.08,1655.0,7.5,other days
+2026-11-12,autumn,working,last_similar_day,2217.77,7.0,3059.0,8.0,other days
+2026-11-13,autumn,working,last_similar_day,1879.9,6.43,1670.0,0.0,other days
+2026-11-14,autumn,off,last_similar_day,1567.71,6.05,640.0,0.5,other days
+2026-11-15,autumn,off,last_similar_day,1756.6,6.29,2449.0,0.5,other days
+2026-11-16,autumn,working,last_similar_day,1102.42,4.18,594.0,8.0,other days
+2026-11-17,autumn,working,last_similar_day,2827.96,8.27,3934.0,7.5,other days
+2026-11-18,autumn,working,last_similar_day,1125.92,4.11,204.0,6.5,other days
+2026-11-19,autumn,working,last_similar_day,2800.04,9.09,4488.0,1.0,other days
+2026-11-20,autumn,working,last_similar_day,1232.52,3.97,1474.0,7.5,other days
+2026-11-21,autumn,off,last_similar_day,2305.88,8.27,972.0,0.5,other days
+2026-11-22,autumn,off,last_similar_day,2142.77,7.79,1402.0,0.5,other days
+2026-11-23,autumn,off,last_similar_day,1705.12,5.39,2735.0,0.5,other days
+2026-11-24,autumn,working,last_similar_day,1837.71,5.43,3131.0,8.0,other days
+2026-11-25,autumn,working,last_similar_day,1739.71,5.37,1859.0,0.0,other days
+2026-11-26,autumn,working,last_similar_day,1094.92,3.49,147.0,1.0,other days
+2026-11-27,autumn,working,last_similar_day,1115.48,3.48,1164.0,9.0,other days
+2026-11-28,autumn,off,last_similar_day,1898.83,6.69,2325.0,8.5,other days
+2026-11-29,autumn,off,last_similar_day,2508.5,9.36,1363.0,1.0,other days
+2026-11-30,autumn,working,last_similar_day,1593.46,4.61,2217.0,0.0,other days
