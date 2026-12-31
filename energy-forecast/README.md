@@ -3,7 +3,7 @@
 Forecast of the electricity demand of the Tokyo area for the 48 half-hours of the next day, made at 9:00 (Japan time)
 the day before. It is designed for an electricity retailer that buys on the day-ahead market.
 
-**Status: models tested once on an unseen year. The daily forecast and the app are ready, not online yet ([roadmap](docs/roadmap.md)).**
+**Status: models tested once on an unseen year. The daily forecast is scheduled on GitHub every morning since 31 December 2026. The app is not online yet ([roadmap](docs/roadmap.md)).**
 
 ![The app: forecast of 28 December 2026](images/app_forecast.jpg)
 
