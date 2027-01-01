@@ -3,9 +3,12 @@
 name: Daily energy forecast
 
 on:
-  schedule: # 9:07, 9:27, 9:47 and 11:17 in Japan. GitHub often starts late: the first run that works does the job
-    - cron: "7,27,47 0 * * *"
-    - cron: "17 2 * * *"
+  # Planned from 21:37 to 8:47 in Japan, because GitHub starts scheduled tasks up to 11 hours late. A run that starts in
+  # the night waits for 9:05 (src/wait_for_nine.py). The first run that works does the job, the others find it done.
+  schedule:
+    - cron: "37 12,15,18,21 * * *"
+    - cron: "7 14 * * *"
+    - cron: "47 23 * * *"
   workflow_dispatch: # button "Run workflow" on GitHub
   push: # try it when this file or the download changes
     branches: [energy-forecast]
@@ -19,7 +22,7 @@ concurrency: energy-daily # one at a time
 jobs:
   forecast:
     runs-on: ubuntu-latest
-    timeout-minutes: 180 # a few minutes. Much longer when the weather archive has to be downloaded again
+    timeout-minutes: 355 # the wait, then a few minutes. Longer when the weather archive has to be downloaded again
     defaults:
       run:
         working-directory: energy-forecast
@@ -30,6 +33,10 @@ jobs:
       BOOK: ${{ github.workspace }}/../energy-daily # copy of the branch energy-daily
     steps:
       - uses: actions/checkout@v7
+
+      - name: Wait for 9:05 in Japan
+        if: github.event_name == 'schedule'
+        run: python3 src/wait_for_nine.py
 
       - uses: actions/setup-python@v7
         with:

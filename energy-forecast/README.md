@@ -3,7 +3,7 @@
 Forecast of the electricity demand of the Tokyo area for the 48 half-hours of the next day, made at 9:00 (Japan time)
 the day before. It is designed for an electricity retailer that buys on the day-ahead market.
 
-**Status: models tested once on an unseen year. [The app is online](https://tokyo-electricity-forecast.streamlit.app/). The daily forecast works on GitHub, but its automatic start is still too late for the market ([roadmap](docs/roadmap.md)).**
+**Status: models tested once on an unseen year. [The app is online](https://tokyo-electricity-forecast.streamlit.app/). The daily forecast works on GitHub, and a new schedule is on trial to have it before the market closes ([roadmap](docs/roadmap.md)).**
 
 [![The app: forecast of 28 December 2026](images/app_forecast.jpg)](https://tokyo-electricity-forecast.streamlit.app/)
 
@@ -32,8 +32,9 @@ One test, on a year that no model had seen (December 2025 to November 2026), wit
 
 `python src/forecast_daily.py` downloads the data, checks it, forecasts the next day and scores the days that are over. On GitHub,
 [a workflow](../.github/workflows/energy-daily.yml) runs it and publishes the result on the branch
-[energy-daily](https://github.com/remybelluau/machine-learning-portfolio/tree/energy-daily). The first runs were not
-started by the schedule, and came after 10:00. GitHub often starts scheduled tasks several hours late: this is still to be solved.
+[energy-daily](https://github.com/remybelluau/machine-learning-portfolio/tree/energy-daily). GitHub starts scheduled
+tasks up to 11 hours late, so the task is planned the evening before, starts during the night and
+[waits for 9:05](src/wait_for_nine.py). This schedule dates from 1 January 2027: the forecasts before it came after 10:00.
 
 - **Nothing is rewritten.** Lines are only added to [data/daily/](data/daily/), and each day is scored once.
 - **Each forecast says when it was made:** `live` before the market closes at 10:00, `late` after, `rebuilt` when it was calculated
