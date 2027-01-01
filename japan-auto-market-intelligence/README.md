@@ -10,7 +10,7 @@ fuel tanks and hydrogen tanks. It ends with one page per customer, ready for a m
 | I have... | Read |
 |---|---|
 | One minute | [What this tool tells a sales team](docs/what_this_tool_tells_a_sales_team.md) |
-| Two minutes | The [Power BI report](#power-bi-report), in six pages |
+| Two minutes | The [Power BI report](#power-bi-report), in seven pages |
 | Five minutes | An account sheet: [Toyota](accounts/toyota.md), [Honda](accounts/honda.md), [Nissan](accounts/nissan.md) |
 | More time | The [notebooks](notebooks/) and the method below |
 
@@ -74,15 +74,20 @@ these figures as orders of magnitude. See the [H2-Power notebook](notebooks/05_h
 
 ## Power BI report
 
-Six pages, one question each. Click on a page to enlarge it.
+Seven pages, one question each. Click on a page to enlarge it.
 
 | | |
 |---|---|
 | **1. Market:** who grows, and where? [![Market page](dashboard/images/1_market.jpg)](dashboard/images/1_market.jpg) | **2. Powertrains:** where do cars without a fuel tank grow? [![Powertrains page](dashboard/images/2_powertrains.jpg)](dashboard/images/2_powertrains.jpg) |
 | **3. Forecasts:** what do we expect, and how sure are we? [![Forecasts page](dashboard/images/3_forecasts.jpg)](dashboard/images/3_forecasts.jpg) | **4. C-Power:** how many fuel tanks? [![C-Power page](dashboard/images/4_cpower.jpg)](dashboard/images/4_cpower.jpg) |
-| **5. H2-Power:** how big can hydrogen be in Japan? [![H2-Power page](dashboard/images/5_h2power.jpg)](dashboard/images/5_h2power.jpg) | **6. Accounts:** what to say to this customer? [![Accounts page, here for Nissan](dashboard/images/6_accounts.jpg)](dashboard/images/6_accounts.jpg) |
+| **5. Why and what if:** what moves the demand, and what if it changes faster? [![Why and what if page, here with 10 more points of electric cars](dashboard/images/5_why_and_what_if.jpg)](dashboard/images/5_why_and_what_if.jpg) | **6. H2-Power:** how big can hydrogen be in Japan? [![H2-Power page](dashboard/images/6_h2power.jpg)](dashboard/images/6_h2power.jpg) |
+| **7. Accounts:** what to say to this customer? [![Accounts page, here for Nissan](dashboard/images/7_accounts.jpg)](dashboard/images/7_accounts.jpg) | |
 
 The numbers are shown in the French format (54,5% is 54.5%).
+
+Page 5 splits the change of the demand into two causes, then lets the reader test a case with two sliders. In the picture, electric
+cars take 10 more points of the production: 1.5 million fewer fuel tanks. This is an exercise, not a forecast. It assumes that the
+extra electric cars replace cars with a standard tank.
 
 `dashboard/` holds the [report](dashboard/report/) in the Power BI project format (text files, without the data), its
 [tables](dashboard/auto_market.xlsx), [DAX measures](dashboard/measures.dax), [theme](dashboard/theme.json) and a

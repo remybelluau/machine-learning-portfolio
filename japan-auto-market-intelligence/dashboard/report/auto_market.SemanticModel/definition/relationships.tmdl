@@ -70,3 +70,15 @@ relationship AutoDetected_e1a3f0ad-7cd7-4e1c-86b1-5884dbf9ced7
 	fromColumn: fact_h2power.scenario
 	toColumn: dim_scenario.scenario
 
+relationship 6cc40ed2-7bb1-52cb-8c8c-e3977d0b6c5c
+	fromColumn: fact_drivers.maker
+	toColumn: dim_maker.maker
+
+relationship 5b8adaa0-292d-52c3-b067-8e05cfd4b5fe
+	fromColumn: fact_drivers.region
+	toColumn: dim_region.region
+
+relationship 97c2f0aa-e84c-5b27-8f16-2066be5d2d87
+	fromColumn: fact_drivers.product
+	toColumn: dim_product.product
+

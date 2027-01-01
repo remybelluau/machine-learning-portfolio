@@ -1,0 +1,29 @@
+table what_if_production
+	lineageTag: 91240f2c-0bfb-5e1c-a043-e9e9ea661e45
+
+	column production_change
+		dataType: int64
+		formatString: +0" %";-0" %";0" %"
+		lineageTag: fe53ec0b-6ea2-5920-bdcb-325ad1eb4028
+		summarizeBy: none
+		sourceColumn: production_change
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition what_if_production = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\projets\japan-auto-market\japan-auto-market-intelligence\dashboard\auto_market.xlsx"), null, true),
+				    what_if_production_Table = Source{[Item="what_if_production",Kind="Table"]}[Data],
+				    #"Type modifié" = Table.TransformColumnTypes(what_if_production_Table,{{"production_change", Int64.Type}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_ResultType = Table
+

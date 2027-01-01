@@ -83,11 +83,29 @@ def test_jada_stays_local(tables):
     assert subprocess.run(["git", "check-ignore", "-q", path], cwd=PROJECT_DIR, check=False).returncode == 0
 
 
+def test_causes_explain_the_change_of_the_demand(tables):
+    """Last 12 months + effect of production + effect of electric cars = next 12 months."""
+    now = tables["fact_tanks_last_12m"].groupby("product")["units"].sum()
+    effects = tables["fact_drivers"].groupby("product")[["production_effect", "electrification_effect"]].sum().sum(axis=1)
+    demand = tables["fact_cpower"].query("horizon == 'Year 1' and volume_scenario == 'central' "
+                                         "and electrification_scenario == 'central'").groupby("product")["units"].sum()
+    for product in ("Fuel tank", "Pressurised fuel tank"):
+        assert abs(now[product] + effects[product] - demand[product]) < 50, product  # rounding only
+
+
+def test_sliders_can_be_neutral(tables):
+    """Zero must be on both sliders: it gives back the central forecast."""
+    production, electric = tables["what_if_production"]["production_change"], tables["what_if_electric"]["extra_points"]
+    assert 0 in set(production) and (production.min(), production.max()) == (-40, 20)
+    assert 0 in set(electric) and (electric.min(), electric.max()) == (0, 30)
+
+
 def test_report_has_its_pages_and_measures():
     report = DASHBOARD_DIR / "report"
     pages = [json.loads(file.read_text(encoding="utf-8"))["displayName"]
              for file in (report / "auto_market.Report" / "definition" / "pages").glob("*/page.json")]
-    assert sorted(pages) == sorted(["Market", "Powertrains", "Forecasts", "C-Power", "H2-Power", "Accounts"])
+    assert sorted(pages) == sorted(["Market", "Powertrains", "Forecasts", "C-Power", "Why and what if",
+                                   "H2-Power", "Accounts"])
     model = (report / "auto_market.SemanticModel" / "definition" / "tables" / "key_measures.tmdl").read_text(encoding="utf-8")
     in_report = {name.strip("'") for name in re.findall(r"^\tmeasure ('[^']+'|\S+)", model, flags=re.MULTILINE)}
     assert in_report == set(re.findall(r"MEASURE key_measures\[([^\]]+)\]", CODE))

@@ -1,4 +1,4 @@
-# Guide Power BI : ouvrir et comprendre le rapport en six pages
+# Guide Power BI : ouvrir et comprendre le rapport en sept pages
 
 | Fichier | Rôle |
 |---|---|
@@ -29,21 +29,23 @@ Les parties 1 à 5 expliquent comment le modèle a été construit. La partie 6 
 ## 2. Importer les données
 
 1. *Home > Excel workbook* (*Accueil > Classeur Excel*), puis choisis `dashboard/auto_market.xlsx`.
-2. Chaque table apparaît deux fois : la **table** (en-tête bleu) et la feuille. Coche les **18 tables**, pas les feuilles.
+2. Chaque table apparaît deux fois : la **table** (en-tête bleu) et la feuille. Coche les **21 tables**, pas les feuilles.
 3. Clique sur **Load** (*Charger*).
 
 ## 3. Relier les tables
 
-Ouvre la vue **Model** (*Modèle*). Power BI crée souvent les liens seul. Il doit y en avoir **18**, tous de type « un à
+Ouvre la vue **Model** (*Modèle*). Power BI crée souvent les liens seul. Il doit y en avoir **21**, tous de type « un à
 plusieurs » (1 → \*), avec un filtre dans un seul sens, de la table `dim_` vers l'autre.
 
 | Depuis | Colonne | Vers |
 |---|---|---|
 | `dim_date` | `month` | `fact_volumes`, `fact_forecasts`, `fact_cpower` |
-| `dim_maker` | `maker` | `fact_volumes`, `fact_forecasts`, `fact_powertrain_mix`, `fact_cpower`, `fact_tanks_last_12m`, `account_points`, `account_notes` |
-| `dim_region` | `region` | `fact_volumes`, `fact_forecasts`, `fact_cpower`, `fact_tanks_last_12m` |
-| `dim_product` | `product` | `fact_cpower`, `fact_tanks_last_12m` |
+| `dim_maker` | `maker` | `fact_volumes`, `fact_forecasts`, `fact_powertrain_mix`, `fact_cpower`, `fact_tanks_last_12m`, `fact_drivers`, `account_points`, `account_notes` |
+| `dim_region` | `region` | `fact_volumes`, `fact_forecasts`, `fact_cpower`, `fact_tanks_last_12m`, `fact_drivers` |
+| `dim_product` | `product` | `fact_cpower`, `fact_tanks_last_12m`, `fact_drivers` |
 | `dim_scenario` | `scenario` | `fact_h2power`, `fact_h2_trucks` |
+
+Les tables `what_if_production` et `what_if_electric` n'ont **aucun lien** : elles servent seulement aux deux curseurs.
 
 Ajoute les liens manquants en glissant une colonne sur l'autre, et supprime les autres.
 
@@ -67,7 +69,7 @@ sort_order* (*Outils de colonne > Trier par colonne*). Fais de même pour `dim_r
 premières couleurs sont celles de Toyota (bleu), Honda (orange) et Nissan (vert) dans tout le projet : vérifie-les sur chaque
 graphique.
 
-## 6. Comprendre les six pages
+## 6. Comprendre les sept pages
 
 La page mesure 1280 × 720. Chaque graphique a un titre qui dit **ce qu'il faut retenir**, pas seulement ce qu'il montre. Toyota est
 en bleu, Honda en orange, Nissan en vert. Les prévisions sont en violet.
@@ -78,16 +80,19 @@ en bleu, Honda en orange, Nissan en vert. Les prévisions sont en violet.
 | Powertrains | Part des voitures sans réservoir, un graphique par constructeur ; hybrides Toyota ; tableau | Les marchés publiés ne sont pas les mêmes : les trois constructeurs ne partagent pas un seul axe |
 | Forecasts | 4 cartes, production et prévision par mois, tableau par région, fourchette par an | La fourchette est calculée sur 12 mois : la tracer mois par mois serait faux |
 | C-Power | 2 cartes, demande par région, tableau par produit, 2 segments pour choisir un scénario | Sans choix dans les segments, la page montre le scénario central |
+| Why and what if | Deux causes du changement (production, électriques) ; 2 curseurs, 3 cartes, résultat par région | Dire pourquoi la demande change, puis tester un cas demandé pendant une réunion |
 | H2-Power | 3 cartes, camions, réservoirs par an, comparaison avec les hybrides Toyota | Les trois scénarios restent visibles ensemble : aucun chiffre ne peut être cité seul |
 | Accounts | 4 cartes, faits et questions à poser, points d'attention | Une seule page par client, à lire avant un rendez-vous |
 
-Le segment *Carmaker* est sur les pages Market, Forecasts, C-Power et Accounts. Sur Accounts, un seul constructeur à la fois.
+Le segment *Carmaker* est sur les pages Market, Forecasts, C-Power, Why and what if et Accounts. Sur Accounts, un seul constructeur à la fois.
 
 **À dire quand tu montres le rapport :**
 
 - Market : la baisse de Nissan dans le « Rest of the world » vient en partie d'un changement de comptage.
 - Forecasts : un changement plus petit que l'erreur habituelle (7,3 %) n'est pas un signal. La deuxième année est une hypothèse.
 - C-Power : c'est la demande des constructeurs, pas les ventes d'un fournisseur.
+- Why and what if : c'est un exercice, pas une prévision. Hypothèse : les électriques en plus remplacent des voitures à réservoir
+  classique. Les clients perdus au profit d'une marque chinoise comptent dans « Production », pas dans « Electric cars ».
 - H2-Power : ce sont des scénarios pour le Japon, pas des prévisions.
 
 ## 7. Mettre à jour chaque mois
@@ -95,7 +100,7 @@ Le segment *Carmaker* est sur les pages Market, Forecasts, C-Power et Accounts. 
 1. Lance les scripts dans l'ordre du [README](../README.md#run-it), puis `python src/powerbi.py`.
 2. Ferme le fichier Excel s'il est ouvert. Dans Power BI, actualise les tables **une par une** : vue *Table*, clic droit sur la
    table, **Refresh data** (*Actualiser les données*). Sur l'ordinateur du projet, le bouton **Refresh** (*Actualiser*), qui lit
-   les 18 tables en même temps, a manqué de mémoire.
+   toutes les tables en même temps, a manqué de mémoire.
 3. Compare de nouveau avec `check_values.md`.
 
 ## 8. Publier sans risque

@@ -203,6 +203,29 @@ table key_measures
 			    & ", data to " & FORMAT ( [Last known month], "mmmm yyyy", "en-US" )
 		lineageTag: e1e15b3e-ece9-46e5-8398-6aca955bf93d
 
+	measure 'Effect of production' = CALCULATE ( SUM ( fact_drivers[production_effect] ), fact_drivers[product] = "Fuel tank" )
+		formatString: +#,0;-#,0;0
+		lineageTag: 0b0d32fc-d4f4-5404-8c5e-ff815e199c05
+
+	measure 'Effect of electric cars' = CALCULATE ( SUM ( fact_drivers[electrification_effect] ), fact_drivers[product] = "Fuel tank" )
+		formatString: +#,0;-#,0;0
+		lineageTag: 39c76a7b-bdcd-51cf-a945-a11e9d5e4a6c
+
+	measure 'What-if fuel tanks' =
+			VAR Production = SELECTEDVALUE ( what_if_production[production_change], 0 ) / 100
+			VAR Electric = SELECTEDVALUE ( what_if_electric[extra_points], 0 ) / 100
+			RETURN
+			    SUMX (
+			        CROSSJOIN ( VALUES ( dim_maker[maker] ), VALUES ( dim_region[region] ) ),
+			        ( 1 + Production ) * MAX ( 0, [Fuel tanks next 12m] - Electric * [Forecast next 12m] )
+			    )
+		formatString: #,0
+		lineageTag: 5f306057-2907-5a82-b3f2-d994d8024f43
+
+	measure 'What-if difference' = [What-if fuel tanks] - [Fuel tanks next 12m]
+		formatString: +#,0;-#,0;0
+		lineageTag: 89865659-de06-5269-af71-fce7e7a1abed
+
 	column note
 		dataType: string
 		lineageTag: d51f1d49-bb80-425b-aa0a-90902d758dc1
