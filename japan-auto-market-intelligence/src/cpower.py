@@ -14,8 +14,8 @@ import pandas as pd
 import powertrain_mix
 from analysis import load_powertrain, load_volumes, monthly
 from build import save
-from config import CPOWER_ASSUMPTIONS_FILE, CPOWER_FILE, FORECASTS_FILE, JAPAN, MAKERS, MIX_FILE, POWERTRAIN_FILE
-from config import PRODUCTION_REGIONS, REST, SCR_FILE
+from config import CPOWER_ASSUMPTIONS_FILE, CPOWER_DRIVERS_FILE, CPOWER_FILE, FORECASTS_FILE, JAPAN, MAKERS, MIX_FILE
+from config import POWERTRAIN_FILE, PRODUCTION_REGIONS, REST, SCR_FILE
 
 TANK, PRESSURISED, SCR = "Fuel tank", "Pressurised fuel tank", "SCR system"
 PACES = ["stable", "central", "fast"]
@@ -110,6 +110,26 @@ def last_year_demand(volumes: pd.DataFrame, mix: pd.DataFrame, assumptions: pd.S
     return pd.DataFrame({"vehicles": built, **units}).round().astype(int)
 
 
+def change_drivers(demand: pd.DataFrame, last_year: pd.DataFrame) -> pd.DataFrame:
+    """Why the demand changes over the next 12 months: fewer cars, or more electric cars?
+
+    production effect      = demand if the share of electric cars stayed the same - last 12 months
+    electrification effect = demand of the central scenario - demand if the share stayed the same
+
+    The two effects add up to the whole change. The last 12 months are estimated at the mix of
+    today, so the electrification of the past year is not counted.
+    """
+    keys = ["product", "maker", "region"]
+    year = demand[(demand["month"] <= demand["last_known_month"] + pd.DateOffset(months=12))
+                  & (demand["volume_scenario"] == "central")]
+    units = year.pivot_table(index=keys, columns="electrification_scenario", values="units", aggfunc="sum")
+    last = last_year.drop(columns="vehicles", errors="ignore").rename_axis(columns="product").stack()
+    last = last.reorder_levels(keys).reindex(units.index)
+    return pd.DataFrame({"last_12m": last, "production_effect": units["stable"] - last,
+                         "electrification_effect": units["central"] - units["stable"],
+                         "next_12m": units["central"]}).astype(int).reset_index()
+
+
 def years_until_fall(volumes: pd.DataFrame, mix: pd.DataFrame, assumptions: pd.Series, fall: float = 0.10,
                      regions: list[str] = PRODUCTION_REGIONS, last: int = 30) -> pd.DataFrame:
     """Years before the demand falls by 10% because of electric cars alone.
@@ -179,11 +199,15 @@ def main() -> None:
     save(mix, MIX_FILE)
     table = build_demand(forecasts, volumes, mix, assumptions)
     save(table, CPOWER_FILE)
+    drivers = change_drivers(table, last_year_demand(volumes, mix, assumptions))
+    save(drivers, CPOWER_DRIVERS_FILE)
 
     year = table[table["month"] <= table["last_known_month"] + pd.DateOffset(months=12)]
     print("Tanks needed over the next 12 months (central volumes):")
     print(year[year["volume_scenario"] == "central"].pivot_table(
         index=["product", "maker"], columns="electrification_scenario", values="units", aggfunc="sum")[PACES])
+    print("\nWhy the demand changes (central scenario):")
+    print(drivers.groupby(["product", "maker"])[["last_12m", "production_effect", "electrification_effect", "next_12m"]].sum())
     print("\nCheck against published sales:")
     print(check_with_sales(volumes, mix, assumptions).to_string(index=False))
     if POWERTRAIN_FILE.exists():

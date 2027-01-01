@@ -150,6 +150,26 @@ DEFINE
     MEASURE key_measures[Tanks change] =
         DIVIDE ( [Tanks next 12m] - [Tanks last 12m], [Tanks last 12m] )
 
+    // --- Why and what if: standard fuel tanks, next 12 months -------------------------
+    MEASURE key_measures[Effect of production] =
+        CALCULATE ( SUM ( fact_drivers[production_effect] ), fact_drivers[product] = "Fuel tank" )
+
+    MEASURE key_measures[Effect of electric cars] =
+        CALCULATE ( SUM ( fact_drivers[electrification_effect] ), fact_drivers[product] = "Fuel tank" )
+
+    // ASSUMPTION: the extra electric cars replace cars with a standard tank
+    MEASURE key_measures[What-if fuel tanks] =
+        VAR Production = SELECTEDVALUE ( what_if_production[production_change], 0 ) / 100
+        VAR Electric = SELECTEDVALUE ( what_if_electric[extra_points], 0 ) / 100
+        RETURN
+            SUMX (
+                CROSSJOIN ( VALUES ( dim_maker[maker] ), VALUES ( dim_region[region] ) ),
+                ( 1 + Production ) * MAX ( 0, [Fuel tanks next 12m] - Electric * [Forecast next 12m] )
+            )
+
+    MEASURE key_measures[What-if difference] =
+        [What-if fuel tanks] - [Fuel tanks next 12m]
+
     // --- H2-Power (Japan): the central scenario is used when nothing is selected ------
     MEASURE key_measures[Hydrogen tanks] =
         VAR Scenario = SELECTEDVALUE ( dim_scenario[scenario], "central" )
@@ -184,6 +204,8 @@ EVALUATE
         "Without fuel tank", [Without fuel tank],
         "Forecast next 12m", [Forecast next 12m],
         "Fuel tanks next 12m", [Fuel tanks next 12m],
-        "Pressurised tanks next 12m", [Pressurised tanks next 12m]
+        "Pressurised tanks next 12m", [Pressurised tanks next 12m],
+        "Effect of production", [Effect of production],
+        "Effect of electric cars", [Effect of electric cars]
     )
 ORDER BY dim_maker[sort_order]

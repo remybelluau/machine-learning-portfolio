@@ -241,6 +241,45 @@
             "width": 234
           },
           "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2902.2339530255708,
+            "y": 453.98037005343235
+          },
+          "nodeIndex": "fact_drivers",
+          "nodeLineageTag": "15100220-e0db-59d7-8827-2a529b7e912f",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3186.2339530255708,
+            "y": 501.98037005343235
+          },
+          "nodeIndex": "what_if_electric",
+          "nodeLineageTag": "983adae4-32de-5d2d-8da7-4028493fae1e",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3470.2339530255708,
+            "y": 501.98037005343235
+          },
+          "nodeIndex": "what_if_production",
+          "nodeLineageTag": "91240f2c-0bfb-5e1c-a043-e9e9ea661e45",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
         }
       ],
       "name": "Toutes les tables",

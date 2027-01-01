@@ -1,0 +1,29 @@
+table what_if_electric
+	lineageTag: 983adae4-32de-5d2d-8da7-4028493fae1e
+
+	column extra_points
+		dataType: int64
+		formatString: +0" points";-0" points";0" points"
+		lineageTag: 9307047c-bfcb-5dbb-b53d-0b95c8a20efc
+		summarizeBy: none
+		sourceColumn: extra_points
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition what_if_electric = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\projets\japan-auto-market\japan-auto-market-intelligence\dashboard\auto_market.xlsx"), null, true),
+				    what_if_electric_Table = Source{[Item="what_if_electric",Kind="Table"]}[Data],
+				    #"Type modifié" = Table.TransformColumnTypes(what_if_electric_Table,{{"extra_points", Int64.Type}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_ResultType = Table
+

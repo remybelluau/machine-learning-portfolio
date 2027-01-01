@@ -8,7 +8,7 @@ import pytest
 import cpower
 import powertrain_mix
 from analysis import load_volumes
-from config import CPOWER_FILE, FORECASTS_FILE, JAPAN, MIX_FILE, PROJECT_DIR, SCR_FILE
+from config import CPOWER_DRIVERS_FILE, CPOWER_FILE, FORECASTS_FILE, JAPAN, MIX_FILE, PROJECT_DIR, SCR_FILE
 
 
 @pytest.fixture(scope="module")
@@ -112,3 +112,39 @@ def test_years_until_fall(mix):
     assert (table["fast"] <= table["central"]).all()
     # Plug-in hybrids keep a tank: all tanks together last at least as long as standard ones
     assert (table.loc["all tanks"] >= table.loc["standard tanks"]).all()
+
+
+@pytest.fixture(scope="module")
+def drivers(demand, mix):
+    return cpower.change_drivers(demand, cpower.last_year_demand(load_volumes(), mix, cpower.load_assumptions()))
+
+
+def test_drivers_by_hand():
+    """1,000 cars, 10% electric. Next year 900 cars, 12% electric: -90 tanks from production, -18 from electric cars."""
+    keys = {"maker": "Honda", "region": JAPAN, "product": cpower.TANK, "volume_scenario": "central",
+            "last_known_month": pd.Timestamp("2026-10-01"), "month": pd.Timestamp("2026-11-01")}
+    demand = pd.DataFrame([{**keys, "electrification_scenario": "stable", "units": 810},
+                           {**keys, "electrification_scenario": "central", "units": 792}])
+    last = pd.DataFrame({cpower.TANK: [900]}, index=pd.MultiIndex.from_tuples([("Honda", JAPAN)], names=["maker", "region"]))
+    row = cpower.change_drivers(demand, last).iloc[0]
+    assert [row["last_12m"], row["production_effect"], row["electrification_effect"], row["next_12m"]] == [900, -90, -18, 792]
+
+
+def test_drivers_explain_the_whole_change(drivers, demand, mix):
+    explained = drivers["last_12m"] + drivers["production_effect"] + drivers["electrification_effect"]
+    assert (explained == drivers["next_12m"]).all()
+    year = demand[demand["month"] <= demand["last_known_month"] + pd.DateOffset(months=12)]
+    central = year.query("volume_scenario == 'central' and electrification_scenario == 'central'")
+    assert drivers["next_12m"].sum() == central["units"].sum()
+    # No tank is lost: Honda no longer builds cars in Europe, so this pair has no line and no tank
+    last = cpower.last_year_demand(load_volumes(), mix, cpower.load_assumptions())
+    assert drivers["last_12m"].sum() == last[[cpower.TANK, cpower.PRESSURISED]].sum().sum()
+
+
+def test_electric_cars_only_remove_standard_tanks(drivers):
+    effect = drivers.set_index("product")["electrification_effect"]
+    assert (effect[cpower.TANK] <= 0).all() and (effect[cpower.PRESSURISED] >= 0).all()
+
+
+def test_drivers_file_is_up_to_date(drivers):
+    pd.testing.assert_frame_equal(pd.read_csv(CPOWER_DRIVERS_FILE), drivers, check_dtype=False)

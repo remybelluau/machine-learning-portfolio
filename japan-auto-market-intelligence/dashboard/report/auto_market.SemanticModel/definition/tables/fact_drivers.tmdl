@@ -1,0 +1,57 @@
+table fact_drivers
+	lineageTag: 15100220-e0db-59d7-8827-2a529b7e912f
+
+	column maker
+		dataType: string
+		lineageTag: fdbdb917-08d7-5f27-9df8-f8e41f552a92
+		summarizeBy: none
+		sourceColumn: maker
+
+		annotation SummarizationSetBy = User
+
+	column region
+		dataType: string
+		lineageTag: 444412aa-8a2e-5fd9-9fd5-81d42bbe83e9
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = User
+
+	column product
+		dataType: string
+		lineageTag: 9bd2115c-4655-570c-bff8-eb5c3577d315
+		summarizeBy: none
+		sourceColumn: product
+
+		annotation SummarizationSetBy = User
+
+	column production_effect
+		dataType: int64
+		formatString: 0
+		lineageTag: 4b5611cf-1e94-5ad5-aa61-f8d2768aa7ba
+		summarizeBy: sum
+		sourceColumn: production_effect
+
+		annotation SummarizationSetBy = User
+
+	column electrification_effect
+		dataType: int64
+		formatString: 0
+		lineageTag: 87fb35ee-9aef-5dad-a71c-df732f3128d9
+		summarizeBy: sum
+		sourceColumn: electrification_effect
+
+		annotation SummarizationSetBy = User
+
+	partition fact_drivers = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\projets\japan-auto-market\japan-auto-market-intelligence\dashboard\auto_market.xlsx"), null, true),
+				    fact_drivers_Table = Source{[Item="fact_drivers",Kind="Table"]}[Data],
+				    #"Type modifié" = Table.TransformColumnTypes(fact_drivers_Table,{{"maker", type text}, {"region", type text}, {"product", type text}, {"production_effect", Int64.Type}, {"electrification_effect", Int64.Type}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_ResultType = Table
+

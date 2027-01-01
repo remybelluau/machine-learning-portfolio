@@ -1,0 +1,29 @@
+product,maker,region,last_12m,production_effect,electrification_effect,next_12m
+Fuel tank,Honda,China,413116,-132350,0,280766
+Fuel tank,Honda,Japan,674646,22899,-3808,693737
+Fuel tank,Honda,North America,1620232,83257,0,1703489
+Fuel tank,Honda,Rest of the world,489279,-41228,-86,447965
+Fuel tank,Nissan,China,379867,-110269,-7611,261987
+Fuel tank,Nissan,Europe,230541,-11564,-6576,212401
+Fuel tank,Nissan,Japan,549279,-37597,-5111,506571
+Fuel tank,Nissan,North America,1082116,-27547,-1015,1053554
+Fuel tank,Nissan,Rest of the world,240872,-6658,0,234214
+Fuel tank,Toyota,China,1288389,-412,-13439,1274538
+Fuel tank,Toyota,Europe,724344,-12216,-7391,704737
+Fuel tank,Toyota,Japan,3114715,44961,-29986,3129690
+Fuel tank,Toyota,North America,1991693,104085,-22825,2072953
+Fuel tank,Toyota,Rest of the world,1900796,16358,-20599,1896555
+Pressurised fuel tank,Honda,China,1315,-420,0,895
+Pressurised fuel tank,Honda,Japan,2554,86,0,2640
+Pressurised fuel tank,Honda,North America,0,0,0,0
+Pressurised fuel tank,Honda,Rest of the world,0,0,0,0
+Pressurised fuel tank,Nissan,China,42594,-12365,7613,37842
+Pressurised fuel tank,Nissan,Europe,0,0,0,0
+Pressurised fuel tank,Nissan,Japan,562,-38,143,667
+Pressurised fuel tank,Nissan,North America,3771,-95,1013,4689
+Pressurised fuel tank,Nissan,Rest of the world,0,0,0,0
+Pressurised fuel tank,Toyota,China,37647,-12,3151,40786
+Pressurised fuel tank,Toyota,Europe,21165,-357,1732,22540
+Pressurised fuel tank,Toyota,Japan,81452,1175,6930,89557
+Pressurised fuel tank,Toyota,North America,58198,3039,5354,66591
+Pressurised fuel tank,Toyota,Rest of the world,55541,478,4831,60850

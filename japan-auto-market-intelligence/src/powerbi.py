@@ -17,6 +17,7 @@ from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.table import Table, TableStyleInfo
 
 import accounts
+import cpower
 import h2power
 from analysis import export_share, load_powertrain, load_volumes
 from config import DASHBOARD_DIR, H2POWER_FILE, MAKERS, POWERBI_CHECK_FILE
@@ -86,6 +87,11 @@ def build_tables() -> dict[str, pd.DataFrame]:
         "fact_cpower": demand.assign(horizon=horizon(demand))[
             ["month", "maker", "region", "product", "horizon", "volume_scenario", "electrification_scenario", "units"]],
         "fact_tanks_last_12m": tanks_now,
+        "fact_drivers": cpower.change_drivers(demand, data["tanks_now"])[
+            ["maker", "region", "product", "production_effect", "electrification_effect"]],
+        # Sliders of the "what if" page. They are linked to no other table
+        "what_if_production": pd.DataFrame({"production_change": range(-40, 21, 5)}),
+        "what_if_electric": pd.DataFrame({"extra_points": range(0, 31)}),
         "fact_h2power": pd.read_csv(H2POWER_FILE),
         "fact_h2_trucks": trucks.rename_axis("year").stack().round().astype(int).rename_axis(
             ["year", "scenario"]).rename("trucks").reset_index(),
@@ -136,6 +142,9 @@ def check_values(tables: dict[str, pd.DataFrame]) -> pd.DataFrame:
                                         "and electrification_scenario == 'central'")
     tanks = tanks.pivot_table(index="maker", columns="product", values="units", aggfunc="sum")
 
+    effects = tables["fact_drivers"].query("product == 'Fuel tank'").groupby("maker")[
+        ["production_effect", "electrification_effect"]].sum()
+
     def total(table: pd.DataFrame, indicator: str) -> pd.Series:
         return table[table["indicator"] == indicator].groupby("maker")["units"].sum()
 
@@ -150,6 +159,8 @@ def check_values(tables: dict[str, pd.DataFrame]) -> pd.DataFrame:
         "Forecast next 12m": ahead,
         "Fuel tanks next 12m": tanks["Fuel tank"],
         "Pressurised tanks next 12m": tanks["Pressurised fuel tank"],
+        "Effect of production": effects["production_effect"],
+        "Effect of electric cars": effects["electrification_effect"],
     }).loc[MAKERS]
 
 

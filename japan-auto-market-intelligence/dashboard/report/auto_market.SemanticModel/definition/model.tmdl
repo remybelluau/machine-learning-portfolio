@@ -9,7 +9,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["account_notes","account_points","dim_date","dim_maker","dim_product","dim_region","dim_scenario","fact_cpower","fact_forecasts","fact_h2_trucks","fact_h2power","fact_powertrain_mix","fact_tanks_last_12m","fact_toyota_history","fact_volumes","key_measures","known_events","model_scores"]
+annotation PBI_QueryOrder = ["account_notes","account_points","dim_date","dim_maker","dim_product","dim_region","dim_scenario","fact_cpower","fact_forecasts","fact_h2_trucks","fact_h2power","fact_powertrain_mix","fact_tanks_last_12m","fact_toyota_history","fact_volumes","key_measures","known_events","model_scores","fact_drivers","what_if_electric","what_if_production"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
@@ -31,6 +31,9 @@ ref table fact_volumes
 ref table key_measures
 ref table known_events
 ref table model_scores
+ref table fact_drivers
+ref table what_if_electric
+ref table what_if_production
 
 ref cultureInfo fr-FR
 
