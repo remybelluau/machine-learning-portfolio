@@ -83,6 +83,22 @@ Parts needed by the carmakers (not the sales of one supplier), by month, maker a
 
 SCR systems are only estimated for diesel passenger cars sold in Japan, in `data/processed/local/` (JADA data, not in Git).
 
+## `data/processed/cpower_drivers.csv`
+
+Why the demand changes between the last and the next 12 months, by product, maker and region (central scenario).
+
+| Column | Meaning |
+|---|---|
+| `last_12m`, `next_12m` | Number of parts. The last 12 months are an estimate, at the mix of today |
+| `production_effect` | Change due to the number of cars built, if the share of electric cars stayed the same |
+| `electrification_effect` | Change due to the growing share of electric and plug-in cars. The past year is not counted |
+
+`last_12m` + `production_effect` + `electrification_effect` = `next_12m`. For standard tanks, the electrification effect also
+includes the plug-in hybrids: they move to a pressurised tank.
+
+**Only the electric cars of the carmaker itself are counted.** When buyers in China leave Honda for an electric car of a Chinese
+brand, Honda builds fewer cars: this loss is in `production_effect`.
+
 ## `data/processed/h2power_demand.csv`
 
 Scenarios for Japan, by year (2026 to 2035) and `vehicle_type` (`light truck`, `heavy truck`, `Toyota car`). `vehicles` are new
