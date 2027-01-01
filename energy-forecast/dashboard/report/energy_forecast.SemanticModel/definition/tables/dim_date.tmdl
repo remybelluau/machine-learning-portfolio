@@ -1,0 +1,106 @@
+table dim_date
+	lineageTag: ad0af9f6-280e-563f-8d1d-74fa3b8f24de
+
+	column date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 7b80af48-57e8-59d2-97e8-7260bf8a90dc
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: b47f0ef6-fbcc-5b25-8ed6-806deb5098ff
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = User
+
+	column month_start
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: e1fe9c41-aeec-59c5-b905-3555f6a258ec
+		summarizeBy: none
+		sourceColumn: month_start
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column month_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 64eef19d-9e08-50bd-bee4-f050079c9dc2
+		summarizeBy: none
+		sourceColumn: month_number
+
+		annotation SummarizationSetBy = User
+
+	column month_name
+		dataType: string
+		lineageTag: 0cdc5874-077b-5b44-8308-f70e70b12a65
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: month_number
+
+		annotation SummarizationSetBy = User
+
+	column weekday_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 07b72235-187d-59e2-8d8c-1e9a247355fe
+		summarizeBy: none
+		sourceColumn: weekday_number
+
+		annotation SummarizationSetBy = User
+
+	column weekday_name
+		dataType: string
+		lineageTag: 97083914-651a-55d5-b00b-d9dcf7717817
+		summarizeBy: none
+		sourceColumn: weekday_name
+		sortByColumn: weekday_number
+
+		annotation SummarizationSetBy = User
+
+	column season
+		dataType: string
+		lineageTag: b4ebcffd-1cc8-5e06-8302-4cb17dde6f59
+		summarizeBy: none
+		sourceColumn: season
+
+		annotation SummarizationSetBy = User
+
+	column kind_of_day
+		dataType: string
+		lineageTag: 5f2f9030-e9e7-5d29-9ec7-5b439e7b3686
+		summarizeBy: none
+		sourceColumn: kind_of_day
+
+		annotation SummarizationSetBy = User
+
+	column period
+		dataType: string
+		lineageTag: 99fef196-57cf-5673-95c1-6c8df2506e8f
+		summarizeBy: none
+		sourceColumn: period
+
+		annotation SummarizationSetBy = User
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\projets\portfolio-energy\energy-forecast\dashboard\energy_forecast.xlsx"), null, true),
+				    dim_date_Table = Source{[Item="dim_date",Kind="Table"]}[Data],
+				    #"Changed type" = Table.TransformColumnTypes(dim_date_Table,{{"date", type date}, {"year", Int64.Type}, {"month_start", type date}, {"month_number", Int64.Type}, {"month_name", type text}, {"weekday_number", Int64.Type}, {"weekday_name", type text}, {"season", type text}, {"kind_of_day", type text}, {"period", type text}})
+				in
+				    #"Changed type"
+
+	annotation PBI_ResultType = Table
+

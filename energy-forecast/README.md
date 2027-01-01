@@ -46,7 +46,7 @@ tasks up to 11 hours late, so the task is planned the evening before, starts dur
 **[The app](https://tokyo-electricity-forecast.streamlit.app/)**, in English and French, shows the forecast, its intervals, the real demand once it is known, and the track record:
 To open it on a computer: `streamlit run app/streamlit_app.py`
 
-**The Power BI report** has its data, its formulas and [a guide in French](dashboard/GUIDE_POWER_BI.md). The report itself is still to be built.
+**The Power BI report** has its data, its formulas and [a guide in French](dashboard/GUIDE_POWER_BI.md). The model and the first page are [built](dashboard/report/); two pages are still to be built.
 
 ## How it was built: the development year
 

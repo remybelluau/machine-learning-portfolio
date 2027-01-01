@@ -1,0 +1,42 @@
+table fact_cost
+	lineageTag: 77d8738b-ff64-541a-900a-2b7bb775e7d2
+
+	column date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 8102429b-bf0d-5b65-8731-e3f01f8d0d56
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column forecast
+		dataType: string
+		lineageTag: edd3db9c-d729-54e2-a6a5-2e4167b643f5
+		summarizeBy: none
+		sourceColumn: forecast
+
+		annotation SummarizationSetBy = User
+
+	column cost_million_yen
+		dataType: double
+		lineageTag: cc2bd33a-5d4d-5e94-aab3-0a02b516340e
+		summarizeBy: none
+		sourceColumn: cost_million_yen
+
+		annotation SummarizationSetBy = User
+
+	partition fact_cost = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\projets\portfolio-energy\energy-forecast\dashboard\energy_forecast.xlsx"), null, true),
+				    fact_cost_Table = Source{[Item="fact_cost",Kind="Table"]}[Data],
+				    #"Changed type" = Table.TransformColumnTypes(fact_cost_Table,{{"date", type date}, {"forecast", type text}, {"cost_million_yen", type number}})
+				in
+				    #"Changed type"
+
+	annotation PBI_ResultType = Table
+

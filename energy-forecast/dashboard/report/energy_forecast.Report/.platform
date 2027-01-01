@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "energy_forecast"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "b729f0bf-6774-5d23-8895-95850f4324d2"
+  }
+}

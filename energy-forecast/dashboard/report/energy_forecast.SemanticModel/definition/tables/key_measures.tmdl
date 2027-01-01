@@ -1,0 +1,89 @@
+table key_measures
+	lineageTag: aecbdda2-9cac-5c2f-9f04-ba02902479e0
+
+	measure 'Average error MW' = AVERAGE ( fact_errors[mae_mw] )
+		formatString: #,0
+		lineageTag: 97d05867-1f39-57fe-ae35-38ac4d88bbd7
+
+	measure 'Average error %' = AVERAGE ( fact_errors[mape] )
+		formatString: 0.0%
+		lineageTag: 6f7976f0-902f-541f-82b9-7e8076a6223d
+
+	measure 'Model error MW' = CALCULATE ( [Average error MW], dim_forecast[forecast] = "Model" )
+		formatString: #,0
+		lineageTag: f663c24d-0e49-5565-b1d4-73be87d5dcb1
+
+	measure 'Model error %' = CALCULATE ( [Average error %], dim_forecast[forecast] = "Model" )
+		formatString: 0.0%
+		lineageTag: e9b7a905-a7d3-5ab2-904f-ef915992ba99
+
+	measure 'Rule error MW' = CALCULATE ( [Average error MW], dim_forecast[forecast] = "Simple rule" )
+		formatString: #,0
+		lineageTag: a5e07d90-6314-578b-9ae8-7e390e29c634
+
+	measure 'Error avoided' = DIVIDE ( [Rule error MW] - [Model error MW], [Rule error MW] )
+		formatString: 0.0%
+		lineageTag: e4a5a2d6-b62a-5838-b873-77f9c2289f10
+
+	/// Share of the days when the model was closer than the simple rule
+	measure 'Days won' =
+			VAR ScoredDays =
+			    FILTER ( VALUES ( dim_date[date] ), NOT ISBLANK ( [Model error MW] ) && NOT ISBLANK ( [Rule error MW] ) )
+			RETURN
+			    DIVIDE ( COUNTROWS ( FILTER ( ScoredDays, [Model error MW] < [Rule error MW] ) ), COUNTROWS ( ScoredDays ) )
+		formatString: 0.0%
+		lineageTag: 6d0918d6-026e-50ae-882d-cd57377b64d4
+
+	measure 'Model cost' = CALCULATE ( SUM ( fact_cost[cost_million_yen] ), dim_forecast[forecast] = "Model" )
+		formatString: 0.0
+		lineageTag: 190f697c-49c3-5f55-8216-3078817e12c1
+
+	measure 'Rule cost' = CALCULATE ( SUM ( fact_cost[cost_million_yen] ), dim_forecast[forecast] = "Simple rule" )
+		formatString: 0.0
+		lineageTag: 73c7e3ee-7831-56cf-bb45-67601cd98a27
+
+	measure 'Inside the interval' = DIVIDE ( SUMX ( fact_intervals, fact_intervals[inside] * fact_intervals[days] ), SUM ( fact_intervals[days] ) )
+		formatString: 0.0%
+		lineageTag: 874040fd-f48e-540f-beac-2be3633cf57e
+
+	measure 'Next day' = CALCULATE ( MAX ( fact_daily[date] ), REMOVEFILTERS () )
+		formatString: d mmmm yyyy
+		lineageTag: 6ed405c9-9229-515c-8740-2033c7abf3dd
+
+	measure 'Next peak GW' =
+			VAR LastDay = [Next day]
+			RETURN
+			    CALCULATE ( SUM ( fact_daily[peak_mw] ), REMOVEFILTERS (), fact_daily[date] = LastDay ) / 1000
+		formatString: 0.0
+		lineageTag: 76944e4b-cbf0-502e-885e-1b7104be2636
+
+	/// Only the forecasts really made before 10:00 the day before
+	measure 'Live days scored' = COUNTROWS ( FILTER ( fact_daily, fact_daily[made] = "live" && NOT ISBLANK ( fact_daily[mae_mw] ) ) ) + 0
+		formatString: #,0
+		lineageTag: 7e117cbb-2718-5173-a479-f5b10925459c
+
+	measure 'Live error MW' = CALCULATE ( AVERAGE ( fact_daily[mae_mw] ), fact_daily[made] = "live" )
+		formatString: #,0
+		lineageTag: 983ea0c5-3403-5690-88d3-c1176b532aa4
+
+	column note
+		dataType: string
+		isHidden
+		lineageTag: 719fab76-e5bd-56cd-9b14-389ad4c7280a
+		summarizeBy: none
+		sourceColumn: note
+
+		annotation SummarizationSetBy = User
+
+	partition key_measures = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\projets\portfolio-energy\energy-forecast\dashboard\energy_forecast.xlsx"), null, true),
+				    key_measures_Table = Source{[Item="key_measures",Kind="Table"]}[Data],
+				    #"Changed type" = Table.TransformColumnTypes(key_measures_Table,{{"note", type text}})
+				in
+				    #"Changed type"
+
+	annotation PBI_ResultType = Table
+

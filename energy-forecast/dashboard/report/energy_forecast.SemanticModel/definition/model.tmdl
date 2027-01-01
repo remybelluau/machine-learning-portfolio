@@ -1,0 +1,25 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["dim_date","dim_forecast","fact_errors","fact_cost","fact_intervals","fact_daily","key_measures"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table dim_date
+ref table dim_forecast
+ref table fact_errors
+ref table fact_cost
+ref table fact_intervals
+ref table fact_daily
+ref table key_measures
+
+ref cultureInfo en-US
+

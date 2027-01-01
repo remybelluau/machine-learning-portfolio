@@ -1,0 +1,33 @@
+table dim_forecast
+	lineageTag: 2aef54ad-1ff3-53ad-ac58-79dac784a0a1
+
+	column forecast
+		dataType: string
+		lineageTag: 21d52447-07c5-57e8-bd25-f57a6d920a3b
+		summarizeBy: none
+		sourceColumn: forecast
+		sortByColumn: sort_order
+
+		annotation SummarizationSetBy = User
+
+	column sort_order
+		dataType: int64
+		formatString: 0
+		lineageTag: 4f3ac625-613f-5330-8757-58634ac2a737
+		summarizeBy: none
+		sourceColumn: sort_order
+
+		annotation SummarizationSetBy = User
+
+	partition dim_forecast = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\projets\portfolio-energy\energy-forecast\dashboard\energy_forecast.xlsx"), null, true),
+				    dim_forecast_Table = Source{[Item="dim_forecast",Kind="Table"]}[Data],
+				    #"Changed type" = Table.TransformColumnTypes(dim_forecast_Table,{{"forecast", type text}, {"sort_order", Int64.Type}})
+				in
+				    #"Changed type"
+
+	annotation PBI_ResultType = Table
+

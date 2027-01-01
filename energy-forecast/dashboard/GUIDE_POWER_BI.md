@@ -9,7 +9,11 @@
 
 **La question du rapport :** un fournisseur d'électricité peut-il se fier à cette prévision, et quand doit-il se méfier ?
 
-Les formules n'ont pas encore été lancées dans Power BI. En cas d'erreur, copie le message.
+**Déjà fait dans [report/energy_forecast.pbip](report/energy_forecast.pbip) :** les parties 1 à 3 et la page 1. Les formules ont été vérifiées dans
+Power BI le 1er janvier 2027 : elles donnent les valeurs de `check_values.md`. **Il te reste les pages 2 et 3 (partie 4) et les choix de la partie 5.**
+
+Pour commencer : ferme les autres rapports (mémoire), ouvre le fichier, puis clique sur **Refresh now** (*Actualiser maintenant*).
+Les parties 1 à 3 restent ici pour que tu puisses les expliquer. En cas d'erreur, copie le message.
 
 ## 1. Importer les données
 
@@ -46,7 +50,7 @@ Trie trois colonnes avec *Column tools > Sort by column* (*Outils de colonne > T
 
 Chaque titre dit **ce qu'il faut retenir**. Modèle en bleu, règle simple en orange, sur toutes les pages.
 
-### Page 1. Peut-on s'y fier ?
+### Page 1. Peut-on s'y fier ? (déjà construite, titres à relire)
 
 Filtre de page : `dim_date[period]` = *Final test*.
 
@@ -92,4 +96,4 @@ September. » Sans cette phrase, la page dirait plus que ce que l'étude prouve.
 `python src/powerbi.py` lit la dernière prévision et réécrit le classeur. Ferme Excel avant. Dans Power BI, clique sur **Refresh**
 (*Actualiser*), puis compare de nouveau avec `check_values.md`.
 
-Enregistre le rapport au format projet (`.pbip`) dans `dashboard/report/`, comme pour le projet automobile.
+Le rapport est au format projet (`.pbip`) dans `dashboard/report/`, comme pour le projet automobile. Enregistre avec Ctrl + S.

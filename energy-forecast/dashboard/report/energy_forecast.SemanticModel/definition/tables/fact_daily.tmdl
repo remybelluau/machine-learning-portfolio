@@ -1,0 +1,115 @@
+table fact_daily
+	lineageTag: aea06abf-3bed-5970-ab34-af1d09f3fba5
+
+	column date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 15058736-6ae6-5d6d-8a7f-f867692ca810
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column made
+		dataType: string
+		lineageTag: d7e4a46c-9bcb-5383-8a49-63b90fee563d
+		summarizeBy: none
+		sourceColumn: made
+
+		annotation SummarizationSetBy = User
+
+	column peak_mw
+		dataType: double
+		lineageTag: 75a027b0-5625-5648-b610-6d23e5e85425
+		summarizeBy: none
+		sourceColumn: peak_mw
+
+		annotation SummarizationSetBy = User
+
+	column peak_hour
+		dataType: int64
+		formatString: 0
+		lineageTag: 87170ee3-407b-57f3-a323-7d6d94a21ad5
+		summarizeBy: none
+		sourceColumn: peak_hour
+
+		annotation SummarizationSetBy = User
+
+	column energy_gwh
+		dataType: double
+		lineageTag: a5831058-c90b-53d1-9794-49d81b1e5276
+		summarizeBy: none
+		sourceColumn: energy_gwh
+
+		annotation SummarizationSetBy = User
+
+	column very_high_probability
+		dataType: double
+		lineageTag: 811738df-0578-53a3-8236-3c6f9307822a
+		summarizeBy: none
+		sourceColumn: very_high_probability
+
+		annotation SummarizationSetBy = User
+
+	column temperature_min
+		dataType: double
+		lineageTag: 8c79abcb-0585-5f9b-a0e4-3b515075d6d9
+		summarizeBy: none
+		sourceColumn: temperature_min
+
+		annotation SummarizationSetBy = User
+
+	column temperature_max
+		dataType: double
+		lineageTag: 1b02d20f-e144-59d4-859f-b098339c6d72
+		summarizeBy: none
+		sourceColumn: temperature_max
+
+		annotation SummarizationSetBy = User
+
+	column solar_gwh
+		dataType: double
+		lineageTag: ad1463b4-3b2d-56e3-bc02-377c57afe518
+		summarizeBy: none
+		sourceColumn: solar_gwh
+
+		annotation SummarizationSetBy = User
+
+	column mae_mw
+		dataType: double
+		lineageTag: d3e5bf69-21e1-5ef4-bfae-6cb866cbad0b
+		summarizeBy: none
+		sourceColumn: mae_mw
+
+		annotation SummarizationSetBy = User
+
+	column rule_mae_mw
+		dataType: double
+		lineageTag: 142cc7bf-f62d-56b1-a0cf-de1c5db0acac
+		summarizeBy: none
+		sourceColumn: rule_mae_mw
+
+		annotation SummarizationSetBy = User
+
+	column demand_inside_80_pct
+		dataType: double
+		lineageTag: e42d58e8-f76d-5761-9e06-7a2f337f0db9
+		summarizeBy: none
+		sourceColumn: demand_inside_80_pct
+
+		annotation SummarizationSetBy = User
+
+	partition fact_daily = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\projets\portfolio-energy\energy-forecast\dashboard\energy_forecast.xlsx"), null, true),
+				    fact_daily_Table = Source{[Item="fact_daily",Kind="Table"]}[Data],
+				    #"Changed type" = Table.TransformColumnTypes(fact_daily_Table,{{"date", type date}, {"made", type text}, {"peak_mw", type number}, {"peak_hour", Int64.Type}, {"energy_gwh", type number}, {"very_high_probability", type number}, {"temperature_min", type number}, {"temperature_max", type number}, {"solar_gwh", type number}, {"mae_mw", type number}, {"rule_mae_mw", type number}, {"demand_inside_80_pct", type number}})
+				in
+				    #"Changed type"
+
+	annotation PBI_ResultType = Table
+

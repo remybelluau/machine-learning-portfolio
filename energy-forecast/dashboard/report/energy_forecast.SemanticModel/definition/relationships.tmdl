@@ -1,0 +1,20 @@
+relationship 8c83a4bc-cf9c-5db2-8de6-b2d8ed6bccaa
+	fromColumn: fact_errors.date
+	toColumn: dim_date.date
+
+relationship 9224091b-4139-5f8c-bc29-7b832f202845
+	fromColumn: fact_cost.date
+	toColumn: dim_date.date
+
+relationship 5bd95f88-47bc-5b7c-986a-b448a8348945
+	fromColumn: fact_daily.date
+	toColumn: dim_date.date
+
+relationship a3ce2f8a-2235-5e1d-bd39-6dabdfa30ca4
+	fromColumn: fact_errors.forecast
+	toColumn: dim_forecast.forecast
+
+relationship 7efd912b-0e6f-5ff4-a53d-93fcb1d29c2d
+	fromColumn: fact_cost.forecast
+	toColumn: dim_forecast.forecast
+

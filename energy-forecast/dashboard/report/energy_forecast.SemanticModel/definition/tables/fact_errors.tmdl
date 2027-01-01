@@ -1,0 +1,58 @@
+table fact_errors
+	lineageTag: ced4e165-4789-5b84-9b10-06f8c356fc96
+
+	column date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: a4975e21-056c-52f1-bdda-079a208fd7ae
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column forecast
+		dataType: string
+		lineageTag: 6b41b9a3-fe8f-5bce-9b2c-26690ba0b6ff
+		summarizeBy: none
+		sourceColumn: forecast
+
+		annotation SummarizationSetBy = User
+
+	column mae_mw
+		dataType: double
+		lineageTag: 8ed3c5c7-abf9-5403-944c-711d4398a5d1
+		summarizeBy: none
+		sourceColumn: mae_mw
+
+		annotation SummarizationSetBy = User
+
+	column mape
+		dataType: double
+		lineageTag: 5e318a54-3c36-5476-8463-d0c6f022498e
+		summarizeBy: none
+		sourceColumn: mape
+
+		annotation SummarizationSetBy = User
+
+	column peak_error_mw
+		dataType: double
+		lineageTag: e993d1a8-297e-5d14-a00f-6beb863525a7
+		summarizeBy: none
+		sourceColumn: peak_error_mw
+
+		annotation SummarizationSetBy = User
+
+	partition fact_errors = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\projets\portfolio-energy\energy-forecast\dashboard\energy_forecast.xlsx"), null, true),
+				    fact_errors_Table = Source{[Item="fact_errors",Kind="Table"]}[Data],
+				    #"Changed type" = Table.TransformColumnTypes(fact_errors_Table,{{"date", type date}, {"forecast", type text}, {"mae_mw", type number}, {"mape", type number}, {"peak_error_mw", type number}})
+				in
+				    #"Changed type"
+
+	annotation PBI_ResultType = Table
+

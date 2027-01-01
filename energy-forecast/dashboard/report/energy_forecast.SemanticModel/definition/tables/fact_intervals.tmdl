@@ -1,0 +1,56 @@
+table fact_intervals
+	lineageTag: 9390c99b-5741-56c5-9b9a-494905d501d0
+
+	column promise
+		dataType: double
+		lineageTag: 6ba5d43b-8c95-5b5f-87f0-a4ee931de94a
+		summarizeBy: none
+		sourceColumn: promise
+
+		annotation SummarizationSetBy = User
+
+	column group
+		dataType: string
+		lineageTag: 527faec8-8710-50f5-8305-8fd9483404ba
+		summarizeBy: none
+		sourceColumn: group
+
+		annotation SummarizationSetBy = User
+
+	column group_type
+		dataType: string
+		lineageTag: 4f2c8aa7-16ca-5a28-835b-20a8e7d461f9
+		summarizeBy: none
+		sourceColumn: group_type
+
+		annotation SummarizationSetBy = User
+
+	column days
+		dataType: int64
+		formatString: 0
+		lineageTag: abdd44ce-c96b-50aa-afb0-612c0df78fdc
+		summarizeBy: none
+		sourceColumn: days
+
+		annotation SummarizationSetBy = User
+
+	column inside
+		dataType: double
+		lineageTag: 9f13f9bd-f3bd-581e-883a-a7ff2669b1e6
+		summarizeBy: none
+		sourceColumn: inside
+
+		annotation SummarizationSetBy = User
+
+	partition fact_intervals = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\projets\portfolio-energy\energy-forecast\dashboard\energy_forecast.xlsx"), null, true),
+				    fact_intervals_Table = Source{[Item="fact_intervals",Kind="Table"]}[Data],
+				    #"Changed type" = Table.TransformColumnTypes(fact_intervals_Table,{{"promise", type number}, {"group", type text}, {"group_type", type text}, {"days", Int64.Type}, {"inside", type number}})
+				in
+				    #"Changed type"
+
+	annotation PBI_ResultType = Table
+
