@@ -25,3 +25,17 @@ demand for fuel and hydrogen tanks, and writes one page per customer before a me
 - **Skills:** data collection from Japanese and English sources, SQL (DuckDB), time series validation, LightGBM, Bass diffusion
   model, Power BI data model and DAX
 - **Result:** 7.3% average error on 12-month totals the model had not seen, with the weak points written on each page
+
+## [Tokyo electricity: what can be known the day before?](energy-forecast/)
+
+[![The app: forecast of electricity demand](energy-forecast/images/app_forecast.jpg)](https://tokyo-electricity-forecast.streamlit.app/)
+
+A forecast of the electricity demand of the Tokyo area for each half-hour of the next day, designed for an electricity
+retailer that buys before the market closes at 10:00. Each forecast comes with its margin of error and the risk of a very
+high peak.
+
+- **[Live app](https://tokyo-electricity-forecast.streamlit.app/)**, in English and French, and **[full write-up](energy-forecast/README.md)**
+- **Skills:** data collection from Japanese sources, time series validation, linear model and LightGBM, prediction intervals,
+  automated tests, GitHub Actions, Streamlit
+- **Result:** 2.9% average error on a full year that no model had seen, against 7.1% for the best simple rule. The test was run
+  once, with rules written before, and the weak points are shown in the app

@@ -218,9 +218,9 @@ def track_record() -> None:
     live = scores[scores["kind"] == "live"]
     if live.empty:
         st.info(t("No forecast made before 10:00 has been scored yet: this record starts with the daily update. The days below "
-                  "were rebuilt afterwards, with only what was known at the time.",
+                  "were forecast after 10:00 or rebuilt afterwards, always with only what was known at 9:00.",
                   f"Aucune prévision faite avant 10{THIN}h n'a encore été notée : ce suivi commence avec la mise à jour quotidienne. Les jours "
-                  "ci-dessous ont été reconstitués après coup, avec seulement ce qui était connu à ce moment-là."))
+                  f"ci-dessous ont été prévus après 10{THIN}h ou reconstitués après coup, toujours avec seulement ce qui était connu à 9{THIN}h."))
         shown = scores
     else:
         count = len(live)

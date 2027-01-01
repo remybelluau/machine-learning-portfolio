@@ -31,6 +31,7 @@ def words(app):
 @pytest.mark.parametrize("page, english, french", [
     ("tomorrow", "Demand by half-hour", "Demande par demi-heure"),
     ("track_record", "Can this forecast be trusted?", "Peut-on faire confiance"),
+    ("track_record", "were forecast after 10:00 or rebuilt", "ont été prévus après 10\u202fh ou reconstitués"),
     ("method", "How it works", "Comment ça marche")])
 def test_pages_open_in_both_languages(page, english, french):
     source = Path(APP).read_text(encoding="utf-8").replace("__file__", repr(APP))

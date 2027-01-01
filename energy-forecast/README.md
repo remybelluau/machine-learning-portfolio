@@ -3,9 +3,9 @@
 Forecast of the electricity demand of the Tokyo area for the 48 half-hours of the next day, made at 9:00 (Japan time)
 the day before. It is designed for an electricity retailer that buys on the day-ahead market.
 
-**Status: models tested once on an unseen year. The daily forecast is scheduled on GitHub every morning since 31 December 2026. The app is not online yet ([roadmap](docs/roadmap.md)).**
+**Status: models tested once on an unseen year. [The app is online](https://tokyo-electricity-forecast.streamlit.app/). The daily forecast works on GitHub, but its automatic start is still too late for the market ([roadmap](docs/roadmap.md)).**
 
-![The app: forecast of 28 December 2026](images/app_forecast.jpg)
+[![The app: forecast of 28 December 2026](images/app_forecast.jpg)](https://tokyo-electricity-forecast.streamlit.app/)
 
 ## Final result
 
@@ -31,7 +31,9 @@ One test, on a year that no model had seen (December 2025 to November 2026), wit
 ## The daily forecast
 
 `python src/forecast_daily.py` downloads the data, checks it, forecasts the next day and scores the days that are over. On GitHub,
-[a workflow](../.github/workflows/energy-daily.yml) is set to run it every morning and to publish the result on the branch `energy-daily`.
+[a workflow](../.github/workflows/energy-daily.yml) runs it and publishes the result on the branch
+[energy-daily](https://github.com/remybelluau/machine-learning-portfolio/tree/energy-daily). The first runs were not
+started by the schedule, and came after 10:00. GitHub often starts scheduled tasks several hours late: this is still to be solved.
 
 - **Nothing is rewritten.** Lines are only added to [data/daily/](data/daily/), and each day is scored once.
 - **Each forecast says when it was made:** `live` before the market closes at 10:00, `late` after, `rebuilt` when it was calculated
@@ -40,8 +42,8 @@ One test, on a year that no model had seen (December 2025 to November 2026), wit
 - **The whole recipe was checked** on the year of the final test ([daily_check.csv](data/processed/daily_check.csv)): 915 MW of average
   error, 80% and 95% of the half-hours inside the two intervals. This is a check of the program, not a new score.
 
-**The app**, in English and French, shows the forecast, its intervals, the real demand once it is known, and the track record:
-`streamlit run app/streamlit_app.py`
+**[The app](https://tokyo-electricity-forecast.streamlit.app/)**, in English and French, shows the forecast, its intervals, the real demand once it is known, and the track record:
+To open it on a computer: `streamlit run app/streamlit_app.py`
 
 **The Power BI report** has its data, its formulas and [a guide in French](dashboard/GUIDE_POWER_BI.md). The report itself is still to be built.
 
