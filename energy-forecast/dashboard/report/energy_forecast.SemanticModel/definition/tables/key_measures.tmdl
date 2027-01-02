@@ -66,6 +66,33 @@ table key_measures
 		formatString: #,0
 		lineageTag: 983ea0c5-3403-5690-88d3-c1176b532aa4
 
+	/// Total since the first day of the study: every day up to the last one shown
+	measure 'Model cost to date' =
+			VAR LastDay = MAX ( dim_date[date] )
+			RETURN
+			    CALCULATE ( [Model cost], REMOVEFILTERS ( dim_date ), dim_date[date] <= LastDay )
+		formatString: 0.0
+		lineageTag: 33619a58-0d69-5df7-9cc3-d0b3d827091c
+
+	measure 'Rule cost to date' =
+			VAR LastDay = MAX ( dim_date[date] )
+			RETURN
+			    CALCULATE ( [Rule cost], REMOVEFILTERS ( dim_date ), dim_date[date] <= LastDay )
+		formatString: 0.0
+		lineageTag: 88c3d4b5-84a2-5a9a-9f43-130976cd0b45
+
+	measure 'Next forecast GW' = SUM ( fact_next_day[forecast_gw] )
+		formatString: 0.0
+		lineageTag: 0059819a-79de-5deb-b869-2de2399a4926
+
+	measure 'Next low GW' = SUM ( fact_next_day[low_80_gw] )
+		formatString: 0.0
+		lineageTag: 6307ee23-6f4d-57b5-9059-43f7b94b752d
+
+	measure 'Next high GW' = SUM ( fact_next_day[high_80_gw] )
+		formatString: 0.0
+		lineageTag: 06c17b7e-fcea-5091-b4f4-8896b193d2fd
+
 	column note
 		dataType: string
 		isHidden

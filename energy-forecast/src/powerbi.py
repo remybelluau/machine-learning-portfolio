@@ -41,6 +41,14 @@ def date_table(first, last) -> pd.DataFrame:
                          "period": np.select([days <= "2025-11-30", days <= "2026-11-30"], ["Development year", "Final test"], "Since the test")})
 
 
+def next_day(day: pd.Timestamp) -> pd.DataFrame:
+    """The 48 half-hours of the last forecast, with the limits of its published 80% interval, in GW."""
+    hours = pd.read_csv(DAILY / "half_hours" / f"{day:%Y-%m}.csv", parse_dates=["start"])
+    hours = hours[hours["start"].dt.normalize() == day].reset_index(drop=True)
+    return pd.DataFrame({"start": hours["start"], "forecast_gw": hours["demand_forecast"] / 1000,
+                         "low_80_gw": hours["demand_published_low_80"] / 1000, "high_80_gw": hours["demand_published_high_80"] / 1000})
+
+
 def build_tables() -> dict[str, pd.DataFrame]:
     final = pd.read_csv(OUT / "final_daily_errors.csv", parse_dates=["day"])
     development = [pd.read_csv(OUT / name, parse_dates=["day"]) for name in ("current_model_daily_errors.csv", "rules_daily_errors.csv")]
@@ -58,11 +66,12 @@ def build_tables() -> dict[str, pd.DataFrame]:
         "dim_forecast": pd.DataFrame({"forecast": list(NAMES.values()), "sort_order": range(1, len(NAMES) + 1)}),
         "fact_errors": errors[["date", "forecast", "mae_mw", "mape", "peak_error_mw"]],
         "fact_cost": cost.rename(columns={"day": "date"}),
-        "fact_intervals": pd.DataFrame({"promise": intervals["level"] / 100, "group": intervals["group"].str[:1].str.upper() + intervals["group"].str[1:],
+        "fact_intervals": pd.DataFrame({"promise": intervals["level"] / 100, "group": intervals["group"].replace("day off, monday to friday", "Day off, Monday to Friday").str.replace(r"^[a-z]", lambda first: first[0].upper(), regex=True),
                                         "group_type": intervals["kind"].str.capitalize(), "days": intervals["days"],
                                         "inside": intervals["inside_pct"] / 100}),
         "fact_daily": daily[["date", "made", "peak_mw", "peak_hour", "energy_gwh", "very_high_probability", "temperature_min",
                              "temperature_max", "solar_gwh", "mae_mw", "rule_mae_mw", "demand_inside_80_pct"]],
+        "fact_next_day": next_day(days["day"].max()),
         "key_measures": pd.DataFrame({"note": ["This table only holds the measures of the report."]}),
     }
 
@@ -81,7 +90,7 @@ def write_workbook(tables: dict[str, pd.DataFrame], path) -> None:
             sheet.column_dimensions[letter].width = 18
             if pd.api.types.is_datetime64_any_dtype(table[column]):
                 for cell in sheet[letter][1:]:
-                    cell.number_format = "yyyy-mm-dd"
+                    cell.number_format = "yyyy-mm-dd hh:mm" if column == "start" else "yyyy-mm-dd"
         shape = Table(displayName=name, ref=f"A1:{get_column_letter(table.shape[1])}{len(table) + 1}")
         shape.tableStyleInfo = TableStyleInfo(name="TableStyleLight1", showRowStripes=False)
         sheet.add_table(shape)

@@ -1,0 +1,47 @@
+table fact_next_day
+	lineageTag: 7c541264-f1d3-52fc-a576-701fafd42254
+
+	column start
+		dataType: dateTime
+		formatString: HH:mm
+		lineageTag: 05b0ee3d-62e0-5359-afab-d94de545a5a7
+		summarizeBy: none
+		sourceColumn: start
+
+		annotation SummarizationSetBy = User
+
+	column forecast_gw
+		dataType: double
+		lineageTag: a5c44f17-5395-547c-b836-2f7fb8a68e70
+		summarizeBy: none
+		sourceColumn: forecast_gw
+
+		annotation SummarizationSetBy = User
+
+	column low_80_gw
+		dataType: double
+		lineageTag: d790331f-fa3c-50dc-85e7-b3adcf160227
+		summarizeBy: none
+		sourceColumn: low_80_gw
+
+		annotation SummarizationSetBy = User
+
+	column high_80_gw
+		dataType: double
+		lineageTag: 5152083d-0ef9-5788-a001-fa28e2362001
+		summarizeBy: none
+		sourceColumn: high_80_gw
+
+		annotation SummarizationSetBy = User
+
+	partition fact_next_day = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\projets\portfolio-energy\energy-forecast\dashboard\energy_forecast.xlsx"), null, true),
+				    fact_next_day_Table = Source{[Item="fact_next_day",Kind="Table"]}[Data],
+				    #"Changed type" = Table.TransformColumnTypes(fact_next_day_Table,{{"start", type datetime}, {"forecast_gw", type number}, {"low_80_gw", type number}, {"high_80_gw", type number}})
+				in
+				    #"Changed type"
+
+	annotation PBI_ResultType = Table

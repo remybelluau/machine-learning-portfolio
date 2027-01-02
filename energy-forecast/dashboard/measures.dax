@@ -34,6 +34,17 @@ DEFINE
     MEASURE key_measures[Rule cost] =
         CALCULATE ( SUM ( fact_cost[cost_million_yen] ), dim_forecast[forecast] = "Simple rule" )
 
+    // Total since the first day of the study: every day up to the last one shown
+    MEASURE key_measures[Model cost to date] =
+        VAR LastDay = MAX ( dim_date[date] )
+        RETURN
+            CALCULATE ( [Model cost], REMOVEFILTERS ( dim_date ), dim_date[date] <= LastDay )
+
+    MEASURE key_measures[Rule cost to date] =
+        VAR LastDay = MAX ( dim_date[date] )
+        RETURN
+            CALCULATE ( [Rule cost], REMOVEFILTERS ( dim_date ), dim_date[date] <= LastDay )
+
     // --- Intervals of the final test ------------------------------------------------
     MEASURE key_measures[Inside the interval] =
         DIVIDE ( SUMX ( fact_intervals, fact_intervals[inside] * fact_intervals[days] ), SUM ( fact_intervals[days] ) )
@@ -51,6 +62,12 @@ DEFINE
         COUNTROWS ( FILTER ( fact_daily, fact_daily[made] = "live" && NOT ISBLANK ( fact_daily[mae_mw] ) ) ) + 0
 
     MEASURE key_measures[Live error MW] = CALCULATE ( AVERAGE ( fact_daily[mae_mw] ), fact_daily[made] = "live" )
+
+    MEASURE key_measures[Next forecast GW] = SUM ( fact_next_day[forecast_gw] )
+
+    MEASURE key_measures[Next low GW] = SUM ( fact_next_day[low_80_gw] )
+
+    MEASURE key_measures[Next high GW] = SUM ( fact_next_day[high_80_gw] )
 
 EVALUATE
     SUMMARIZECOLUMNS (

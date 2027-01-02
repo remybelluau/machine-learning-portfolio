@@ -23,6 +23,6 @@ This project forecasts the demand of the whole area. One retailer would need the
 | 8 | Error analysis. Should the correction for Obon and New Year be a second candidate? Then the final test, once, with frozen models | Done |
 | 9.1 | Daily forecast, never rewritten, scored every day | Works on GitHub since 30 December 2026. GitHub starts scheduled runs several hours late: new schedule on 1 January 2027, to be checked over several days |
 | 9.2 | Application in English and French | [Online](https://tokyo-electricity-forecast.streamlit.app/) since 31 December 2026 |
-| 9.3 | Power BI report | Model, formulas and first page built and checked in Power BI. Two pages to be built |
+| 9.3 | Power BI report | Model, formulas and three pages built and checked in Power BI. Titles and conclusion to be reviewed |
 
 The order may change. The final test year (December 2025 to November 2026) was opened once, at step 8, with [rules written before](test_final.md).
